@@ -158,6 +158,54 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .chip.sm{padding:5px 10px;font-size:13px;border-width:1px;border-color:var(--line);color:var(--muted)}
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
 .ratio{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--line);padding:10px 12px;font-size:14px}
+
+details.more{border-top:1px solid var(--line);padding-top:12px}
+details.more summary{cursor:pointer;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:15px;list-style:none;padding:4px 0 10px}
+details.more summary::before{content:"+ ";color:var(--accent)}
+details.more[open] summary::before{content:"− "}
+details.more > *:not(summary){margin-bottom:14px}
+.sens{display:grid;gap:10px}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:14px}
+.sl b{font-family:var(--f-mono);font-weight:600;font-size:13px}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--accent)}
+.tagadd{gap:8px}.tagadd input{flex:1;min-width:0}
+.stg-n{grid-column:2/5;width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;color:inherit;font:inherit;font-size:13px;padding:2px 0 6px}
+.log-r{display:flex;gap:12px;align-items:center;padding:8px 10px 0}
+.log-r div{display:grid;gap:2px;min-width:0}.log-r b{font-family:var(--f-mono);font-size:18px}.log-r small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.log-r span{font-size:12px;color:var(--muted)}
+.navrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.navrow button{border:1.5px solid var(--line);background:var(--surface);padding:11px 4px;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.binfo{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:12px 0}
+.binfo div{background:var(--surface);padding:8px 10px;min-width:0}.binfo small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.binfo b{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.binfo p{grid-column:1/3;background:var(--surface);margin:0;padding:10px;font-size:14px;line-height:1.4;white-space:pre-wrap}
+.jrow{display:grid;grid-template-columns:1fr auto;gap:0 8px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+.jmain{grid-row:1/3;text-align:left;padding:10px 12px;display:grid;gap:2px;min-width:0}
+.jmain b{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:17px;overflow-wrap:anywhere}.jmain span{font-size:13px;color:var(--muted)}.jmain small{font-family:var(--f-mono);font-size:12px}
+.jrow em{font-style:normal;font-family:var(--f-mono);font-weight:600;padding:10px 10px 0;text-align:right}
+.jpick{font-size:12px;color:var(--muted);padding:0 10px 10px;display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.radar-big{display:flex;justify-content:center;margin:8px 0}
+.legend{display:grid;gap:4px;font-size:13px;margin-bottom:6px}.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.cmpwrap{overflow-x:auto;border:1px solid var(--line);margin-top:8px}
+.cmp{border-collapse:collapse;font-size:13px;min-width:100%}
+.cmp th{text-align:left;font-weight:600;color:var(--muted);white-space:nowrap;position:sticky;left:0;background:var(--surface)}
+.cmp th,.cmp td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp td{min-width:96px;max-width:160px;overflow-wrap:anywhere}
+.cmp tr.diff td{background:color-mix(in srgb, var(--accent) 14%, transparent);font-weight:600}
+.hbars{display:grid;gap:8px}
+.hbars div{display:grid;grid-template-columns:minmax(0,38%) 1fr auto;gap:8px;align-items:center;font-size:14px}
+.hbars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbars i{display:block;height:12px;background:var(--accent);min-width:2px}.hbars b{font-family:var(--f-mono);font-size:13px}
+.aitest{display:grid;gap:6px;margin-top:10px}.aitest div{display:grid;gap:2px;padding:8px 10px;border:1px solid var(--line);background:var(--surface);font-size:13px}
+.aitest .bad{border-color:#b3412e}.aitest .bad b{color:#b3412e}.aitest span{color:var(--muted);overflow-wrap:anywhere}
+.lockrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted);margin-top:-6px}
+.lockrow label{color:var(--ink);font-weight:600}
+.lockrow input{width:64px;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:inherit;font-family:var(--f-mono);font-size:15px;padding:4px 2px}
+.lockrow span{flex-basis:100%}
+.sub{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:15px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.stages{display:grid;gap:8px;margin-bottom:8px}
+.stg{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 34px;gap:8px;align-items:center}
+.stg i{font-style:normal;font-family:var(--f-mono);color:var(--muted)}
+.stg input{width:100%;min-width:0}
+.stg-x{font-size:22px;line-height:1;color:var(--muted);height:34px}
+.log-x{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);padding:6px 10px 0;text-align:left;overflow-wrap:anywhere}
 .ratio b{font-family:var(--f-mono);font-weight:600;font-size:16px}
 .delete-link{display:block;margin:30px auto 0;color:var(--danger);font-weight:600;padding:10px}
 
@@ -295,7 +343,82 @@ const STYLES = [["block","Block"],["banded","Banded"],["outline","Outline"]];
 const FONTS = [["condensed","Bold"],["serif","Serif"],["mono","Mono"],["script","Script"]];
 const ROASTS = ["Light","Medium-light","Medium","Medium-dark","Dark"];
 const PROCESSES = ["Washed","Natural","Honey","Anaerobic","Monsooned"];
-const METHODS = ["V60","Kalita Wave","Chemex","AeroPress","Origami","Hario Switch","Clever Dripper","French Press","Moka Pot","Cold Brew","Other"];
+const FAMILY = m => ["Hario Switch","Clever Dripper"].includes(m) ? "switch" : m === "French Press" ? "french" : m === "Moka Pot" ? "moka" : m === "Cold Brew" ? "cold" : m === "AeroPress" ? "ap" : "perc";
+const SEGX = (g, k, opts, def) => `<div class="seg">${opts.map(([v, n]) => { const on = ((g.x || {})[k] || def) === v; return `<button data-act="setx" data-k="${k}" data-v="${v}" class="${on?"on":""}" aria-pressed="${on}">${n}</button>`; }).join("")}</div>`;
+function xField(g, k, label, ph, suf, max = 5){
+  const v = (g.x || {})[k]; const val = v == null ? "" : String(v);
+  return `<div class="field"><label for="x-${k}"><span>${label}</span></label><div class="inrow"><input id="x-${k}" data-x="${k}" inputmode="decimal" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(val)}" autocomplete="off">${suf ? `<span class="suf">${suf}</span>` : ""}</div></div>`;
+}
+function xText(g, k, label, ph, max = 40){
+  const v = (g.x || {})[k] ?? "";
+  return `<div class="field"><label for="x-${k}"><span>${label}</span></label><div class="inrow"><input id="x-${k}" data-xt="${k}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(v)}" autocomplete="off"></div></div>`;
+}
+const XTEXT = ["dripper","filterT","wprof"];
+function stagesHTML(g){
+  const st = g.stages || [];
+  return `<div class="field"><span class="glabel">Pours after the bloom</span>
+    <div class="stages">${st.map((x, i) => `<div class="stg"><i>${i + 1}</i>
+      <div class="inrow"><input data-st="${i}" data-sk="w" inputmode="decimal" maxlength="5" placeholder="water" value="${esc(x.w ?? "")}" aria-label="Pour ${i+1} water"><span class="suf">g</span></div>
+      <div class="inrow"><input data-st="${i}" data-sk="t" inputmode="numeric" maxlength="4" placeholder="at" value="${esc(x.t ?? "")}" aria-label="Pour ${i+1} start time"><span class="suf">s</span></div>
+      <button class="stg-x" data-act="del-stage" data-i="${i}" aria-label="Remove pour ${i+1}">×</button>
+      <input class="stg-n" data-st="${i}" data-sk="n" maxlength="40" placeholder="Technique, e.g. spiral, centre pour" value="${esc(x.n ?? "")}" aria-label="Pour ${i+1} notes"></div>`).join("")}</div>
+    <button class="chip sm" data-act="add-stage">+ Add a pour</button>
+    <div class="hint" id="stage-sum">${stageSumTxt(g)}</div></div>`;
+}
+const stageTotal = g => num((g.x || {}).bloomW) + (g.stages || []).reduce((n, x) => n + num(x.w), 0);
+const stageSumTxt = g => { const t = stageTotal(g); return t ? `Bloom + pours = ${Math.round(t * 10) / 10} g. Total water follows this.` : "Add your pours to build the schedule; total water updates itself."; };
+function methodExtras(b, g){
+  const mode = b.mode || "pour";
+  if (mode === "espresso") return `<div class="sub">Shot prep</div>
+    <div class="two">${xField(g, "preinf", "Pre-infusion", "5", "s", 3)}${xField(g, "bar", "Pressure", "9", "bar", 4)}</div>
+    <div class="two">${xField(g, "basket", "Basket size", "18", "g", 4)}<div class="field"><span class="glabel">WDT</span>${SEGX(g, "wdt", [["no","No"],["yes","Yes"]], "no")}</div></div>`;
+  if (mode === "aeropress") return `<div class="sub">AeroPress technique</div>
+    <div class="two">${xField(g, "stirs", "Stirs", "3", "", 3)}${xField(g, "bloomW", "Bloom water", "optional", "g")}</div>
+    <div class="field"><span class="glabel">Plunge force</span>${SEGX(g, "force", [["gentle","Gentle"],["medium","Medium"],["firm","Firm"]], "medium")}</div>`;
+  const f = FAMILY(g.method);
+  if (f === "switch") return `<div class="sub">${esc(g.method)} steps</div>
+    <div class="two">${xField(g, "bloomW", "Bloom water", "40", "g")}${xField(g, "bloomT", "Bloom time", "30", "s", 3)}</div>
+    <div class="two">${xField(g, "steepT", "Steep (valve closed)", "120", "s", 4)}${xField(g, "release", "Valve open at", "150", "s", 4)}</div>`;
+  if (f === "french") return `<div class="sub">French press steps</div>
+    <div class="two">${xField(g, "steepT", "Steep time", "240", "s", 4)}${xField(g, "crust", "Break crust at", "240", "s", 4)}</div>
+    <div class="field"><span class="glabel">Skim after crust break</span>${SEGX(g, "skim", [["yes","Yes"],["no","No"]], "yes")}</div>`;
+  if (f === "moka") return `<div class="sub">Moka pot</div>
+    <div class="field"><span class="glabel">Heat</span>${SEGX(g, "heat", [["low","Low"],["medium","Medium"],["high","High"]], "medium")}</div>
+    <div class="field"><span class="glabel">Water in the base</span>${SEGX(g, "start", [["hot","Pre-heated"],["cold","Cold"]], "hot")}</div>`;
+  if (f === "cold") return `<div class="sub">Cold brew</div>
+    <div class="two">${xField(g, "hours", "Steep", "16", "h", 3)}${xField(g, "dilute", "Dilute with", "optional", "g")}</div>
+    <div class="field"><span class="glabel">Steeped in</span>${SEGX(g, "where", [["fridge","Fridge"],["room","Room temp"]], "fridge")}</div>`;
+  if (f === "ap") return "";
+  return `<div class="sub">Pour schedule${g.method ? " · " + esc(g.method) : ""}</div>
+    <div class="two">${xText(g, "dripper", "Dripper & size", "e.g. V60 02 ceramic")}${xText(g, "filterT", "Filter paper", "e.g. Cafec Abaca")}</div>
+    <div class="field"><span class="glabel">Filter rinse</span>${SEGX(g, "rinse", [["hot","Hot rinse"],["none","No rinse"]], "hot")}</div>
+    <div class="two">${xField(g, "bloomW", "Bloom water", "45", "g")}${xField(g, "bloomT", "Bloom time", "40", "s", 3)}</div>
+    ${stagesHTML(g)}`;
+}
+const mmss = s => { s = +s || 0; return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function xSummary(b, g){
+  const x = g.x || {}, out = [];
+  if (x.dripper) out.push(x.dripper);
+  if (x.filterT) out.push(x.filterT);
+  if (x.wprof) out.push(x.wprof + " water");
+  if (x.bloomW || x.bloomT) out.push("Bloom " + [x.bloomW && x.bloomW + " g", x.bloomT && x.bloomT + " s"].filter(Boolean).join(" / "));
+  if ((g.stages || []).length) out.push(g.stages.length + (g.stages.length === 1 ? " pour" : " pours"));
+  if (x.steepT && (b.mode || "pour") === "pour") out.push("Steep " + mmss(x.steepT));
+  if (x.release) out.push("Valve " + mmss(x.release));
+  if (x.crust) out.push("Crust " + mmss(x.crust));
+  if (x.heat) out.push(x.heat + " heat");
+  if (x.hours) out.push(x.hours + " h" + (x.where ? " " + (x.where === "fridge" ? "fridge" : "room temp") : ""));
+  if (x.dilute) out.push("+" + x.dilute + " g dilution");
+  if (x.preinf) out.push("Pre-inf " + x.preinf + " s");
+  if (x.bar) out.push(x.bar + " bar");
+  if (x.basket) out.push(x.basket + " g basket");
+  if (x.wdt === "yes") out.push("WDT");
+  if (x.stirs) out.push(x.stirs + " stirs");
+  if (x.force) out.push(x.force + " plunge");
+  if (g.target) out.push("aimed 1:" + g.target);
+  return out.join(" · ");
+}
+const METHODS = ["V60","Kalita Wave","Chemex","AeroPress","Origami","Cold Brew","Other"];
 const L = {name:40, brand:40, origin:40, flavour:60, process:30, grams:5, grinder:40, machine:40, grind:12, num:6, temp:5, comments:600};
 const MODE_WORD = {pour:["pour","pours","Pour over"], espresso:["shot","shots","Espresso"], aeropress:["brew","brews","AeroPress"]};
 const MODES = ["espresso","pour","aeropress"];
@@ -466,6 +589,7 @@ function vHome(){
   </div>
   ${Cloud.status === "signedout" ? '<button class="nudge" data-act="go" data-to="settings">Sign in to back up your beans and sync them ›</button>' : ""}
   <button class="nudge solid" data-act="open-recipes">${MODE_WORD[state.mode][2]} recipes, ideas and timer ›</button>
+  <div class="navrow"><button data-act="go" data-to="journal">Journal</button><button data-act="go" data-to="analytics">Analytics</button><button data-act="calc">Calculators</button></div>
   <p class="kicker">Your coffee beans${list.length ? ` · ${list.length} ${list.length === 1 ? "bag" : "bags"}` : ""}</p>
   ${list.length ? `
     <div class="rail" id="rail">${list.map(b => `<div class="rail-item" role="button" tabindex="0" data-act="open" data-id="${esc(b.id)}" aria-label="Open ${esc(b.name||"beans")}">${cardHTML(b)}</div>`).join("")}</div>
@@ -501,6 +625,7 @@ function vDetail(){
   return bar(iconBtn("go", "back", "Back", 'data-to="home"'), b.name || "Beans", iconBtn("menu", "more", "Bean options")) + `
   <div class="detail-card">${cardHTML(b)}</div>
   <div class="rate"><span>Coffee rating</span>${starsInput("rate-bean", b.rating)}</div>
+  ${beanInfoHTML(b)}
   <button class="nudge solid" data-act="open-recipes" data-id="${esc(b.id)}">Recipe ideas for these beans ›</button>
   <button class="nudge solid" style="margin-top:8px" data-act="which-method" ${Rec.mbusy ? "disabled" : ""}>${Rec.mbusy ? "Searching the web…" : "Which brew method suits these beans? ›"}</button>
   ${(b.logs || []).length ? `<button class="nudge solid" style="margin-top:8px" data-act="improve-logs" ${Rec.ibusy ? "disabled" : ""}>${Rec.ibusy ? "Comparing with the web…" : "Improve from my brews ›"}</button>` : ""}
@@ -511,6 +636,8 @@ function vDetail(){
     <button class="log" data-act="edit-log" data-i="${i}">
       <div class="log-head"><b>${w[0]} ${i+1}</b>${serveTag(b, g)}<span>${esc([fmtLong(g.date), b.mode==="espresso" ? g.machine : b.mode==="aeropress" ? [g.filter ? g.filter + " filter" : "", g.grind].filter(Boolean).join(", ") : g.method, g.grinder, g.serve === "iced" && g.ice ? g.ice + " g ice" : ""].filter(Boolean).join(" · "))}</span><em>${g.rating ? "★".repeat(g.rating) : "›"}</em></div>
       <div class="log-grid">${logCells(b, g).map(([v, k]) => `<div><strong>${esc(v)}</strong><small>${k}</small></div>`).join("")}</div>
+      ${g.sens ? `<div class="log-r">${radarSVG([{sens:g.sens}], 92, false)}<div><b>${g.sens.overall ? g.sens.overall + "/10" : "—"}</b><small>Overall</small>${(g.tags || []).length ? `<span>${esc(g.tags.join(", "))}</span>` : ""}</div></div>` : (g.tags || []).length ? `<div class="log-x">${esc(g.tags.join(", "))}</div>` : ""}
+      ${xSummary(b, g) ? `<div class="log-x">${esc(xSummary(b, g))}</div>` : ""}
       ${g.comments ? `<div class="log-note">${esc(g.comments)}</div>` : ""}
     </button>`).join("") : `<div class="none">No ${w[1]} logged yet. Log your first ${w[0]} to start dialing in this bag.</div>`}
   </div>
@@ -569,6 +696,10 @@ function vBeanForm(){
       <div class="field"><label for="f-roastDate"><span>Roast date (optional)</span></label><div class="inrow"><input id="f-roastDate" type="date" data-f="roastDate" value="${esc(d.roastDate||"")}" max="${today()}"></div></div>
       ${textField("grams", "Bag weight", "250", L.grams, d.grams, {num:true, suf:"g"})}
     </div>
+    <details class="more" ${BEAN_MORE.some(([k]) => d[k]) || d.notes ? "open" : ""}><summary>More bean details (optional)</summary>
+      ${BEAN_MORE.map(([k, n, ph, mx]) => textField(k, n, ph, mx, d[k], k === "rest" || k === "price" ? {num:true, suf: k === "rest" ? "days" : ""} : {})).join("")}
+      <div class="field"><label for="f-notes"><span>Personal notes</span></label><textarea id="f-notes" data-f="notes" maxlength="400" placeholder="Resting observations, dial-in goals…">${esc(d.notes || "")}</textarea></div>
+    </details>
   </div>
   ${editing ? `<button class="delete-link" data-act="ask-remove">Remove these beans</button>` : ""}
   <div class="dock"><div class="dock-in"><button class="btn" id="save-bean" data-act="save-bean" ${(d.name||"").trim() ? "" : "disabled"}>${editing ? "Save changes" : "Save beans"}</button></div></div>`;
@@ -597,21 +728,30 @@ function vLog(){
     ${esp ? textField("machine", "Machine", "e.g. Gaggia Classic", L.machine, g.machine)
           : ap ? `<div class="field"><span class="glabel">Method</span><div class="seg">${ORIENTS.map(([k, n]) => `<button data-act="setf" data-k="orient" data-v="${k}" class="${(g.orient||"standard")===k?"on":""}" aria-pressed="${(g.orient||"standard")===k}">${n}</button>`).join("")}</div></div>
             <div class="field"><span class="glabel">Filter</span><div class="seg">${FILTERS.map(([k, n]) => `<button data-act="setf" data-k="filter" data-v="${k}" class="${(g.filter||"paper")===k?"on":""}" aria-pressed="${(g.filter||"paper")===k}">${n}</button>`).join("")}</div></div>`
-          : `<div class="field"><label for="f-method"><span>Brew method</span></label><div class="inrow"><select id="f-method" data-f="method"><option value="">Select method</option>${METHODS.map(m => opt(m, g.method)).join("")}</select></div></div>`}
+          : `<div class="field"><label for="f-method"><span>Brew method</span></label><div class="inrow"><select id="f-method" data-f="method"><option value="">Select method</option>${METHODS.concat(g.method && !METHODS.includes(g.method) ? [g.method] : []).map(m => opt(m, g.method)).join("")}</select></div></div>`}
     ${textField("grind", "Grind setting", "e.g. 24 clicks", L.grind, g.grind)}
     <div class="two">
       ${textField("dose", esp ? "Dose in" : "Coffee dose", "18", L.num, g.dose, {num:true, suf:"g"})}
       ${esp ? textField("yield", "Yield out", "36", L.num, g.yield, {num:true, suf:"g"}) : textField("water", "Water", "300", L.num, g.water, {num:true, suf:"g"})}
     </div>
     <div class="ratio"><span>Brew ratio</span><b id="ratio">${ratioOf(g.dose, esp ? g.yield : g.water)}</b></div>
+    <div class="lockrow"><label for="f-target">Lock ratio at 1:</label><input id="f-target" data-f="target" inputmode="decimal" maxlength="5" placeholder="${esp ? "2" : "16"}" value="${esc(g.target ?? "")}" autocomplete="off"><span>${esp ? "Change the dose and yield follows." : "Change the dose and water follows."}</span></div>
     <div class="two">
       ${esp ? textField("time", "Shot time", "28", 3, g.time, {num:true, suf:"s"})
             : ap ? textField("steep", "Steep time", "60", 3, g.steep, {num:true, suf:"s"})
             : `<div class="field"><label for="f-min"><span>Brew time</span></label><div class="inrow"><select id="f-min" data-time="m" aria-label="Minutes">${Array.from({length:31}, (_, i) => opt(i, mins, i+" min")).join("")}</select><select id="f-sec" data-time="s" aria-label="Seconds">${Array.from({length:60}, (_, i) => opt(i, secs, String(i).padStart(2,"0")+" s")).join("")}</select></div></div>`}
       ${ap ? textField("press", "Press time", "30", 3, g.press, {num:true, suf:"s"}) : textField("temp", "Water temp", state.settings.tempUnit === "F" ? "200" : "93", L.temp, g.temp, {num:true, suf:"°"+state.settings.tempUnit})}
     </div>
+    <div id="extras">${methodExtras(b, g)}</div>
+    ${xText(g, "wprof", "Water used", "e.g. filtered tap, Third Wave Water", 40)}
     ${ap ? `<div class="two">${textField("temp", "Water temp", state.settings.tempUnit === "F" ? "200" : "85", L.temp, g.temp, {num:true, suf:"°"+state.settings.tempUnit})}${textField("topup", "Top-up water", "optional", L.num, g.topup, {num:true, suf:"g"})}</div>` : ""}
     <div class="field"><label><span>How did it taste?</span></label>${starsInput("rate-log", g.rating, "sm")}</div>
+    <details class="more" ${g.sens || (g.tags || []).length ? "open" : ""}><summary>Taste profile (1 to 10) and flavours</summary>
+      <div class="sens">${SENS.map(([k, n]) => { const v = +((g.sens || {})[k]) || 0; return `<label class="sl"><span>${n}</span><b id="sv-${k}">${v ? v + "/10" : "—"}</b><input type="range" min="0" max="10" step="1" value="${v}" data-sens="${k}" aria-label="${n}"></label>`; }).join("")}</div>
+      <div class="hint">Leave a slider at 0 to skip it. Overall is what the charts rank by.</div>
+      <div class="chips" id="tags">${tagChips(g)}</div>
+      <div class="inrow tagadd"><input id="tag-new" maxlength="24" placeholder="Add your own, e.g. bergamot" autocomplete="off"><button class="chip sm" data-act="tag-add">Add</button></div>
+    </details>
     <div class="field"><label for="f-comments"><span>Notes</span><span class="cnt" data-cnt="comments">${(g.comments||"").length}/${L.comments}</span></label>
       <textarea id="f-comments" data-f="comments" maxlength="${L.comments}" placeholder="Sour? Bitter? What will you change next time?">${esc(g.comments||"")}</textarea></div>
   </div>
@@ -632,6 +772,9 @@ function vSettings(){
   <div class="stats"><div><b>${all.length}</b><small>Bags</small></div><div><b>${all.filter(b => !b.finished).length}</b><small>Open</small></div><div><b>${logs}</b><small>Brews logged</small></div></div>
   <div class="set-h">Account & sync</div>
   ${cloudHTML()}
+  <div class="set-h">AI features</div><p class="set-p">Checks your Gemini key, both models and Google Search. Needs sign-in.</p>
+  <button class="btn ghost" data-act="ai-test" ${AIT.busy ? "disabled" : ""}>${AIT.busy ? "Testing…" : "Test AI connection"}</button>
+  ${AIT.out ? `<div class="aitest">${AIT.out}</div>` : ""}
   <div class="rows" style="margin-top:10px">
     <button class="row" data-act="export"><span>Export backup<br><small>Saves a .json file with every bag and brew</small></span><span>›</span></button>
     <label class="row" for="import-file" style="cursor:pointer"><span>Import backup<br><small>Adds bags from a Dial-In .json file</small></span><span>›</span></label>
@@ -672,7 +815,7 @@ function vOverlay(){
 }
 
 /* ================= render ================= */
-const VIEWS = {recipes:vRecipes, recipe:vRecipe, timer:vTimer, home:vHome, detail:vDetail, "bean-theme":vTheme, "bean-form":vBeanForm, added:vAdded, "log-form":vLog, settings:vSettings};
+const VIEWS = {journal:vJournal, compare:vCompare, analytics:vAnalytics, calc:vCalc, recipes:vRecipes, recipe:vRecipe, timer:vTimer, home:vHome, detail:vDetail, "bean-theme":vTheme, "bean-form":vBeanForm, added:vAdded, "log-form":vLog, settings:vSettings};
 let lastScreen = null;
 function render(){
   const app = document.getElementById("app");
@@ -734,7 +877,8 @@ function startLog(rec){
   const b = getBean(state.params.id), prev = lastLog(b);
   state.logDraft = {date: today(), grinder: prev.grinder || "", machine: prev.machine || "", method: prev.method || "", grind: prev.grind || "",
     dose: prev.dose || "", water: prev.water || "", yield: prev.yield || "", time: prev.time ?? "", temp: toUnit(prev.tempC ?? null), serve: prev.serve || "hot", drink: prev.drink || "", ice: prev.ice || "", rating: 0, comments: "",
-    orient: prev.orient || "standard", filter: prev.filter || "paper", steep: prev.steep ?? "", press: prev.press ?? "", topup: prev.topup || ""};
+    orient: prev.orient || "standard", filter: prev.filter || "paper", steep: prev.steep ?? "", press: prev.press ?? "", topup: prev.topup || "",
+    x: clone(prev.x || {}), stages: clone(prev.stages || []), target: prev.target || ""};
   if (rec) {
     const put = (k, v) => { if (v != null && v !== "") state.logDraft[k] = String(v); };
     put("dose", rec.dose); put("grind", rec.grind);
@@ -774,6 +918,7 @@ const actions = {
     const editing = !!state.params.editing;
     const b = clone(d);
     ["name","brand","origin","flavour","process"].forEach(k => b[k] = (b[k]||"").trim());
+    BEAN_MORE.map(x => x[0]).concat("notes").forEach(k => { b[k] = String(b[k] || "").trim(); if (!b[k]) delete b[k]; });
     if (!editing) { b.id = newId(); b.createdAt = Date.now(); }
     else { const cur = getBean(b.id); if (cur) { b.logs = cur.logs || []; b.rating = cur.rating || 0; b.finished = !!cur.finished; } }
     Store.saveBean(b); state.draft = null;
@@ -782,6 +927,17 @@ const actions = {
     else { go("added", {id: b.id}); confetti(b); }
   },
   bmode(el){ state.draft.mode = el.dataset.v; document.querySelectorAll('[data-act="bmode"]').forEach(x => x.classList.toggle("on", x.dataset.v === state.draft.mode)); previewRefresh(); },
+  setx(el){
+    const g = state.logDraft; g.x = g.x || {}; g.x[el.dataset.k] = el.dataset.v;
+    el.parentElement.querySelectorAll("button").forEach(x => { const on = x === el; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+  },
+  "add-stage"(){ const g = state.logDraft; g.stages = g.stages || []; const last = g.stages[g.stages.length - 1];
+    g.stages.push({w: last ? last.w : "", t: last && last.t !== "" && last.t != null ? (+last.t || 0) + 30 : (num((g.x || {}).bloomT) || "")}); refreshExtras(true); },
+  "del-stage"(el){ state.logDraft.stages.splice(+el.dataset.i, 1); refreshExtras(); syncStageWater(); },
+  calc(){ go("calc"); },
+  "sw-toggle"(){ Sw.toggle(); },
+  "sw-split"(){ Sw.split(); },
+  "sw-reset"(){ Sw.reset(); },
   "pick-copy"(){ state.overlay = {type:"modepick", kind:"copy"}; render(); },
   "pick-move"(){ state.overlay = {type:"modepick", kind:"move"}; render(); },
   setf(el){
@@ -830,6 +986,17 @@ const actions = {
     if (b.mode !== "aeropress") { ["orient","filter","steep","press","topup"].forEach(k => delete g[k]); }
     else { ["steep","press"].forEach(k => { if (g[k] === "" || g[k] == null) delete g[k]; else g[k] = +g[k] || 0; }); delete g.time; delete g.machine; delete g.method; }
     ["grinder","machine","grind","comments"].forEach(k => g[k] = (g[k]||"").trim());
+    const KEEP = {espresso:["preinf","bar","basket","wdt","wprof"], aeropress:["stirs","bloomW","force","wprof"], perc:["bloomW","bloomT","dripper","filterT","rinse","wprof"], switch:["bloomW","bloomT","steepT","release"], french:["steepT","crust","skim"], moka:["heat","start"], cold:["hours","dilute","where"], ap:[]};
+    const keep = KEEP[b.mode === "espresso" || b.mode === "aeropress" ? b.mode : FAMILY(g.method)] || [];
+    const x = {}; Object.entries(g.x || {}).forEach(([k, v]) => { if (keep.includes(k) && v !== "" && v != null) x[k] = XTEXT.includes(k) ? String(v).trim().slice(0, 40) : /^[a-z]+$/.test(String(v)) ? String(v) : (num(v) || 0); }); Object.keys(x).forEach(k => { if (x[k] === "") delete x[k]; });
+    if (Object.keys(x).length) g.x = x; else delete g.x;
+    g.stages = (g.stages || []).filter(s => num(s.w)).map(s => { const o = {w: num(s.w), t: s.t === "" || s.t == null ? null : Math.round(num(s.t))}; if ((s.n || "").trim()) o.n = s.n.trim().slice(0, 40); return o; });
+    const sens = {}; SENS.forEach(([k]) => { const v = +((g.sens || {})[k]) || 0; if (v >= 1 && v <= 10) sens[k] = v; });
+    if (Object.keys(sens).length) g.sens = sens; else delete g.sens;
+    g.tags = [...new Set((g.tags || []).map(t => String(t).trim().slice(0, 24)).filter(Boolean))].slice(0, 12); if (!g.tags.length) delete g.tags;
+    if (!g.stages.length || b.mode !== "pour" || FAMILY(g.method) !== "perc") delete g.stages;
+    if (g.target === "" || !num(g.target)) delete g.target; else g.target = num(g.target);
+    delete g._manual; delete g._auto;
     if (g.time !== "" && g.time != null) g.time = +g.time || 0;
     b.logs = b.logs || [];
     const w = MODE_WORD[b.mode || "pour"][0];
@@ -867,6 +1034,233 @@ const actions = {
   },
 };
 
+
+/* ================= taste, bean details, journal, compare, analytics ================= */
+const SENS = [["aroma","Aroma"],["acidity","Acidity"],["sweetness","Sweetness"],["bitterness","Bitterness"],["body","Body"],["clarity","Clarity"],["balance","Balance"],["aftertaste","Aftertaste"],["overall","Overall"]];
+const FLAVOURS = ["Floral","Fruity","Citrus","Berry","Stone fruit","Tropical","Chocolate","Caramel","Nutty","Spicy","Earthy","Herbal","Sweet","Tea-like","Winey","Syrupy"];
+const BEAN_MORE = [["region","Region","e.g. Huila, Chikmagalur",40],["farm","Farm / producer","e.g. Finca El Paraiso",40],["variety","Variety","e.g. Gesha, SL28",40],["altitude","Altitude","e.g. 1,900 masl",20],["harvest","Harvest year","e.g. 2026",10],["rest","Resting period","e.g. 14",3],["price","Price paid","e.g. 950",8],["storage","Storage","e.g. Valved bag, airtight jar",40]];
+const SERIES = ["var(--accent)","#4f7cac","#6f9a4a","#9a5fa8"];
+const score = g => g.sens && g.sens.overall ? g.sens.overall : g.rating ? g.rating * 2 : null;
+const tagChips = g => FLAVOURS.concat((g.tags || []).filter(t => !FLAVOURS.includes(t))).map(t => { const on = (g.tags || []).includes(t); return `<button class="chip sm ${on ? "on" : ""}" data-act="tag" data-v="${esc(t)}" aria-pressed="${on}">${esc(t)}</button>`; }).join("");
+function radarSVG(list, size, labels){
+  const ax = SENS.filter(([k]) => k !== "overall"), n = ax.length, pad = labels ? 58 : 4, r = size / 2 - pad, c = size / 2;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [c + Math.cos(a) * r * v / 10, c + Math.sin(a) * r * v / 10]; };
+  const ring = v => ax.map((_, i) => pt(i, v).map(z => z.toFixed(1)).join(",")).join(" ");
+  let out = `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="Taste radar">`;
+  [2.5, 5, 7.5, 10].forEach(v => out += `<polygon points="${ring(v)}" fill="none" stroke="var(--line)" stroke-width="1"/>`);
+  ax.forEach((_, i) => { const [x, y] = pt(i, 10); out += `<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`; });
+  list.forEach((s, j) => { const col = SERIES[j % SERIES.length]; out += `<polygon points="${ax.map(([k], i) => pt(i, +(s.sens || {})[k] || 0).map(z => z.toFixed(1)).join(",")).join(" ")}" fill="${col}" fill-opacity="${list.length > 1 ? .18 : .3}" stroke="${col}" stroke-width="1.6"/>`; });
+  if (labels) ax.forEach(([, nm], i) => { const [x, y] = pt(i, 12.6); out += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${nm}</text>`; });
+  return out + "</svg>";
+}
+function beanInfoHTML(b){
+  const rows = BEAN_MORE.filter(([k]) => b[k]).map(([k, n]) => [n, k === "rest" ? b[k] + " days" : b[k]]);
+  if (b.roastDate) {
+    const days = Math.floor((Date.parse(today()) - Date.parse(b.roastDate)) / 864e5);
+    if (days >= 0) rows.unshift(["Roast age", days + (days === 1 ? " day" : " days") + (b.rest ? (days >= +b.rest ? " · rested" : ` · ready in ${+b.rest - days} d`) : "")]);
+  }
+  const used = (b.logs || []).reduce((n, g) => n + (num(g.dose) || 0), 0);
+  if (used) rows.push(["Coffee used", Math.round(used) + " g in " + b.logs.length + (b.logs.length === 1 ? " brew" : " brews")]);
+  if (!rows.length && !b.notes) return "";
+  return `<div class="binfo">${rows.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}${b.notes ? `<p>${esc(b.notes)}</p>` : ""}</div>`;
+}
+const allBrews = () => state.beans.flatMap(b => (b.logs || []).map((g, i) => ({b, g, i, key: b.id + ":" + i})));
+const J = {q:"", mode:"", sort:"new", pick:[]};
+function journalRows(){
+  const q = J.q.trim().toLowerCase();
+  let r = allBrews().filter(({b, g}) => (!J.mode || (b.mode || "pour") === J.mode) &&
+    (!q || [b.name, b.brand, b.origin, g.grinder, g.method, g.machine, g.comments, g.grind, (g.tags || []).join(" ")].join(" ").toLowerCase().includes(q)));
+  const t = ({g}) => g.createdAt || Date.parse(g.date || 0) || 0;
+  r.sort(J.sort === "old" ? (a, z) => t(a) - t(z) : J.sort === "best" ? (a, z) => (score(z.g) || 0) - (score(a.g) || 0) || t(z) - t(a) : (a, z) => t(z) - t(a));
+  return r;
+}
+function journalList(){
+  const rows = journalRows();
+  if (!rows.length) return `<div class="none">${allBrews().length ? "No brews match. Try clearing the search." : "No brews logged yet."}</div>`;
+  return rows.map(({b, g, i, key}) => { const sc = score(g), on = J.pick.includes(key), out = b.mode === "espresso" ? g.yield : g.water;
+    return `<div class="jrow"><button class="jmain" data-act="j-open" data-id="${esc(b.id)}" data-i="${i}"><b>${esc(b.name || "Beans")}</b><span>${esc([MODE_WORD[b.mode || "pour"][2] + (g.method && b.mode === "pour" ? " · " + g.method : ""), fmtLong(g.date)].join(" · "))}</span>
+      <small>${esc([g.dose && out ? `${g.dose} g / ${out} g (${ratioOf(g.dose, out)})` : "", g.tempC != null ? tempTxt(g.tempC) : "", g.time ? timeTxt(g.time) : g.steep ? timeTxt(g.steep) + " steep" : ""].filter(Boolean).join(" · "))}</small></button>
+      <em>${sc ? sc + "/10" : ""}</em><label class="jpick"><input type="checkbox" data-act="j-pick" data-k="${esc(key)}" ${on ? "checked" : ""}> Compare</label></div>`; }).join("");
+}
+function vJournal(){
+  J.pick = J.pick.filter(k => allBrews().some(x => x.key === k));
+  return bar(iconBtn("go", "back", "Back", 'data-to="home"'), "Journal", "") + `
+  <div class="field" style="margin-top:6px"><div class="inrow"><input data-q="q" value="${esc(J.q)}" placeholder="Search bean, roaster, grinder, notes, flavours" aria-label="Search brews" autocomplete="off"></div></div>
+  <div class="two"><div class="field"><div class="inrow"><select data-j="mode" aria-label="Method"><option value="">All methods</option>${MODES.map(m => `<option value="${m}" ${J.mode === m ? "selected" : ""}>${MODE_WORD[m][2]}</option>`).join("")}</select></div></div>
+    <div class="field"><div class="inrow"><select data-j="sort" aria-label="Sort"><option value="new" ${J.sort==="new"?"selected":""}>Newest first</option><option value="old" ${J.sort==="old"?"selected":""}>Oldest first</option><option value="best" ${J.sort==="best"?"selected":""}>Best rated</option></select></div></div></div>
+  <div id="jlist">${journalList()}</div>
+  <div style="height:110px"></div>
+  ${J.pick.length ? `<div class="dock"><div class="dock-in"><button class="btn" data-act="go" data-to="compare" ${J.pick.length < 2 ? "disabled" : ""}>${J.pick.length < 2 ? "Tick one more brew to compare" : `Compare ${J.pick.length} brews`}</button></div></div>` : ""}`;
+}
+function vCompare(){
+  const list = J.pick.map(k => allBrews().find(x => x.key === k)).filter(Boolean).slice(0, 4);
+  if (list.length < 2) { state.screen = "journal"; return vJournal(); }
+  const out = ({b, g}) => b.mode === "espresso" ? g.yield : g.water;
+  const rows = [
+    ["Bean", x => x.b.name || "—"], ["Method", x => MODE_WORD[x.b.mode || "pour"][2] + (x.g.method && x.b.mode === "pour" ? " · " + x.g.method : "")], ["Date", x => fmtLong(x.g.date) || "—"],
+    ["Dose", x => x.g.dose ? x.g.dose + " g" : "—"], ["Water / yield", x => out(x) ? out(x) + " g" : "—"], ["Ratio", x => ratioOf(x.g.dose, out(x))],
+    ["Temp", x => tempTxt(x.g.tempC)], ["Time", x => x.g.time ? timeTxt(x.g.time) : x.g.steep ? timeTxt(x.g.steep) + " steep" : "—"],
+    ["Grind", x => x.g.grind || "—"], ["Grinder", x => x.g.grinder || "—"], ["Details", x => xSummary(x.b, x.g) || "—"],
+    ["Stars", x => x.g.rating ? "★".repeat(x.g.rating) : "—"],
+  ].concat(SENS.map(([k, n]) => [n, x => (x.g.sens || {})[k] ? x.g.sens[k] + "/10" : "—"])).concat([["Flavours", x => (x.g.tags || []).join(", ") || "—"], ["Notes", x => x.g.comments || "—"]]);
+  const hasSens = list.some(x => x.g.sens);
+  return bar(iconBtn("go", "back", "Back", 'data-to="journal"'), "Compare", "") + `
+  ${hasSens ? `<div class="radar-big">${radarSVG(list.map(x => ({sens: x.g.sens})), 300, true)}</div>` : `<p class="why">Rate the taste profile on these brews to see their radar charts overlaid.</p>`}
+  <div class="legend">${list.map((x, j) => `<span><i style="background:${SERIES[j]}"></i>${esc(x.b.name || "Beans")} · ${esc(fmtLong(x.g.date))}</span>`).join("")}</div>
+  <div class="hint">Rows that differ are highlighted.</div>
+  <div class="cmpwrap"><table class="cmp"><tbody>${rows.map(([n, f]) => { const vals = list.map(f), diff = new Set(vals).size > 1;
+    return `<tr class="${diff ? "diff" : ""}"><th>${n}</th>${vals.map((v, j) => `<td>${j === 0 ? "" : ""}${esc(v)}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>
+  <button class="btn ghost" style="margin-top:14px" data-act="j-clear">Clear selection</button>
+  <div style="height:30px"></div>`;
+}
+const AN = {period:"all", mode:"", bean:"", x:"tempC", y:"overall"};
+const AXES_X = [["tempC","Water temp"],["ratio","Ratio (1:x)"],["dose","Dose (g)"],["time","Brew or steep time (s)"],["grindN","Grind (number)"]];
+function anValue(b, g, k){
+  if (k === "tempC") return g.tempC == null ? null : +toUnit(g.tempC);
+  if (k === "ratio") { const d = num(g.dose), o = num(b.mode === "espresso" ? g.yield : g.water); return d && o ? Math.round(o / d * 10) / 10 : null; }
+  if (k === "dose") return num(g.dose);
+  if (k === "time") return num(g.time) || num(g.steep);
+  if (k === "grindN") return num(String(g.grind || "").replace(/[^0-9.]/g, ""));
+  if (k === "overall") return score(g);
+  return (g.sens || {})[k] || null;
+}
+function vAnalytics(){
+  const now = Date.now(), lim = {all: Infinity, "30": 30, "90": 90, "365": 365}[AN.period];
+  const rows = allBrews().filter(({b, g}) => (!AN.mode || (b.mode || "pour") === AN.mode) && (!AN.bean || b.id === AN.bean) && (lim === Infinity || (now - Date.parse(g.date || 0)) / 864e5 <= lim));
+  const scored = rows.filter(r => score(r.g)), avg = scored.length ? Math.round(scored.reduce((n, r) => n + score(r.g), 0) / scored.length * 10) / 10 : null;
+  const grams = Math.round(rows.reduce((n, r) => n + (num(r.g.dose) || 0), 0));
+  // brews per month, last 6 months
+  const months = []; const d0 = new Date(); for (let k = 5; k >= 0; k--) { const d = new Date(d0.getFullYear(), d0.getMonth() - k, 1); months.push({y: d.getFullYear(), m: d.getMonth(), n: 0}); }
+  rows.forEach(({g}) => { const [y, m] = String(g.date || "").split("-").map(Number); const hit = months.find(z => z.y === y && z.m === m - 1); if (hit) hit.n++; });
+  const mx = Math.max(1, ...months.map(z => z.n)), W = 320, H = 150, bw = 34, T = 16;
+  const bars = `<svg viewBox="0 0 ${W} ${H + 24}" width="100%" role="img" aria-label="Brews per month">${months.map((z, i) => { const h = Math.round(z.n / mx * (H - T)), x = 14 + i * 51;
+    return `<rect x="${x}" y="${H - h}" width="${bw}" height="${h}" fill="var(--accent)"/><text x="${x + bw / 2}" y="${H - h - 4}" text-anchor="middle" font-size="11" fill="var(--ink)">${z.n || ""}</text><text x="${x + bw / 2}" y="${H + 16}" text-anchor="middle" font-size="11" fill="var(--muted)">${MON[z.m]}</text>`; }).join("")}<line x1="8" y1="${H}" x2="${W - 4}" y2="${H}" stroke="var(--line)"/></svg>`;
+  // methods
+  const mc = {}; rows.forEach(({b, g}) => { const k = b.mode === "pour" ? (g.method || "Pour over") : MODE_WORD[b.mode || "pour"][2]; mc[k] = (mc[k] || 0) + 1; });
+  const mlist = Object.entries(mc).sort((a, z) => z[1] - a[1]), mmax = Math.max(1, ...mlist.map(x => x[1]));
+  // best beans
+  const bb = {}; scored.forEach(({b, g}) => { (bb[b.id] = bb[b.id] || {b, s: 0, n: 0}); bb[b.id].s += score(g); bb[b.id].n++; });
+  const best = Object.values(bb).map(x => ({...x, a: Math.round(x.s / x.n * 10) / 10})).sort((a, z) => z.a - a.a).slice(0, 5);
+  // scatter
+  const pts = rows.map(({b, g}) => [anValue(b, g, AN.x), anValue(b, g, AN.y)]).filter(([x, y]) => x != null && y != null && isFinite(x));
+  let sc = `<div class="none">Not enough brews with both values yet. Log temperature and rate the taste to see a pattern.</div>`;
+  if (pts.length) {
+    const xs = pts.map(p => p[0]), lo = Math.min(...xs), hi = Math.max(...xs), span = hi - lo || 1, x0 = lo - span * .08, x1 = hi + span * .08;
+    const SW = 320, SH = 200, L0 = 28, B0 = 22, px = x => L0 + (x - x0) / (x1 - x0) * (SW - L0 - 8), py = y => 8 + (1 - y / 10) * (SH - B0 - 8);
+    const fmt = v => Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
+    sc = `<svg viewBox="0 0 ${SW} ${SH}" width="100%" role="img" aria-label="Scatter chart">${[0, 5, 10].map(v => `<line x1="${L0}" y1="${py(v)}" x2="${SW - 8}" y2="${py(v)}" stroke="var(--line)"/><text x="${L0 - 6}" y="${py(v) + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${v}</text>`).join("")}
+      ${[x0 + (x1 - x0) * .1, (x0 + x1) / 2, x1 - (x1 - x0) * .1].map(v => `<text x="${px(v)}" y="${SH - 6}" text-anchor="middle" font-size="10" fill="var(--muted)">${fmt(v)}</text>`).join("")}
+      ${pts.map(([x, y]) => `<circle cx="${px(x).toFixed(1)}" cy="${py(y).toFixed(1)}" r="5" fill="var(--accent)" fill-opacity=".75"/>`).join("")}</svg>`;
+  }
+  const sel = (k, opts) => `<div class="field"><div class="inrow"><select data-an="${k}" aria-label="${k}">${opts.map(([v, n]) => `<option value="${esc(v)}" ${AN[k] === v ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div></div>`;
+  return bar(iconBtn("go", "back", "Back", 'data-to="home"'), "Analytics", "") + `
+  <div class="two">${sel("period", [["all","All time"],["30","Last 30 days"],["90","Last 90 days"],["365","Last year"]])}${sel("mode", [["", "All methods"]].concat(MODES.map(m => [m, MODE_WORD[m][2]])))}</div>
+  ${sel("bean", [["", "All beans"]].concat(state.beans.map(b => [b.id, (b.name || "Beans") + " · " + MODE_WORD[b.mode || "pour"][2]])))}
+  <div class="stats"><div><b>${rows.length}</b><small>Brews</small></div><div><b>${grams}<span style="font-size:14px"> g</span></b><small>Coffee brewed</small></div><div><b>${avg ?? "—"}</b><small>Avg score /10</small></div></div>
+  <div class="sec-h">Brews per month</div>${bars}
+  <div class="sec-h">Most-used methods</div>${mlist.length ? `<div class="hbars">${mlist.map(([k, n]) => `<div><span>${esc(k)}</span><i style="width:${Math.round(n / mmax * 100)}%"></i><b>${n}</b></div>`).join("")}</div>` : `<div class="none">No brews in this filter.</div>`}
+  <div class="sec-h">Highest-rated beans</div>${best.length ? `<div class="hbars">${best.map(x => `<div><span>${esc(x.b.name || "Beans")}</span><i style="width:${x.a * 10}%"></i><b>${x.a}</b></div>`).join("")}</div><div class="hint">Score is the Overall taste rating, or stars × 2 when there's no taste profile.</div>` : `<div class="none">Rate some brews to see this.</div>`}
+  <div class="sec-h">What changes the taste?</div>
+  <div class="two">${sel("x", AXES_X)}${sel("y", [["overall","Score"]].concat(SENS.filter(([k]) => k !== "overall")))}</div>
+  ${sc}
+  <div class="hint">Each dot is one brew. A pattern is a hint, not proof: other things change between brews too.</div>
+  <div style="height:30px"></div>`;
+}
+const AIT = {busy:false, out:""};
+Object.assign(actions, {
+  tag(el){ const g = state.logDraft, t = el.dataset.v; g.tags = g.tags || []; g.tags = g.tags.includes(t) ? g.tags.filter(x => x !== t) : g.tags.concat(t); const on = g.tags.includes(t); el.classList.toggle("on", on); el.setAttribute("aria-pressed", on); },
+  "tag-add"(){ const i = document.getElementById("tag-new"), t = (i && i.value || "").trim().slice(0, 24); if (!t) return; const g = state.logDraft; g.tags = g.tags || []; if (!g.tags.includes(t)) g.tags.push(t); i.value = ""; document.getElementById("tags").innerHTML = tagChips(g); },
+  "j-open"(el){ state.params = {id: el.dataset.id}; actions["edit-log"](el); },
+  "j-pick"(el, e){ const k = el.dataset.k; J.pick = el.checked ? [...new Set(J.pick.concat(k))].slice(-4) : J.pick.filter(x => x !== k); const y = scrollY; render(); scrollTo(0, y); },
+  "j-clear"(){ J.pick = []; go("journal"); },
+  async "ai-test"(){
+    if (!(Cloud.user && Cloud.sb)) { AIT.out = "Sign in first, then test."; render(); return; }
+    AIT.busy = true; AIT.out = ""; render();
+    try {
+      const { data } = await Cloud.sb.auth.getSession(); const token = data && data.session ? data.session.access_token : null;
+      const res = await fetch("/api/recipe", {method:"POST", headers:{"Content-Type":"application/json", Authorization:"Bearer " + token}, body:JSON.stringify({action:"ping"})});
+      let out = {}; try { out = await res.json(); } catch {}
+      if (res.status === 404) AIT.out = "The /api/recipe file isn't on your site. Re-upload the api folder to GitHub.";
+      else if (out.error === "not_configured") AIT.out = "Vercel is missing GEMINI_API_KEY, SUPABASE_URL or SUPABASE_ANON_KEY. Add them in Vercel → Settings → Environment Variables, then redeploy.";
+      else if (out.error === "unauthorized") AIT.out = "Sign-in check failed. Sign out and in again. If it keeps failing, SUPABASE_ANON_KEY in Vercel doesn't match this project.";
+      else if (!out.checks) AIT.out = "Unexpected answer from the server (" + res.status + ").";
+      else AIT.out = out.checks.map(c => `<div class="${c.ok ? "ok" : "bad"}"><b>${c.ok ? "✓" : "✗"} ${esc(c.model)}${c.search ? " + Google Search" : ""}</b><span>${c.ok ? (c.ms / 1000).toFixed(1) + " s" : "Error " + c.status + ": " + esc(c.message || "no detail")}</span></div>`).join("") + `<p class="set-p">Copy what's red and send it to me if anything fails.</p>`;
+    } catch (e) { AIT.out = "Couldn't reach your server. Check your connection."; }
+    AIT.busy = false; if (state.screen === "settings") { const y = scrollY; render(); scrollTo(0, y); }
+  },
+});
+
+/* ================= dynamic brew form helpers ================= */
+function setField(k, v){ const g = state.logDraft; g[k] = v; const el = document.getElementById("f-" + k); if (el) el.value = v; const c = document.querySelector(`[data-cnt="${k}"]`); if (c) c.textContent = `${v.length}/${L.num}`; }
+function refreshExtras(focusLast){
+  const b = getBean(state.params.id), box = document.getElementById("extras"); if (!b || !box) return;
+  box.innerHTML = methodExtras(b, state.logDraft);
+  if (focusLast) { const ins = box.querySelectorAll('[data-sk="w"]'); if (ins.length) ins[ins.length - 1].focus(); }
+}
+function syncStageWater(){
+  const g = state.logDraft, b = getBean(state.params.id); if (!g || !b || b.mode !== "pour") return;
+  const s = document.getElementById("stage-sum"); if (s) s.textContent = stageSumTxt(g);
+  if (!(g.stages || []).length || g._manual) return;
+  const t = stageTotal(g); if (!t) return;
+  if (num(g.water) && String(g.water) !== String(g._auto)) { if (s) s.textContent = `Bloom + pours = ${Math.round(t * 10) / 10} g, of ${g.water} g planned.`; return; }
+  g._auto = String(Math.round(t * 10) / 10);
+  setField("water", g._auto);
+  if (num(g.dose)) { const r = document.getElementById("ratio"); if (r) r.textContent = ratioOf(g.dose, g.water); if (num(g.target)) { g.target = String(Math.round(t / num(g.dose) * 10) / 10); const tt = document.getElementById("f-target"); if (tt) tt.value = g.target; } }
+}
+
+/* ================= calculators + stopwatch ================= */
+const Calc = {
+  v: {rc:"15", rw:"250", dw:"300", dr:"16", wd:"18", wr:"16.5", c:"93", f:"", g:"250", oz:"", floz:""},
+  set(k, val){
+    this.v[k] = val; const n = x => num(this.v[x]);
+    if (k === "c") { this.v.f = val === "" ? "" : String(Math.round((n("c") * 9 / 5 + 32) * 10) / 10); }
+    if (k === "f") { this.v.c = val === "" ? "" : String(Math.round(((n("f") - 32) * 5 / 9) * 10) / 10); }
+    if (k === "g") { this.v.oz = val === "" ? "" : String(Math.round(n("g") / 28.3495 * 100) / 100); this.v.floz = val === "" ? "" : String(Math.round(n("g") / 29.5735 * 100) / 100); }
+    if (k === "oz") { this.v.g = val === "" ? "" : String(Math.round(n("oz") * 28.3495 * 10) / 10); this.v.floz = val === "" ? "" : String(Math.round(num(this.v.g) / 29.5735 * 100) / 100); }
+    if (k === "floz") { this.v.g = val === "" ? "" : String(Math.round(n("floz") * 29.5735 * 10) / 10); this.v.oz = val === "" ? "" : String(Math.round(num(this.v.g) / 28.3495 * 100) / 100); }
+    this.paint(k);
+  },
+  out(){ const n = x => num(this.v[x]);
+    return { ratio: n("rc") && n("rw") ? "1 : " + (Math.round(n("rw") / n("rc") * 100) / 100) : "—",
+             dose: n("dw") && n("dr") ? (Math.round(n("dw") / n("dr") * 10) / 10) + " g" : "—",
+             water: n("wd") && n("wr") ? Math.round(n("wd") * n("wr")) + " g" : "—" }; },
+  paint(skip){
+    const o = this.out(); ["ratio","dose","water"].forEach(k => { const e = document.getElementById("co-" + k); if (e) e.textContent = o[k]; });
+    ["c","f","g","oz","floz"].forEach(k => { if (k === skip) return; const e = document.querySelector(`[data-c="${k}"]`); if (e) e.value = this.v[k]; });
+  },
+};
+const Sw = {
+  h:null, start:0, acc:0, splits:[],
+  now(){ return this.acc + (this.h ? Date.now() - this.start : 0); },
+  fmt(ms){ const t = Math.floor(ms / 100); return Math.floor(t / 600) + ":" + String(Math.floor(t / 10) % 60).padStart(2, "0") + "." + (t % 10); },
+  toggle(){ if (this.h) { this.acc = this.now(); clearInterval(this.h); this.h = null; } else { this.start = Date.now(); this.h = setInterval(() => this.paint(), 100); } this.paintAll(); },
+  split(){ if (!this.now()) return; this.splits.push(this.now()); this.paintAll(); },
+  reset(){ clearInterval(this.h); this.h = null; this.acc = 0; this.splits = []; this.paintAll(); },
+  paint(){ if (state.screen !== "calc") { return; } const e = document.getElementById("sw-t"); if (e) e.textContent = this.fmt(this.now()); },
+  paintAll(){ if (state.screen === "calc") { const y = scrollY; render(); scrollTo(0, y); } },
+};
+function vCalc(){
+  const c = Calc.v, o = Calc.out(), inp = (k, label, suf) => `<div class="field"><label for="c-${k}"><span>${label}</span></label><div class="inrow"><input id="c-${k}" data-c="${k}" inputmode="decimal" maxlength="7" value="${esc(c[k])}" autocomplete="off">${suf ? `<span class="suf">${suf}</span>` : ""}</div></div>`;
+  const res = (id, label, v) => `<div class="ratio"><span>${label}</span><b id="co-${id}">${v}</b></div>`;
+  return bar(iconBtn("go", "back", "Back", 'data-to="home"'), "Calculators", "") + `
+  <div class="sec-h">Brew timer</div>
+  <div class="tm" style="padding:0"><div class="now" id="sw-t" style="font-size:56px;margin:8px 0">${Sw.fmt(Sw.now())}</div>
+    <div class="row3" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" data-act="sw-toggle">${Sw.h ? "Pause" : Sw.now() ? "Resume" : "Start"}</button><button class="btn ghost" data-act="sw-split">Split</button><button class="btn ghost" data-act="sw-reset">Reset</button></div>
+    ${Sw.splits.length ? `<ol class="steps">${Sw.splits.map((t, i) => `<li><i>${i + 1}</i><span>Split</span><em>${Sw.fmt(t)}${i ? " (+" + Sw.fmt(t - Sw.splits[i - 1]) + ")" : ""}</em></li>`).join("")}</ol>` : ""}</div>
+  <div class="sec-h">Coffee to water ratio</div>
+  <div class="two">${inp("rc", "Coffee", "g")}${inp("rw", "Water", "g")}</div>${res("ratio", "Brewing ratio", o.ratio)}
+  <div class="sec-h">How much coffee?</div>
+  <div class="two">${inp("dw", "Target water", "g")}${inp("dr", "Ratio 1:", "")}</div>${res("dose", "Coffee needed", o.dose)}
+  <div class="sec-h">How much water?</div>
+  <div class="two">${inp("wd", "Coffee dose", "g")}${inp("wr", "Ratio 1:", "")}</div>${res("water", "Water needed", o.water)}
+  <div class="sec-h">Temperature</div>
+  <div class="two">${inp("c", "Celsius", "°C")}${inp("f", "Fahrenheit", "°F")}</div>
+  <div class="hint">Typical pour over: 90 to 96 °C. Light roasts sit higher, dark roasts lower.</div>
+  <div class="sec-h">Weight and volume</div>
+  <div class="two">${inp("g", "Grams / ml", "g")}${inp("oz", "Ounces", "oz")}</div>${inp("floz", "US fluid ounces", "fl oz")}
+  <div class="hint">Water: 1 g is about 1 ml.</div>
+  <div style="height:40px"></div>`;
+}
 
 /* ================= recipes (AI ideas, import from your book, step timer) ================= */
 const fmtClock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
@@ -1110,7 +1504,7 @@ const beanInfo = b => b ? {name:b.name, brand:b.brand, origin:b.origin, flavour:
 Object.assign(actions, {
   "improve-logs"(){
     const b = getBean(state.params.id); if (!b) return;
-    const logs = (b.logs || []).slice(-3).map(g => ({dose:g.dose, water:g.water, yield:g.yield, grind:g.grind, tempC:g.tempC, time:g.time, steep:g.steep, press:g.press, orient:g.orient, filter:g.filter, method:g.method, grinder:g.grinder, serve:g.serve, drink:g.drink, rating:g.rating, notes:g.comments}));
+    const logs = (b.logs || []).slice(-3).map(g => ({dose:g.dose, water:g.water, yield:g.yield, grind:g.grind, tempC:g.tempC, time:g.time, steep:g.steep, press:g.press, orient:g.orient, filter:g.filter, method:g.method, grinder:g.grinder, serve:g.serve, drink:g.drink, rating:g.rating, notes:g.comments, taste:g.sens, flavours:g.tags, extras:g.x, pours:g.stages}));
     Rec.improve(b.mode || "pour", beanInfo(b), {lastBrews:logs}, b.id);
   },
   "improve-rec"(){
@@ -1445,7 +1839,7 @@ document.addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.matches('[role="button"][data-act]')) { e.preventDefault(); e.target.click(); }
   if (e.key === "Escape" && state.overlay) { state.overlay = null; render(); }
 });
-const NUMERIC = new Set(["grams","dose","water","yield","time","temp","ice","steep","press","topup"]);
+const NUMERIC = new Set(["grams","dose","water","yield","time","temp","ice","steep","press","topup","target"]);
 document.addEventListener("input", e => {
   const el = e.target;
   if (el.dataset.color && state.draft) {
@@ -1454,6 +1848,23 @@ document.addEventListener("input", e => {
     return;
   }
   if (el.dataset.r) { Rec.imp[el.dataset.r] = el.value; return; }
+  if (el.dataset.c != null) { const v = cleanNum(el.value, 7); if (v !== el.value) el.value = v; Calc.set(el.dataset.c, v); return; }
+  if (el.dataset.sens && state.logDraft) { const g = state.logDraft; g.sens = g.sens || {}; g.sens[el.dataset.sens] = +el.value; const o = document.getElementById("sv-" + el.dataset.sens); if (o) o.textContent = +el.value ? el.value + "/10" : "—"; return; }
+  if (el.dataset.xt && state.logDraft) { const g = state.logDraft; g.x = g.x || {}; g.x[el.dataset.xt] = el.value; return; }
+  if (el.dataset.st != null && el.dataset.sk === "n" && state.logDraft) { state.logDraft.stages[+el.dataset.st].n = el.value; return; }
+  if (el.dataset.q != null) { const y = scrollY; J[el.dataset.q] = el.value; const box = document.getElementById("jlist"); if (box) box.innerHTML = journalList(); return; }
+  if (el.dataset.x && state.logDraft) {
+    const v = cleanNum(el.value, +el.getAttribute("maxlength") || 5); if (v !== el.value) el.value = v;
+    const g = state.logDraft; g.x = g.x || {}; g.x[el.dataset.x] = v;
+    if (el.dataset.x === "bloomW") syncStageWater();
+    return;
+  }
+  if (el.dataset.st != null && state.logDraft) {
+    const v = cleanNum(el.value, el.dataset.sk === "w" ? 5 : 4); if (v !== el.value) el.value = v;
+    state.logDraft.stages[+el.dataset.st][el.dataset.sk] = v;
+    if (el.dataset.sk === "w") syncStageWater();
+    return;
+  }
   const k = el.dataset.f; if (!k) return;
   const target = state.screen === "log-form" ? state.logDraft : state.draft; if (!target) return;
   let v = el.value;
@@ -1462,10 +1873,21 @@ document.addEventListener("input", e => {
   const cnt = document.querySelector(`[data-cnt="${k}"]`);
   if (cnt) { const max = +el.getAttribute("maxlength") || L[k]; cnt.textContent = `${v.length}/${max}`; cnt.classList.toggle("full", v.length >= max); }
   if (state.screen === "bean-form") { previewRefresh(); const sb = document.getElementById("save-bean"); if (sb) sb.disabled = !(state.draft.name || "").trim(); }
-  if (state.screen === "log-form") { const r = document.getElementById("ratio"); const b = getBean(state.params.id); if (r && b) r.textContent = ratioOf(target.dose, b.mode === "espresso" ? target.yield : target.water); }
+  if (state.screen === "log-form") {
+    const b = getBean(state.params.id); if (!b) return;
+    const outK = b.mode === "espresso" ? "yield" : "water", tg = num(target.target), d = num(target.dose);
+    // dynamic adjusting: a locked ratio drives the output from the dose; editing the output re-aims the ratio
+    if ((k === "dose" || k === "target") && tg && d) setField(outK, String(Math.round(d * tg * 10) / 10));
+    else if (k === outK && tg && d && num(v)) { target.target = String(Math.round(num(v) / d * 10) / 10); const t = document.getElementById("f-target"); if (t) t.value = target.target; }
+    if (k === outK && b.mode === "pour" && (target.stages || []).length) { const s = document.getElementById("stage-sum"); if (s) s.textContent = "You typed the total yourself; it no longer follows the pours."; target._manual = true; }
+    const r = document.getElementById("ratio"); if (r) r.textContent = ratioOf(target.dose, target[outK]);
+  }
 });
 document.addEventListener("change", e => {
   const el = e.target;
+  if (el.id === "f-method" && state.logDraft) { refreshExtras(); return; }
+  if (el.dataset.j) { J[el.dataset.j] = el.value; render(); return; }
+  if (el.dataset.an) { AN[el.dataset.an] = el.value; const y = scrollY; render(); scrollTo(0, y); return; }
   if (el.dataset.time && state.logDraft) {
     const m = +document.getElementById("f-min").value, s = +document.getElementById("f-sec").value;
     state.logDraft.time = m * 60 + s; return;

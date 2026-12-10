@@ -131,6 +131,25 @@ module.exports = async function handler(req, res) {
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = null; } }
   if (!body || typeof body !== "object") return res.status(400).json({ error: "bad_request" });
+  if (body.action === "ping") {
+    // Diagnostic: tries each model once, plain and with Google Search, and reports what Google said.
+    const pm = process.env.GEMINI_RECIPE_MODEL || process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
+    const fm = process.env.GEMINI_FALLBACK_MODEL || "gemini-flash-latest";
+    const tryOne = async (m, grounded) => {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000); const t0 = Date.now();
+      try {
+        const o = { contents: [{ role: "user", parts: [{ text: "Reply with the single word ok." }] }], generationConfig: { temperature: 0 } };
+        if (grounded) o.tools = [{ google_search: {} }];
+        const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent", { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY }, body: JSON.stringify(o), signal: ctl.signal });
+        const txt = await r.text();
+        let msg = ""; try { const j = JSON.parse(txt); msg = j.error ? j.error.message : ""; } catch (e) { msg = txt.slice(0, 120); }
+        return { model: m, search: grounded, status: r.status, ok: r.ok, ms: Date.now() - t0, message: String(msg || "").slice(0, 220) };
+      } catch (e) { return { model: m, search: grounded, status: 0, ok: false, ms: Date.now() - t0, message: e && e.name === "AbortError" ? "timed out after 15 s" : "could not reach Google" }; }
+      finally { clearTimeout(t); }
+    };
+    const checks = await Promise.all([tryOne(pm, false), tryOne(pm, true)].concat(fm && fm !== pm ? [tryOne(fm, false)] : []));
+    return res.status(200).json({ checks });
+  }
   const action = body.action === "import" ? "import" : body.action === "method" ? "method" : body.action === "improve" ? "improve" : "suggest";
   const mode = MODES.includes(body.mode) ? body.mode : "";
   const str = (v, max) => String(v == null ? "" : v).slice(0, max);
@@ -141,8 +160,9 @@ module.exports = async function handler(req, res) {
     prompt = METHOD(bean); schema = METHOD_SCHEMA; parts = [{ text: prompt }];
   } else if (action === "improve") {
     if (!mode) return res.status(400).json({ error: "bad_request" });
-    const base = JSON.stringify(body.base || {}).slice(0, 5000);
-    prompt = IMPROVE(mode, bean, JSON.parse(base)); parts = [{ text: prompt }];
+    let base = body.base && typeof body.base === "object" ? body.base : {};
+    if (JSON.stringify(base).length > 6000) base = { recipe: base.recipe || null, lastBrews: (base.lastBrews || []).slice(-2) };
+    prompt = IMPROVE(mode, bean, base); parts = [{ text: prompt }];
   } else if (action === "suggest") {
     if (!mode) return res.status(400).json({ error: "bad_request" });
     const library = (Array.isArray(body.library) ? body.library : []).slice(0, 12).map((r) => ({ name: str(r && r.name, 60), dose: str(r && r.dose, 6), water: str(r && r.water, 6), orient: str(r && r.orient, 10), note: str(r && r.note, 100) }));
