@@ -351,6 +351,35 @@ details.more > *:not(summary){margin-bottom:14px}
 .rail-item .bag{transition:transform .25s ease,box-shadow .25s ease}.rail-item:active .bag{transform:scale(.97)}
 @media (hover:hover){.rail-item:hover .bag{transform:translateY(-3px) rotate(-.4deg)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- app colour bases ---------- */
+:root[data-base="clean"]:not([data-dark]){--bg:#F5F5F2;--surface:#FFFFFF;--ink:#121212;--muted:#6B6B6B;--line:#E6E5E0;--btn:#121212;--btn-ink:#FFFFFF;--accent:#D9480F;color-scheme:light}
+:root[data-base="clean"][data-dark]{--bg:#0E0E0F;--surface:#1A1A1C;--ink:#F2F2F2;--muted:#9A9A9E;--line:#2A2A2E;--btn:#F2F2F2;--btn-ink:#0E0E0F;--accent:#FF8A4C;color-scheme:dark}
+:root[data-base="sage"]:not([data-dark]){--bg:#EEF2EC;--surface:#FAFCF8;--ink:#18221B;--muted:#5E6B61;--line:#D7E0D5;--btn:#1F3A2B;--btn-ink:#F3F7F1;--accent:#3F7D58;color-scheme:light}
+:root[data-base="sage"][data-dark]{--bg:#101712;--surface:#19221C;--ink:#E6EFE7;--muted:#93A396;--line:#2A372D;--btn:#CFE5D3;--btn-ink:#101712;--accent:#7CC79A;color-scheme:dark}
+:root[data-base="slate"]:not([data-dark]){--bg:#EEF1F5;--surface:#FFFFFF;--ink:#0F172A;--muted:#5B6476;--line:#DCE1E8;--btn:#1E293B;--btn-ink:#FFFFFF;--accent:#2563EB;color-scheme:light}
+:root[data-base="slate"][data-dark]{--bg:#0B1020;--surface:#151B2E;--ink:#E5E9F2;--muted:#8B93A7;--line:#263049;--btn:#E5E9F2;--btn-ink:#0B1020;--accent:#6EA2FF;color-scheme:dark}
+:root[data-base="noir"]{--bg:#0E0E0F;--surface:#18181A;--ink:#F2F2F2;--muted:#9A9A9E;--line:#29292C;--btn:#F2F2F2;--btn-ink:#0E0E0F;--accent:#E8B04B;color-scheme:dark}
+body{transition:background-color .35s ease,color .35s ease}
+.bases{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.bases button{display:grid;justify-items:center;gap:6px;padding:10px 2px;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh);font-size:12px;font-weight:600}
+.bases button.on{outline:2px solid var(--accent);outline-offset:1px}
+.bases i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.bases b{width:12px;height:12px;border-radius:50%}
+/* ---------- glow behind the bean card ---------- */
+.glow{position:absolute;left:0;right:0;top:0;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 50% 30%,color-mix(in srgb,var(--g2) 55%,transparent),transparent 72%),radial-gradient(90% 60% at 50% 12%,color-mix(in srgb,var(--g1) 65%,transparent),transparent 78%);animation:glow-in .8s ease both}
+@keyframes glow-in{from{opacity:0}to{opacity:1}}
+#app{position:relative;isolation:isolate}
+.rail-item{min-width:0}.rail-item .bag{max-width:100%}.bag-name{overflow-wrap:anywhere}
+/* ---------- real bag photo as the card cover ---------- */
+.bag.has-photo{background:#111;color:#fff}
+.bag-photo{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02)}
+.bag.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.bag.has-photo > *:not(.bag-photo){position:relative;z-index:1}
+.bag.has-photo .bag-notes{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.bag.has-photo .bag-label{background:color-mix(in srgb,var(--l) 86%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:transparent;border-radius:10px}
+.bag.has-photo .bag-table{background:color-mix(in srgb,var(--p) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:10px;overflow:hidden}
+.photobox .seg{margin-bottom:8px}
+.photo-acts{display:flex;flex-wrap:wrap;gap:8px 16px}.photo-acts button{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 
 </head>
@@ -523,7 +552,7 @@ const IC = {
 };
 
 /* ================= state ================= */
-const DEFAULT_SETTINGS = {tempUnit:"C", look:"auto"};
+const DEFAULT_SETTINGS = {tempUnit:"C", look:"auto", base:"clean"};
 const state = {
   mode:"pour", beans:[], settings:{...DEFAULT_SETTINGS},
   screen:"home", params:{}, draft:null, logDraft:null, overlay:null,
@@ -584,10 +613,17 @@ const Store = {
   }
 };
 
+const BASES = [["clean","Clean","#F5F5F2","#121212"],["sage","Sage","#EEF2EC","#1F3A2B"],["slate","Slate","#EEF1F5","#1E293B"],["noir","Noir","#0E0E0F","#F2F2F2"],["classic","Classic","#E8E1D5","#1F1B18"]];
+const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener("change", () => applyLook());
 function applyLook(){
-  const r = document.documentElement;
-  if (state.settings.look === "light" || state.settings.look === "dark") r.setAttribute("data-look", state.settings.look);
+  const r = document.documentElement, lk = state.settings.look;
+  if (lk === "light" || lk === "dark") r.setAttribute("data-look", lk);
   else r.removeAttribute("data-look");
+  r.setAttribute("data-base", state.settings.base || "clean");
+  const dark = lk === "dark" || (lk !== "light" && !!(darkMQ && darkMQ.matches));
+  r.toggleAttribute("data-dark", dark);
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", getComputedStyle(r).getPropertyValue("--bg").trim() || "#F5F5F2");
 }
 
 /* ================= card ================= */
@@ -600,7 +636,9 @@ function cardHTML(b, opt = {}){
   const cnt = (b.logs || []).length;
   const word = b.mode === "espresso" ? "Shots logged" : b.mode === "aeropress" ? "Brews logged" : "Pours logged";
   const c = (v, ph) => v ? esc(v) : `<span class="ph">${ph}</span>`;
-  return `<div class="bag f-${esc(b.labelFont||"condensed")}" style="${cardVars(t)}">
+  const photo = b.photo && b.cover !== "art" && /^data:image\/(jpeg|png|webp);base64,/.test(b.photo);
+  return `<div class="bag f-${esc(b.labelFont||"condensed")}${photo ? " has-photo" : ""}" style="${cardVars(t)}">
+    ${photo ? `<div class="bag-photo" style="background-image:url('${b.photo}')"></div>` : ""}
     <div class="bag-notes">${b.flavour ? esc(b.flavour) : '<span class="ph">Flavour notes</span>'}</div>
     <div class="bag-label st-${esc(b.labelStyle||"block")}">
       <div class="bag-name ${nCls}${noName ? " ph" : ""}">${esc(shown)}</div>
@@ -676,6 +714,7 @@ function vDetail(){
   if (!b) { state.screen = "home"; return vHome(); }
   const w = MODE_WORD[b.mode || "pour"], logs = (b.logs || []).map((g, i) => ({g, i})).reverse();
   return bar(iconBtn("go", "back", "Back", 'data-to="home"'), b.name || "Beans", iconBtn("menu", "more", "Bean options")) + `
+  <div class="glow" style="--g1:${themeOf(b).paper};--g2:${themeOf(b).label}" aria-hidden="true"></div>
   <div class="detail-card">${cardHTML(b)}</div>
   <div class="rate"><span>Coffee rating</span>${starsInput("rate-bean", b.rating)}</div>
   ${coachHTML(b)}
@@ -734,6 +773,12 @@ function vBeanForm(){
   <div class="preview-sticky"><div class="preview" id="preview">${cardHTML(d, {placeholder:true})}</div></div>
   <div class="fields">
     ${scanHTML()}
+    <div class="field photobox">
+      ${d.photo ? `<span class="glabel">Card cover</span><div class="seg"><button data-act="cover" data-v="photo" class="${d.cover !== "art" ? "on" : ""}">Bag photo</button><button data-act="cover" data-v="art" class="${d.cover === "art" ? "on" : ""}">Label design</button></div>
+        <div class="photo-acts"><button data-act="photo-pick">Change photo</button><button data-act="photo-match">Match colours to photo</button><button data-act="photo-del">Remove photo</button></div>`
+      : `<button class="linkrow" data-act="photo-pick"><span>${NAVI.camera}Add a bag photo as the card cover</span><span aria-hidden="true">›</span></button>`}
+      <input type="file" id="photo-file" accept="image/*" hidden>
+    </div>
     ${editing ? "" : `<div class="field"><span class="glabel">Brewing style</span><div class="seg">${MODES.map(k => [k, MODE_WORD[k][2]]).map(([k, n]) => `<button data-act="bmode" data-v="${k}" class="${(d.mode||"pour")===k?"on":""}">${n}</button>`).join("")}</div></div>`}
     ${textField("name", "Coffee name", "e.g. Kalledevarapura Estate", L.name, d.name)}
     ${textField("brand", "Roaster / brand", "e.g. Hermanos Coffee", L.brand, d.brand)}
@@ -817,9 +862,12 @@ function vSettings(){
   return bar("", "Settings", iconBtn("go", "close", "Close", 'data-to="home"')) + `
   <div class="set-h">Temperature unit</div><p class="set-p">Used for water temperature</p>
   <div class="seg"><button data-act="unit" data-v="C" class="${s.tempUnit==="C"?"on":""}">Celsius °C</button><button data-act="unit" data-v="F" class="${s.tempUnit==="F"?"on":""}">Fahrenheit °F</button></div>
-  <div class="set-h">Appearance</div><p class="set-p">The app around your bags</p>
+  <div class="set-h">App colour</div><p class="set-p">The background and buttons around your bags</p>
+  <div class="bases">${BASES.map(([k, n, bg, fg]) => `<button data-act="base" data-v="${k}" class="${(s.base || "clean") === k ? "on" : ""}" aria-pressed="${(s.base || "clean") === k}"><i style="background:${bg}"><b style="background:${fg}"></b></i><span>${n}</span></button>`).join("")}</div>
+  <div class="set-h">Appearance</div><p class="set-p">Light, dark or follow your phone</p>
   <div class="seg">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k, n]) => `<button data-act="look" data-v="${k}" class="${s.look===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="set-h">Your shelf</div>
+  <button class="linkrow" data-act="match-all" style="margin-bottom:10px"><span>${NAVI.camera}Match every card to its bag photo</span><span aria-hidden="true">›</span></button>
   <div class="stats"><div><b>${all.length}</b><small>Bags</small></div><div><b>${all.filter(b => !b.finished).length}</b><small>Open</small></div><div><b>${logs}</b><small>Brews logged</small></div></div>
   <div class="set-h">Account & sync</div>
   ${cloudHTML()}
@@ -1095,6 +1143,19 @@ const actions = {
 };
 
 
+Object.assign(actions, {
+  base(el){ state.settings.base = el.dataset.v; Store.saveSettings(); applyLook(); render(); },
+  cover(el){ state.draft.cover = el.dataset.v; refreshForm(); },
+  "photo-pick"(){ const i = document.getElementById("photo-file"); if (i) i.click(); },
+  "photo-del"(){ delete state.draft.photo; delete state.draft.cover; refreshForm(); },
+  async "photo-match"(){ const d = state.draft; if (!d.photo) return; const cols = await bagColours({}, await dataUrlFile(d.photo)); if (cols) { d.theme = "custom"; d.custom = cols; refreshForm(); toast("Colours matched to the photo"); } },
+  async "match-all"(){
+    let n = 0;
+    for (const b of state.beans) { if (!b.photo) continue; const cols = await bagColours({}, await dataUrlFile(b.photo)); if (cols) { const c = clone(b); c.theme = "custom"; c.custom = cols; Store.saveBean(c); n++; } }
+    toast(n ? `Matched ${n} ${n === 1 ? "card" : "cards"} to their bag photos` : "No bags have a photo yet"); render();
+  },
+});
+
 /* ================= brew coach: reads your last brews, suggests the next one ================= */
 const latestLog = b => (b.logs || [])[(b.logs || []).length - 1];
 const coachFresh = b => { const l = latestLog(b), c = b.coach; return !!(l && c && c.recipe && c.forLog === (l.id || String(b.logs.length - 1))); };
@@ -1156,6 +1217,7 @@ const NAVI = {
   recipes:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
   journal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
   analytics:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   calc:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>'};
 const SENS = [["aroma","Aroma"],["acidity","Acidity"],["sweetness","Sweetness"],["bitterness","Bitterness"],["body","Body"],["clarity","Clarity"],["balance","Balance"],["aftertaste","Aftertaste"],["overall","Overall"]];
 const FLAVOURS = ["Floral","Fruity","Citrus","Berry","Stone fruit","Tropical","Chocolate","Caramel","Nutty","Spicy","Earthy","Herbal","Sweet","Tea-like","Winey","Syrupy"];
@@ -1836,6 +1898,15 @@ const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const hexOf = ([r, g, b]) => "#" + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("").toUpperCase();
 const cdist = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 const satOf = ([r, g, b]) => { const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
+async function photoThumb(file){
+  // a small copy of the bag photo kept with the bean, so the card can show the real bag
+  try {
+    const bmp = await createImageBitmap(file), W = 420, H = Math.round(W * 1.25), c = document.createElement("canvas"); c.width = W; c.height = H;
+    const sc = Math.max(W / bmp.width, H / bmp.height), w = bmp.width * sc, h = bmp.height * sc;
+    c.getContext("2d").drawImage(bmp, (W - w) / 2, (H - h) / 2, w, h);
+    const u = c.toDataURL("image/jpeg", .72); return u.length < 140000 ? u : c.toDataURL("image/jpeg", .5);
+  } catch { return ""; }
+}
 async function photoPalette(file){
   // count colours in a small copy of the photo, ignoring the outer edge (usually table or hand)
   try {
@@ -1865,6 +1936,13 @@ async function bagColours(f, file){
   const band = pal.find(p => p !== paper && p !== label && p.n > .02);
   return {paper: hexOf(paper.c), label: hexOf(label.c), band: band ? hexOf(band.c) : hexOf(label.c.map(v => v + (255 - v) * .55))};
 }
+async function setPhoto(f){
+  const d = state.draft, ph = await photoThumb(f); if (!ph) { toast("Couldn't open that photo"); return; }
+  d.photo = ph; d.cover = "photo";
+  const cols = await bagColours({}, f); if (cols) { d.theme = "custom"; d.custom = cols; }
+  refreshForm(); toast("Bag photo added");
+}
+async function dataUrlFile(u){ const r = await fetch(u); return r.blob(); }
 const Scan = {
   busy:false, note:"",
   async run(files){
@@ -1893,6 +1971,7 @@ const Scan = {
       if (!res.ok) throw {code: out.error || "failed", status: out.status};
       let msg = this.apply(d, out.fields || {});
       const cols = await bagColours(out.fields || {}, files[0]);
+      if (!d.photo) { const ph = await photoThumb(files[0]); if (ph) { d.photo = ph; d.cover = "photo"; } }
       if (cols) { d.theme = "custom"; d.custom = cols; msg += " Card colours matched to your bag (tap any theme to undo)."; }
       this.note = (extra ? "Used the first 4 photos. " : "") + msg + ` (${Math.round((Date.now() - t0) / 1000)}s)`;
     } catch (e) { this.note = scanError(e && e.name === "AbortError" ? {code:"timeout"} : e); }
@@ -2051,6 +2130,7 @@ document.addEventListener("change", e => {
     const m = +document.getElementById("f-min").value, s = +document.getElementById("f-sec").value;
     state.logDraft.time = m * 60 + s; return;
   }
+  if (el.id === "photo-file" && el.files && el.files[0] && state.draft) { const f = el.files[0]; el.value = ""; setPhoto(f); return; }
   if (el.id === "rec-file" && el.files && el.files[0]) { const fl = [...el.files]; el.value = ""; Rec.run("import", fl); return; }
   if (el.id === "scan-file" && el.files && el.files[0]) { const fl = [...el.files]; el.value = ""; Scan.run(fl); return; }
   if (el.id === "import-file" && el.files && el.files[0]) {
