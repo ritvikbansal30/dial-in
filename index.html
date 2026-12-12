@@ -434,6 +434,45 @@ body{transition:background-color .35s ease,color .35s ease}
 :root[data-base="gallery"] .ring .rp{stroke:var(--beanc,var(--ink));filter:none}
 :root[data-base="gallery"] .rail{perspective:none}
 :root[data-base="gallery"] .rail-item{transform:scale(calc(1 - var(--ak) * .06));opacity:calc(1 - var(--ak) * .35)}
+
+/* ================= v2 card: a real bag that flips ================= */
+.bagx{display:grid;perspective:1400px;position:relative}
+.bagx > .bag{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1);border-radius:22px 22px 26px 26px}
+.bagx > .back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center}
+.bagx.flipped > .front{transform:rotateY(-180deg)}
+.bagx.flipped > .back{transform:rotateY(0)}
+.bag.front{min-height:26em;display:flex;flex-direction:column;padding-top:2.2em;background-image:linear-gradient(100deg,rgba(255,255,255,.10),transparent 22%,transparent 78%,rgba(0,0,0,.10)),repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 2px,transparent 2px 4px)}
+.bag-crimp{position:absolute;left:0;right:0;top:0;height:1.5em;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 6px);border-bottom:1px solid rgba(0,0,0,.12);border-radius:22px 22px 0 0;opacity:.7;z-index:2}
+.bag.front .bag-notes{font-family:var(--f-body);text-transform:none;font-weight:600;font-size:.95em;letter-spacing:.01em;min-height:0;opacity:.85;margin-top:.6em}
+.bag.front .bag-label{margin:auto 1.1em;border:none;border-radius:14px;padding:1.4em 1em;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px -12px rgba(0,0,0,.55);min-height:0}
+.bag.front .bag-label.st-outline{border:.3em double var(--l)}
+.bag-foot{display:flex;justify-content:space-between;align-items:center;padding:0 .2em;margin-top:1em}
+.roast-dots{display:flex;gap:.35em}.roast-dots i{width:.55em;height:.55em;border-radius:50%;border:.1em solid currentColor;opacity:.45}.roast-dots i.on{background:currentColor;opacity:1}
+.bag-meta{font-family:var(--f-mono);font-size:.7em;letter-spacing:.08em;opacity:.8}
+.bag.back{padding:1.6em 1.2em}
+.bag.back .bag-notes{font-family:var(--f-body);text-transform:none;font-weight:700;font-size:1.1em}
+.bag.back .bag-table{border-radius:12px;overflow:hidden}
+.bag-hint{text-align:center;font-size:.7em;opacity:.55;margin-top:1em}
+.has-photo .bag-crimp{background:linear-gradient(rgba(0,0,0,.35),transparent)}
+.detail-card{cursor:pointer}
+.fliphint{text-align:center;color:var(--muted);font-size:12.5px;margin:8px 0 0}
+/* shelf */
+.shelf-line{height:10px;margin:-6px 6% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(2px)}
+:root[data-dark] .shelf-line{background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent)}
+.rail{padding-top:16px!important}
+.rail-item{transform:translateY(calc((1 - var(--ak)) * -10px)) scale(calc(1 - var(--ak) * .07))!important}
+/* floating add button */
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:8px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);animation:rise .5s .2s both}
+.fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.fab:active{transform:scale(.94)}
+/* brew timeline */
+.tline{display:flex;align-items:flex-end;gap:6px;height:48px;padding:0 2px 6px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tline button{flex:0 0 14px;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.tline i{display:block;width:10px;height:calc(8px + var(--s) * 34px);border-radius:6px;background:var(--beanc,var(--ink));opacity:calc(.35 + var(--s) * .65);transition:transform .2s}
+.tline button:active i{transform:scaleY(1.15)}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--beanc,var(--ink)) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.logs > .ping{animation:ping .9s ease-out}
+.coach-links{gap:18px!important}
 </style>
 
 </head>
@@ -692,13 +731,22 @@ function cardHTML(b, opt = {}){
   const word = b.mode === "espresso" ? "Shots logged" : b.mode === "aeropress" ? "Brews logged" : "Pours logged";
   const c = (v, ph) => v ? esc(v) : `<span class="ph">${ph}</span>`;
   const photo = b.photo && b.cover !== "art" && /^data:image\/(jpeg|png|webp);base64,/.test(b.photo);
-  return `<div class="bag f-${esc(b.labelFont||"condensed")}${photo ? " has-photo" : ""}" style="${cardVars(t)}">
+  const ri = ROASTS.indexOf(b.roast);
+  const dots = `<div class="roast-dots" aria-label="${b.roast ? esc(b.roast) + " roast" : "Roast not set"}">${ROASTS.map((r, i) => `<i class="${i === ri ? "on" : ""}"></i>`).join("")}</div>`;
+  return `<div class="bagx f-${esc(b.labelFont||"condensed")}" style="${cardVars(t)}">
+   <div class="bag front${photo ? " has-photo" : ""}" style="${cardVars(t)}">
     ${photo ? `<div class="bag-photo" style="background-image:url('${b.photo}')"></div>` : ""}
+    <div class="bag-crimp" aria-hidden="true"></div>
     <div class="bag-notes">${b.flavour ? esc(b.flavour) : '<span class="ph">Flavour notes</span>'}</div>
     <div class="bag-label st-${esc(b.labelStyle||"block")}">
       <div class="bag-name ${nCls}${noName ? " ph" : ""}">${esc(shown)}</div>
       <div class="bag-sub">${sub || '<span class="ph">Roaster · Origin</span>'}</div>
     </div>
+    <div class="bag-foot">${dots}<span class="bag-meta">${b.grams ? esc(b.grams) + " g" : ""}${b.rating ? ` · ${"★".repeat(b.rating)}` : ""}</span></div>
+    ${b.finished ? '<div class="stamp">Finished</div>' : ""}
+   </div>
+   <div class="bag back" style="${cardVars(t)}" aria-hidden="true">
+    <div class="bag-notes">${esc(shown)}</div>
     <div class="bag-table">
       <div class="bag-band"><span>${word}</span><span>${opt.placeholder && !cnt ? "--" : cnt}</span></div>
       <div class="bag-cell lc">${c(b.roast && b.roast + " roast", "-- roast")}</div>
@@ -707,7 +755,8 @@ function cardHTML(b, opt = {}){
       <div class="bag-cell">${c(b.grams && b.grams + " g", "-- g")}</div>
       <div class="bag-stars" aria-label="${b.rating||0} of 5 stars">${starsTxt(b.rating)}</div>
     </div>
-    ${b.finished ? '<div class="stamp">Finished</div>' : ""}
+    <div class="bag-hint">Tap to flip back</div>
+   </div>
   </div>`;
 }
 
@@ -737,13 +786,15 @@ function vHome(){
     <button data-act="go" data-to="analytics">${NAVI.analytics}<span>Analytics</span></button>
     <button data-act="calc">${NAVI.calc}<span>Tools</span></button>
   </nav>
-  <p class="kicker">Your coffee beans${list.length ? ` · ${list.length} ${list.length === 1 ? "bag" : "bags"}` : ""}</p>
+  <p class="kicker">${list.length ? `${list.length} ${list.length === 1 ? "bag" : "bags"} · ${weekBrews()} ${weekBrews() === 1 ? "brew" : "brews"} this week` : "Your coffee beans"}</p>
   ${list.length ? `
     <div class="rail" id="rail">${list.map(b => `<div class="rail-item" role="button" tabindex="0" data-act="open" data-id="${esc(b.id)}" aria-label="Open ${esc(b.name||"beans")}">${cardHTML(b)}</div>`).join("")}</div>
     ${list.length > 1 ? `<div class="dots" id="dots">${list.map((_, i) => `<i class="${i===idx?"on":""}"></i>`).join("")}</div>` : ""}`
   : `<div class="empty"><span class="ex-tag">Example bag</span>${cardHTML(sample)}<p>No ${w[2].toLowerCase()} beans yet. Add a bag to start logging ${w[1]}.</p></div>`}
-  <div class="dock"><div class="dock-in"><button class="btn" data-act="add-beans">Add beans</button></div></div>`;
+  ${list.length ? `<div class="shelf-line" aria-hidden="true"></div>` : ""}
+  <button class="fab" data-act="add-beans" aria-label="Add beans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add beans</span></button>`;
 }
+function weekBrews(){ const lim = Date.now() - 7 * 864e5; return state.beans.reduce((n, b) => n + (b.logs || []).filter(g => (g.createdAt || Date.parse(g.date || 0)) >= lim).length, 0); }
 
 const serveTag = (b, g) => {
   let out = "";
@@ -771,12 +822,13 @@ function vDetail(){
   const w = MODE_WORD[b.mode || "pour"], logs = (b.logs || []).map((g, i) => ({g, i})).reverse();
   return bar(iconBtn("go", "back", "Back", 'data-to="home"'), b.name || "Beans", iconBtn("menu", "more", "Bean options")) + `
   <div class="glow" style="--g1:${themeOf(b).paper};--g2:${themeOf(b).label}" aria-hidden="true"></div>
-  <div class="detail-card">${cardHTML(b)}</div>
+  <div class="detail-card" data-act="flip" role="button" tabindex="0" aria-label="Flip the bag to see its details">${cardHTML(b)}</div>
+  <p class="fliphint">Tap the bag to flip it</p>
   <div class="rate"><span>Coffee rating</span>${starsInput("rate-bean", b.rating)}</div>
   ${coachHTML(b)}
-  <button class="linkrow" data-act="open-recipes" data-id="${esc(b.id)}"><span>${NAVI.recipes}Recipe ideas for these beans</span><span aria-hidden="true">›</span></button>
   ${beanInfoHTML(b)}
   <div class="sec-h">${w[1][0].toUpperCase()+w[1].slice(1)} <small>${logs.length ? "Newest first" : ""}</small></div>
+  ${logs.length > 1 ? `<div class="tline" aria-label="Your brews over time">${(b.logs || []).map((g, i) => { const sc = score(g); return `<button data-act="tl" data-i="${i}" style="--s:${sc ? sc / 10 : 0}" aria-label="Brew ${i + 1}${sc ? ", " + sc + " out of 10" : ""}"><i></i></button>`; }).join("")}</div>` : ""}
   <div class="logs">${logs.length ? logs.map(({g, i}) => `
     <button class="log" data-act="edit-log" data-i="${i}">
       <div class="log-head"><b>${w[0]} ${i+1}</b>${serveTag(b, g)}<span>${esc([fmtLong(g.date), b.mode==="espresso" ? g.machine : b.mode==="aeropress" ? [g.filter ? g.filter + " filter" : "", g.grind].filter(Boolean).join(", ") : g.method, g.grinder, g.serve === "iced" && g.ice ? g.ice + " g ice" : ""].filter(Boolean).join(" · "))}</span><em>${g.rating ? "★".repeat(g.rating) : "›"}</em></div>
@@ -943,7 +995,8 @@ function vOverlay(){
   if (o.type === "menu") {
     const b = getBean(state.params.id);
     return `<div class="scrim" data-act="dismiss"><div class="sheet" role="dialog" aria-label="Bean options">
-      <button class="btn" data-act="edit-bean">Edit bean info</button>
+      <button class="btn" data-act="open-recipes" data-id="${b ? esc(b.id) : ""}">Recipe ideas for these beans</button>
+      <button class="btn ghost" data-act="edit-bean">Edit bean info</button>
       ${b ? `<button class="btn" data-act="pick-copy">Also add to another shelf…</button>
       <button class="btn ghost" data-act="pick-move">Move to another shelf…</button>` : ""}
       <button class="btn" data-act="share">Share card image</button>
@@ -1261,8 +1314,8 @@ function coachHTML(b){
   if (coachFresh(b)) { const r = b.coach.recipe;
     return `<div class="coach"><h3>Before your next ${w}</h3>${coachChanges(r)}
       <div class="coach-spec">${esc(recMeta(r))}${r.grind ? " · grind " + esc(r.grind) : ""}</div>
-      <button class="btn" data-act="coach-use">Brew with these changes</button>
-      <div class="coach-links"><button data-act="coach-open">Steps & timer</button><button data-act="coach-get">Ask again</button></div></div>`; }
+      <button class="btn" data-act="coach-brew">Brew it</button>
+      <div class="coach-links"><button data-act="coach-use">Just log it</button><button data-act="coach-open">See steps</button><button data-act="coach-get">Ask again</button></div></div>`; }
   return `<div class="coach"><h3>Before your next ${w}</h3><p class="why">The coach reads your last brews (amounts, grind, taste notes and ratings) and suggests 1 or 2 changes to try next.</p>
     <button class="btn ghost" data-act="coach-get">Get tips for my next ${w}</button>
     ${Coach.note && Coach.noteFor === b.id ? `<div class="hint" role="status">${esc(Coach.note)}</div>` : ""}</div>`;
@@ -1274,6 +1327,9 @@ function coachBanner(b){
 }
 Object.assign(actions, {
   "coach-get"(){ Coach.get(state.params.id); },
+  "coach-brew"(){ const b = getBean(state.params.id); if (!coachFresh(b)) return; const r = clone(b.coach.recipe); state.cur = r; if (r.steps && r.steps.length) Tm.start(r); else actions["coach-use"](); },
+  flip(el){ const x = el.querySelector(".bagx"); if (x) x.classList.toggle("flipped"); },
+  tl(el){ const i = +el.dataset.i, n = (getBean(state.params.id).logs || []).length; const card = document.querySelectorAll(".logs > *")[n - 1 - i]; if (card) { card.scrollIntoView({behavior:"smooth", block:"center"}); card.classList.remove("ping"); void card.offsetWidth; card.classList.add("ping"); } },
   "coach-use"(){ const b = getBean(state.params.id); if (!coachFresh(b)) return; const r = b.coach.recipe; startLog(r); state.logDraft.comments = "Coach: " + ((r.changes || [])[0] || r.name); render(); },
   "coach-open"(){ const b = getBean(state.params.id); if (!coachFresh(b)) return; state.cur = clone(b.coach.recipe); go("recipe"); },
 });
@@ -1647,7 +1703,7 @@ const Tm = {
   },
   next(){
     const t = state.timer; if (!t) return;
-    if (t.i >= t.rec.steps.length - 1) { t.done = true; t.running = false; this.stop(); this.chime(); render(); return; }
+    if (t.i >= t.rec.steps.length - 1) { t.done = true; t.running = false; this.stop(); this.chime(); try { navigator.vibrate && navigator.vibrate([60, 40, 60, 40, 120]); } catch {} render(); return; }
     t.i++; t.left = t.rec.steps[t.i].secs || 0; this.chime(); render();
   },
   prev(){ const t = state.timer; if (!t || t.i === 0) return; t.i--; t.left = t.rec.steps[t.i].secs || 0; t.done = false; render(); },
