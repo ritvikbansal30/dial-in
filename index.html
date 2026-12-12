@@ -404,6 +404,36 @@ body{transition:background-color .35s ease,color .35s ease}
 .rail{perspective:900px}
 .rail-item{--k:0;--ak:0;transform:scale(calc(1 - var(--ak) * .1)) rotateY(calc(var(--k) * -14deg));opacity:calc(1 - var(--ak) * .45);transition:transform .15s linear,opacity .15s linear;transform-origin:50% 60%}
 #app.enter .rail-item,#app.enter-back .rail-item{animation-fill-mode:backwards}
+
+/* ================= Gallery: the new default design ================= */
+:root[data-base="gallery"]:not([data-dark]):not([data-q1]){--bg:#F4F4F2;--surface:#FFFFFF;--ink:#0A0A0A;--muted:#737373;--line:#E8E8E5;--btn:#0A0A0A;--btn-ink:#FFFFFF;--accent:#0A0A0A;color-scheme:light;--sh:0 1px 2px rgba(0,0,0,.04),0 12px 28px -18px rgba(0,0,0,.25)}
+:root[data-base="gallery"][data-dark]:not([data-q1]){--bg:#000000;--surface:#121212;--ink:#F5F5F5;--muted:#8E8E8E;--line:#242424;--btn:#F5F5F5;--btn-ink:#000000;--accent:#F5F5F5;color-scheme:dark;--sh:0 0 0 1px rgba(255,255,255,.05) inset}
+:root[data-base="gallery"] .bar h1{font-family:var(--f-body);font-weight:650;text-transform:none;letter-spacing:-.01em;font-size:19px}
+:root[data-base="gallery"] .sec-h{font-family:var(--f-body);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--muted);margin:30px 0 12px}
+:root[data-base="gallery"] .sec-h small{letter-spacing:0;text-transform:none}
+:root[data-base="gallery"] .btn{font-family:var(--f-body);font-weight:600;text-transform:none;letter-spacing:0;font-size:16.5px;border-radius:999px;padding:16px 12px}
+:root[data-base="gallery"] .btn.ghost{border:1px solid var(--line);background:var(--surface)}
+:root[data-base="gallery"] .chip{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:600;border-width:1px}
+:root[data-base="gallery"] .kicker{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;margin:26px 0 12px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 0 18px}
+.hero small{display:block;color:var(--muted);font-size:14px;margin-bottom:2px}
+.hero h1{margin:0;font-family:var(--f-body);font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1.05}
+:root[data-base="gallery"] .seg.tabs{background:none;box-shadow:none;border-radius:0;padding:0;gap:22px;grid-auto-columns:max-content;border-bottom:1px solid var(--line)}
+:root[data-base="gallery"] .seg.tabs button{background:none!important;color:var(--muted);border-radius:0;padding:10px 0 12px;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:16px;font-weight:600;position:relative}
+:root[data-base="gallery"] .seg.tabs button.on{color:var(--ink)}
+:root[data-base="gallery"] .seg.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);animation:tabline .3s ease}
+@keyframes tabline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+:root[data-base="gallery"] .seg:not(.tabs) button{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:600}
+:root[data-base="gallery"] .navrow{display:flex!important;gap:8px!important;overflow-x:auto;margin:16px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0!important;padding:0 max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
+:root[data-base="gallery"] .navrow::-webkit-scrollbar{display:none}
+:root[data-base="gallery"] .navrow button{flex:0 0 auto;display:flex!important;align-items:center;gap:8px!important;padding:10px 16px!important;border-radius:999px!important;font-family:var(--f-body);text-transform:none!important;letter-spacing:0!important;font-size:14.5px!important;font-weight:600}
+:root[data-base="gallery"] .navrow svg{width:18px;height:18px}
+:root[data-base="gallery"] .coach{border-left:3px solid var(--beanc,var(--ink))!important;background:var(--surface)}
+:root[data-base="gallery"] .coach h3{color:var(--ink);font-family:var(--f-body);text-transform:none;letter-spacing:-.01em;font-weight:700;font-size:17px}
+:root[data-base="gallery"] .log-head b,:root[data-base="gallery"] .jmain b,:root[data-base="gallery"] .rcp b{font-family:var(--f-body);text-transform:none;letter-spacing:-.01em;font-weight:700;font-size:16px}
+:root[data-base="gallery"] .ring .rp{stroke:var(--beanc,var(--ink));filter:none}
+:root[data-base="gallery"] .rail{perspective:none}
+:root[data-base="gallery"] .rail-item{transform:scale(calc(1 - var(--ak) * .06));opacity:calc(1 - var(--ak) * .35)}
 </style>
 
 </head>
@@ -576,7 +606,7 @@ const IC = {
 };
 
 /* ================= state ================= */
-const DEFAULT_SETTINGS = {tempUnit:"C", look:"auto", base:"roast"};
+const DEFAULT_SETTINGS = {tempUnit:"C", look:"auto", base:"gallery"};
 const state = {
   mode:"pour", beans:[], settings:{...DEFAULT_SETTINGS},
   screen:"home", params:{}, draft:null, logDraft:null, overlay:null,
@@ -637,14 +667,15 @@ const Store = {
   }
 };
 
-const BASES = [["roast","Roast","#0C0B0A","#FF7A1A"],["clean","Clean","#F5F5F2","#121212"],["sage","Sage","#EEF2EC","#1F3A2B"],["slate","Slate","#EEF1F5","#1E293B"],["noir","Noir","#0E0E0F","#F2F2F2"],["classic","Classic","#E8E1D5","#1F1B18"]];
+const BASES = [["gallery","Gallery","#F4F4F2","#0A0A0A"],["sage","Sage","#EEF2EC","#1F3A2B"],["slate","Slate","#EEF1F5","#1E293B"]];
+const baseOf = () => BASES.some(x => x[0] === state.settings.base) ? state.settings.base : "gallery";
 const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener("change", () => applyLook());
 function applyLook(){
   const r = document.documentElement, lk = state.settings.look;
   if (lk === "light" || lk === "dark") r.setAttribute("data-look", lk);
   else r.removeAttribute("data-look");
-  r.setAttribute("data-base", state.settings.base || "roast");
+  r.setAttribute("data-base", baseOf());
   const dark = lk === "dark" || (lk !== "light" && !!(darkMQ && darkMQ.matches));
   r.toggleAttribute("data-dark", dark);
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", getComputedStyle(r).getPropertyValue("--bg").trim() || "#F5F5F2");
@@ -694,8 +725,9 @@ function vHome(){
   const list = beansFor(state.mode), w = MODE_WORD[state.mode];
   const idx = Math.min(state.railIndex[state.mode] || 0, Math.max(0, list.length - 1));
   const sample = {name:"Ratnagiri Estate", brand:"Sample Roasters", origin:"Chikmagalur, India", flavour:"Peach, cocoa, jasmine", roast:"Medium", process:"Washed", roastDate:"2026-10-02", grams:"250", rating:4, theme:"harbour", mode:state.mode, logs:[{},{}]};
-  return bar("", "Dial-In", iconBtn("go", "gear", "Settings", 'data-to="settings"')) + `
-  <div class="seg" role="tablist">
+  const hr = new Date().getHours(), hi = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  return `<header class="hero"><div><small>${hi}</small><h1>Your shelf</h1></div>${iconBtn("go", "gear", "Settings", 'data-to="settings"')}</header>
+  <div class="seg tabs" role="tablist">
     ${MODES.map(m => `<button role="tab" data-act="mode" data-mode="${m}" class="${state.mode===m?"on":""}" aria-selected="${state.mode===m}">${MODE_WORD[m][2]}</button>`).join("")}
   </div>
   ${Cloud.status === "signedout" ? '<button class="nudge" data-act="go" data-to="settings">Sign in to back up your beans and sync them ›</button>' : ""}
@@ -887,7 +919,7 @@ function vSettings(){
   <div class="set-h">Temperature unit</div><p class="set-p">Used for water temperature</p>
   <div class="seg"><button data-act="unit" data-v="C" class="${s.tempUnit==="C"?"on":""}">Celsius °C</button><button data-act="unit" data-v="F" class="${s.tempUnit==="F"?"on":""}">Fahrenheit °F</button></div>
   <div class="set-h">App colour</div><p class="set-p">The background and buttons around your bags</p>
-  <div class="bases">${BASES.map(([k, n, bg, fg]) => `<button data-act="base" data-v="${k}" class="${(s.base || "roast") === k ? "on" : ""}" aria-pressed="${(s.base || "roast") === k}"><i style="background:${bg}"><b style="background:${fg}"></b></i><span>${n}</span></button>`).join("")}</div>
+  <div class="bases">${BASES.map(([k, n, bg, fg]) => `<button data-act="base" data-v="${k}" class="${baseOf() === k ? "on" : ""}" aria-pressed="${baseOf() === k}"><i style="background:${bg}"><b style="background:${fg}"></b></i><span>${n}</span></button>`).join("")}</div>
   <div class="set-h">Appearance</div><p class="set-p">Light, dark or follow your phone</p>
   <div class="seg">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k, n]) => `<button data-act="look" data-v="${k}" class="${s.look===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="set-h">Your shelf</div>
@@ -952,6 +984,8 @@ document.addEventListener("scroll", e => { if (e.target && e.target.id === "rail
 function render(){
   const app = document.getElementById("app");
   app.innerHTML = (VIEWS[state.screen] || vHome)();
+  const bb = ["detail","log-form"].includes(state.screen) && state.params.id ? getBean(state.params.id) : null;
+  if (bb) app.style.setProperty("--beanc", themeOf(bb).label); else app.style.removeProperty("--beanc");
   document.getElementById("layer").innerHTML = vOverlay();
   if (state.screen !== lastScreen) {
     window.scrollTo(0, 0);
