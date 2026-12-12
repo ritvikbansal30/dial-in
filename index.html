@@ -361,7 +361,7 @@ details.more > *:not(summary){margin-bottom:14px}
 :root[data-base="slate"][data-dark]{--bg:#0B1020;--surface:#151B2E;--ink:#E5E9F2;--muted:#8B93A7;--line:#263049;--btn:#E5E9F2;--btn-ink:#0B1020;--accent:#6EA2FF;color-scheme:dark}
 :root[data-base="noir"]{--bg:#0E0E0F;--surface:#18181A;--ink:#F2F2F2;--muted:#9A9A9E;--line:#29292C;--btn:#F2F2F2;--btn-ink:#0E0E0F;--accent:#E8B04B;color-scheme:dark}
 body{transition:background-color .35s ease,color .35s ease}
-.bases{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.bases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .bases button{display:grid;justify-items:center;gap:6px;padding:10px 2px;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh);font-size:12px;font-weight:600}
 .bases button.on{outline:2px solid var(--accent);outline-offset:1px}
 .bases i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.bases b{width:12px;height:12px;border-radius:50%}
@@ -380,6 +380,30 @@ body{transition:background-color .35s ease,color .35s ease}
 .bag.has-photo .bag-table{background:color-mix(in srgb,var(--p) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:10px;overflow:hidden}
 .photobox .seg{margin-bottom:8px}
 .photo-acts{display:flex;flex-wrap:wrap;gap:8px 16px}.photo-acts button{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Roast: the dark premium default ---------- */
+:root[data-base="roast"]:not([data-q1]):not([data-q2]){--bg:#0C0B0A;--surface:#171513;--ink:#F4EFE8;--muted:#9C948A;--line:#2A2622;--btn:#FF7A1A;--btn-ink:#140B03;--accent:#FF8A2A;color-scheme:dark;--sh:0 1px 0 rgba(255,255,255,.04) inset,0 14px 30px -18px rgba(0,0,0,.9)}
+:root[data-base="roast"][data-look="light"]:not([data-q1]):not([data-q2]){--bg:#F6F2EC;--surface:#FFFFFF;--ink:#16120E;--muted:#7A7066;--line:#E7DFD4;--btn:#16120E;--btn-ink:#FFF7EE;--accent:#E8650C;color-scheme:light;--sh:0 1px 2px rgba(22,18,14,.06),0 10px 24px -14px rgba(22,18,14,.3)}
+:root[data-base="roast"] .bar h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:30px}
+:root[data-base="roast"] .sec-h{font-family:"DM Serif Display",Georgia,serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:24px}
+:root[data-base="roast"] .btn{font-family:var(--f-body);font-weight:700;text-transform:none;letter-spacing:.01em;font-size:17px;border-radius:999px}
+:root[data-base="roast"] .btn.ghost{border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+:root[data-base="roast"] .navrow button,:root[data-base="roast"] .seg button{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:600}
+:root[data-base="roast"] .seg button{font-size:15px}
+:root[data-base="roast"] .seg button.on{background:var(--btn);color:var(--btn-ink)}
+:root[data-base="roast"] .kicker{font-size:12px;text-transform:uppercase;letter-spacing:.18em}
+:root[data-base="roast"]:not([data-look="light"]) body{background:radial-gradient(120% 60% at 50% -10%,#2A1608 0%,transparent 55%),var(--bg);background-attachment:fixed}
+:root[data-base="roast"] .coach{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface))}
+/* ---------- ring timer ---------- */
+.ring{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:14px auto 6px}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .rt{stroke:var(--line)}.ring .rp{stroke:var(--accent);stroke-dasharray:100 100;transition:stroke-dashoffset .25s linear;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 55%,transparent))}
+.ring .now{position:absolute;inset:0;display:grid;place-items:center;margin:0!important}
+/* ---------- coverflow rail ---------- */
+.rail{perspective:900px}
+.rail-item{--k:0;--ak:0;transform:scale(calc(1 - var(--ak) * .1)) rotateY(calc(var(--k) * -14deg));opacity:calc(1 - var(--ak) * .45);transition:transform .15s linear,opacity .15s linear;transform-origin:50% 60%}
+#app.enter .rail-item,#app.enter-back .rail-item{animation-fill-mode:backwards}
 </style>
 
 </head>
@@ -552,7 +576,7 @@ const IC = {
 };
 
 /* ================= state ================= */
-const DEFAULT_SETTINGS = {tempUnit:"C", look:"auto", base:"clean"};
+const DEFAULT_SETTINGS = {tempUnit:"C", look:"auto", base:"roast"};
 const state = {
   mode:"pour", beans:[], settings:{...DEFAULT_SETTINGS},
   screen:"home", params:{}, draft:null, logDraft:null, overlay:null,
@@ -613,14 +637,14 @@ const Store = {
   }
 };
 
-const BASES = [["clean","Clean","#F5F5F2","#121212"],["sage","Sage","#EEF2EC","#1F3A2B"],["slate","Slate","#EEF1F5","#1E293B"],["noir","Noir","#0E0E0F","#F2F2F2"],["classic","Classic","#E8E1D5","#1F1B18"]];
+const BASES = [["roast","Roast","#0C0B0A","#FF7A1A"],["clean","Clean","#F5F5F2","#121212"],["sage","Sage","#EEF2EC","#1F3A2B"],["slate","Slate","#EEF1F5","#1E293B"],["noir","Noir","#0E0E0F","#F2F2F2"],["classic","Classic","#E8E1D5","#1F1B18"]];
 const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener("change", () => applyLook());
 function applyLook(){
   const r = document.documentElement, lk = state.settings.look;
   if (lk === "light" || lk === "dark") r.setAttribute("data-look", lk);
   else r.removeAttribute("data-look");
-  r.setAttribute("data-base", state.settings.base || "clean");
+  r.setAttribute("data-base", state.settings.base || "roast");
   const dark = lk === "dark" || (lk !== "light" && !!(darkMQ && darkMQ.matches));
   r.toggleAttribute("data-dark", dark);
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", getComputedStyle(r).getPropertyValue("--bg").trim() || "#F5F5F2");
@@ -863,7 +887,7 @@ function vSettings(){
   <div class="set-h">Temperature unit</div><p class="set-p">Used for water temperature</p>
   <div class="seg"><button data-act="unit" data-v="C" class="${s.tempUnit==="C"?"on":""}">Celsius °C</button><button data-act="unit" data-v="F" class="${s.tempUnit==="F"?"on":""}">Fahrenheit °F</button></div>
   <div class="set-h">App colour</div><p class="set-p">The background and buttons around your bags</p>
-  <div class="bases">${BASES.map(([k, n, bg, fg]) => `<button data-act="base" data-v="${k}" class="${(s.base || "clean") === k ? "on" : ""}" aria-pressed="${(s.base || "clean") === k}"><i style="background:${bg}"><b style="background:${fg}"></b></i><span>${n}</span></button>`).join("")}</div>
+  <div class="bases">${BASES.map(([k, n, bg, fg]) => `<button data-act="base" data-v="${k}" class="${(s.base || "roast") === k ? "on" : ""}" aria-pressed="${(s.base || "roast") === k}"><i style="background:${bg}"><b style="background:${fg}"></b></i><span>${n}</span></button>`).join("")}</div>
   <div class="set-h">Appearance</div><p class="set-p">Light, dark or follow your phone</p>
   <div class="seg">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k, n]) => `<button data-act="look" data-v="${k}" class="${s.look===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="set-h">Your shelf</div>
@@ -918,6 +942,13 @@ const VIEWS = {journal:vJournal, compare:vCompare, analytics:vAnalytics, calc:vC
 let lastScreen = null;
 // screen pairs that count as "going back", so the page slides the other way
 const BACKS = new Set(["detail>home","log-form>detail","recipes>home","recipes>detail","recipe>recipes","timer>recipe","journal>home","compare>journal","analytics>home","calc>home","settings>home","bean-form>home","bean-form>detail","theme>bean-form"]);
+function railFx(){
+  const rail = document.getElementById("rail"); if (!rail) return;
+  const mid = rail.scrollLeft + rail.clientWidth / 2;
+  [...rail.children].forEach(it => { const c = it.offsetLeft + it.clientWidth / 2, k = Math.max(-1, Math.min(1, (c - mid) / it.clientWidth));
+    it.style.setProperty("--k", k.toFixed(3)); it.style.setProperty("--ak", Math.abs(k).toFixed(3)); });
+}
+document.addEventListener("scroll", e => { if (e.target && e.target.id === "rail") requestAnimationFrame(railFx); }, true);
 function render(){
   const app = document.getElementById("app");
   app.innerHTML = (VIEWS[state.screen] || vHome)();
@@ -932,6 +963,7 @@ function render(){
   if (rail) {
     const items = rail.children, idx = Math.min(state.railIndex[state.mode] || 0, items.length - 1);
     if (items[idx]) rail.scrollLeft = items[idx].offsetLeft - (rail.clientWidth - items[idx].clientWidth) / 2;
+    railFx();
     rail.addEventListener("scroll", onRailScroll, {passive:true});
   }
 }
@@ -1589,7 +1621,7 @@ const Tm = {
     const t = state.timer, s = t.rec.steps[t.i];
     const a = document.getElementById("tm-left"), b = document.getElementById("tm-bar"), c = document.getElementById("tm-total");
     if (a) a.textContent = s.secs ? fmtClock(t.left) : "Go";
-    if (b) b.style.width = s.secs ? Math.min(100, (1 - t.left / s.secs) * 100) + "%" : "0%";
+    if (b) b.style.strokeDashoffset = s.secs ? 100 - Math.min(100, (1 - t.left / s.secs) * 100) : 100;
     if (c) c.textContent = fmtClock(t.elapsed);
   },
 };
@@ -1603,8 +1635,8 @@ function vTimer(){
   <div class="tm">
     <div class="next" style="margin:0 0 12px">${esc(r.name)}</div>
     <div class="meta"><span>Step ${t.i + 1} of ${r.steps.length}</span><span>Total <b id="tm-total">${fmtClock(t.elapsed)}</b></span></div>
-    <div class="bar2"><i id="tm-bar" style="width:${s.secs ? Math.min(100, (1 - t.left / s.secs) * 100) : 0}%"></i></div>
-    <div class="now" id="tm-left">${s.secs ? fmtClock(t.left) : "Go"}</div>
+    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rt"/><circle cx="60" cy="60" r="52" class="rp" id="tm-bar" pathLength="100" style="stroke-dashoffset:${s.secs ? 100 - Math.min(100, (1 - t.left / s.secs) * 100) : 100}"/></svg>
+      <div class="now" id="tm-left">${s.secs ? fmtClock(t.left) : "Go"}</div></div>
     <div class="txt">${esc(s.text)}</div>
     <div class="next">${nxt ? "Next: " + esc(nxt.text) + (nxt.secs ? " (" + fmtClock(nxt.secs) + ")" : "") : "Last step"}</div>
     <div class="row3"><button class="btn ghost" data-act="tm-prev" ${t.i ? "" : "disabled"}>Back</button><button class="btn ghost" data-act="tm-next">${t.i >= r.steps.length - 1 ? "Finish" : "Next"}</button></div>
