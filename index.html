@@ -1066,7 +1066,7 @@ const Coach = {
       const cur = clone(getBean(id)), l = latestLog(cur);
       cur.coach = {forLog: l.id || String(cur.logs.length - 1), at: Date.now(), recipe: {...r, id: newId(), source: "coach", mode: cur.mode || "pour"}};
       Store.saveBean(cur);
-    } catch (e) { this.note = scanError(e && e.name === "AbortError" ? {code:"timeout"} : e).replace("scan service", "coach").replace(/photos?/, "input"); this.noteFor = id; }
+    } catch (e) { const to = (e && e.name === "AbortError") || (e && e.code === "timeout"); this.note = to ? "The coach took too long to answer. Tap the button to try again." : scanError(e).replace("scan service", "coach").replace(/photos?/, "input"); this.noteFor = id; }
     clearTimeout(timer); this.busy = null;
     if (["detail","log-form"].includes(state.screen) && state.params.id === id) { const y = scrollY; render(); scrollTo(0, y); }
   },

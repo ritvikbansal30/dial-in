@@ -184,7 +184,7 @@ module.exports = async function handler(req, res) {
     if (imgs.reduce((n, x) => n + x.data.length, 0) > MAX_B64) return res.status(413).json({ error: "too_big" });
     parts = [{ text: IMPORT(mode) + (text ? "\n\nTEXT:\n" + text : "") }].concat(imgs.map((x) => ({ inline_data: { mime_type: x.mime, data: x.data } })));
   }
-  const canSearch = action !== "import" && body.search !== false;
+  const canSearch = (action === "suggest" || action === "method") && body.search !== false; // the brew coach works from your own logs, so it skips the slow web search
 
   const primary = process.env.GEMINI_RECIPE_MODEL || process.env.GEMINI_MODEL || "gemini-4-hydrogen";
   const fallback = process.env.GEMINI_FALLBACK_MODEL || "gemini-flash-lite-latest";
