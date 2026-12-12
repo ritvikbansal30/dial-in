@@ -154,7 +154,7 @@ module.exports = async function handler(req, res) {
       } catch (e) { return { model: m, search: grounded, status: 0, ok: false, ms: Date.now() - t0, message: e && e.name === "AbortError" ? "timed out after 15 s" : "could not reach Google" }; }
       finally { clearTimeout(t); }
     };
-    const checks = await Promise.all([tryOne(pm, false), tryOne(pm, true)].concat(fm && fm !== pm ? [tryOne(fm, false)] : []));
+    const checks = await Promise.all([tryOne(pm, false), tryOne(pm, true)].concat(fm && fm !== pm ? [tryOne(fm, false), tryOne(fm, true)] : []));
     return res.status(200).json({ checks });
   }
   const action = body.action === "import" ? "import" : body.action === "method" ? "method" : body.action === "improve" ? "improve" : "suggest";
@@ -238,11 +238,12 @@ module.exports = async function handler(req, res) {
 
   let best = null, firstFail = null, usedSearch = false;
   const plan = [];
-  if (canSearch) plan.push([models[0], true]);
+  if (canSearch) models.forEach((m) => plan.push([m, true])); // if one model's search quota is used up, try search on the other
   models.forEach((m) => plan.push([m, false]));
   let aborted = false;
   try {
     outer: for (const [m, grounded] of plan) {
+      if (grounded && aborted) continue; // a search already timed out: go straight to a plain answer
       for (let n = 0; n < (grounded ? 1 : 2); n++) {
         let r;
         try { r = await callModel(m, grounded); }
