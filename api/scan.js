@@ -1,6 +1,6 @@
 // Reads a photo of a coffee bag and returns the details printed on it.
 // Needs three environment variables in Vercel: GEMINI_API_KEY, SUPABASE_URL, SUPABASE_ANON_KEY.
-// Optional: GEMINI_MODEL (defaults to "gemini-flash-latest").
+// Optional: GEMINI_MODEL (defaults to "gemini-4-hydrogen", fallback "gemini-flash-lite-latest").
 
 const ROASTS = ["Light", "Medium-light", "Medium", "Medium-dark", "Dark"];
 const MIMES = ["image/jpeg", "image/png", "image/webp"];
@@ -75,8 +75,8 @@ module.exports = async function handler(req, res) {
   if (imgs.reduce((n, x) => n + x.data.length, 0) > MAX_B64) return res.status(413).json({ error: "too_big" });
 
   // Start with the light model: reading a label is easy and it is faster, with more free quota.
-  const primary = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
-  const fallback = process.env.GEMINI_FALLBACK_MODEL || "gemini-flash-latest";
+  const primary = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
+  const fallback = process.env.GEMINI_FALLBACK_MODEL || "gemini-flash-lite-latest";
   const models = fallback && fallback !== primary ? [primary, fallback] : [primary];
   const urlFor = (m) => "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent";
   const parts = [{ text: PROMPT }].concat(imgs.map((x) => ({ inline_data: { mime_type: x.mime, data: x.data } })));

@@ -195,6 +195,12 @@ details.more > *:not(summary){margin-bottom:14px}
 .hbars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbars i{display:block;height:12px;background:var(--accent);min-width:2px}.hbars b{font-family:var(--f-mono);font-size:13px}
 .aitest{display:grid;gap:6px;margin-top:10px}.aitest div{display:grid;gap:2px;padding:8px 10px;border:1px solid var(--line);background:var(--surface);font-size:13px}
 .aitest .bad{border-color:#b3412e}.aitest .bad b{color:#b3412e}.aitest span{color:var(--muted);overflow-wrap:anywhere}
+.coach{background:var(--surface);border:1.5px solid var(--accent);padding:12px 14px;margin-top:12px}
+.coach.slim{margin:4px 0 14px}
+.coach h3{margin:0 0 6px;font-family:var(--f-display);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.03em;color:var(--accent)}
+.coach-ch{margin:0 0 8px;padding-left:18px;display:grid;gap:4px;font-size:14px;line-height:1.35}
+.coach-spec{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-bottom:10px}
+.coach-btns{display:grid;gap:8px}.coach .btn{font-size:16px;padding:12px 8px}
 .lockrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted);margin-top:-6px}
 .lockrow label{color:var(--ink);font-weight:600}
 .lockrow input{width:64px;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:inherit;font-family:var(--f-mono);font-size:15px;padding:4px 2px}
@@ -628,8 +634,7 @@ function vDetail(){
   ${beanInfoHTML(b)}
   <button class="nudge solid" data-act="open-recipes" data-id="${esc(b.id)}">Recipe ideas for these beans ›</button>
   <button class="nudge solid" style="margin-top:8px" data-act="which-method" ${Rec.mbusy ? "disabled" : ""}>${Rec.mbusy ? "Searching the web…" : "Which brew method suits these beans? ›"}</button>
-  ${(b.logs || []).length ? `<button class="nudge solid" style="margin-top:8px" data-act="improve-logs" ${Rec.ibusy ? "disabled" : ""}>${Rec.ibusy ? "Comparing with the web…" : "Improve from my brews ›"}</button>` : ""}
-  ${Rec.inote && Rec.ifor === b.id ? `<div class="hint" role="status">${esc(Rec.inote)}</div>` : ""}
+  ${coachHTML(b)}
   ${methodCard(b)}
   <div class="sec-h">${w[1][0].toUpperCase()+w[1].slice(1)} <small>${logs.length ? "Newest first" : ""}</small></div>
   <div class="logs">${logs.length ? logs.map(({g, i}) => `
@@ -719,6 +724,7 @@ function vLog(){
   const mins = Math.floor((+g.time || 0) / 60), secs = (+g.time || 0) % 60;
   const opt = (n, sel, lab) => `<option value="${n}" ${n===sel?"selected":""}>${lab ?? n}</option>`;
   return `<header class="bar"><div class="l"><button class="txtbtn" data-act="go" data-to="detail">Cancel</button></div><h1>${editing ? `${w[0]} ${state.params.i+1}` : `New ${w[0]}`}</h1><div class="r"><button class="txtbtn" data-act="save-log">Done</button></div></header>
+  ${!editing ? coachBanner(b) : ""}
   <div class="fields">
     <div class="field"><label for="f-date"><span>Date</span></label><div class="inrow"><input id="f-date" type="date" data-f="date" value="${esc(g.date)}"></div></div>
     <div class="field"><span class="glabel">Served</span><div class="seg"><button data-act="serve" data-v="hot" class="${serve==="hot"?"on":""}" aria-pressed="${serve==="hot"}">Hot</button><button data-act="serve" data-v="iced" class="${serve==="iced"?"on":""}" aria-pressed="${serve==="iced"}">Iced</button></div></div>
@@ -1002,7 +1008,9 @@ const actions = {
     const w = MODE_WORD[b.mode || "pour"][0];
     if (state.params.i != null) { b.logs[state.params.i] = g; toast(`${w[0].toUpperCase()+w.slice(1)} updated`); }
     else { g.id = newId(); g.createdAt = Date.now(); b.logs.push(g); toast(`${w[0].toUpperCase()+w.slice(1)} ${b.logs.length} logged`); }
+    const isNew = state.params.i == null;
     Store.saveBean(b); state.logDraft = null; go("detail", {i: null});
+    if (isNew && Cloud.user && Cloud.sb) setTimeout(() => Coach.get(b.id), 400);
   },
   "ask-del-log"(){ const w = MODE_WORD[getBean(state.params.id).mode || "pour"][0]; state.overlay = {type:"confirm", title:`Delete this ${w}?`, text:"This can't be undone.", ok:"Delete", act:"del-log"}; render(); },
   "del-log"(){ const b = clone(getBean(state.params.id)); b.logs.splice(state.params.i, 1); Store.saveBean(b); state.logDraft = null; go("detail", {i:null}); toast("Deleted"); },
@@ -1034,6 +1042,62 @@ const actions = {
   },
 };
 
+
+/* ================= brew coach: reads your last brews, suggests the next one ================= */
+const latestLog = b => (b.logs || [])[(b.logs || []).length - 1];
+const coachFresh = b => { const l = latestLog(b), c = b.coach; return !!(l && c && c.recipe && c.forLog === (l.id || String(b.logs.length - 1))); };
+const Coach = {
+  busy:null, note:"", noteFor:null,
+  async get(id){
+    const b = getBean(id); if (!b || !latestLog(b) || this.busy) return;
+    if (!(Cloud.user && Cloud.sb)) { this.note = "Sign in from Settings to get brew coaching."; this.noteFor = id; render(); return; }
+    this.busy = id; this.note = ""; if (state.screen === "detail") { const y = scrollY; render(); scrollTo(0, y); }
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 32000);
+    try {
+      const { data } = await Cloud.sb.auth.getSession(); const token = data && data.session ? data.session.access_token : null;
+      if (!token) throw {code:"unauthorized"};
+      const brews = b.logs.slice(-5).map(g => ({date:g.date, method:g.method, machine:g.machine, grinder:g.grinder, grind:g.grind, dose:g.dose, water:g.water, yield:g.yield, tempC:g.tempC, time:g.time, steep:g.steep, press:g.press, orient:g.orient, filter:g.filter, serve:g.serve, drink:g.drink, extras:g.x, pours:g.stages, stars:g.rating, taste:g.sens, flavours:g.tags, notes:g.comments}));
+      const res = await fetch("/api/recipe", {method:"POST", signal:ctl.signal, headers:{"Content-Type":"application/json", Authorization:"Bearer " + token}, body:JSON.stringify({action:"improve", mode:b.mode || "pour", bean:beanInfo(b), base:{lastBrews:brews}})});
+      let out = {}; try { out = await res.json(); } catch {}
+      if (res.status === 404) throw {code:"not_configured"};
+      if (!res.ok) throw {code: out.error || "failed", status: out.status};
+      const r = (out.recipes || []).find(x => x && x.name && Array.isArray(x.steps));
+      if (!r) throw {code:"failed"};
+      const cur = clone(getBean(id)), l = latestLog(cur);
+      cur.coach = {forLog: l.id || String(cur.logs.length - 1), at: Date.now(), recipe: {...r, id: newId(), source: "coach", mode: cur.mode || "pour"}};
+      Store.saveBean(cur);
+    } catch (e) { this.note = scanError(e && e.name === "AbortError" ? {code:"timeout"} : e).replace("scan service", "coach").replace(/photos?/, "input"); this.noteFor = id; }
+    clearTimeout(timer); this.busy = null;
+    if (["detail","log-form"].includes(state.screen) && state.params.id === id) { const y = scrollY; render(); scrollTo(0, y); }
+  },
+};
+function coachChanges(r){
+  const ch = (r.changes || []).length ? r.changes : r.why ? [r.why] : [];
+  return ch.length ? `<ul class="coach-ch">${ch.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="why">Keep everything the same: your last brew is on track.</p>`;
+}
+function coachHTML(b){
+  if (!latestLog(b)) return "";
+  const w = MODE_WORD[b.mode || "pour"][0];
+  if (Coach.busy === b.id) return `<div class="coach"><h3>Before your next ${w}</h3><p class="why">Reading your last brews and working out what to change…</p></div>`;
+  if (coachFresh(b)) { const r = b.coach.recipe;
+    return `<div class="coach"><h3>Before your next ${w}</h3>${coachChanges(r)}
+      <div class="coach-spec">${esc(recMeta(r))}${r.grind ? " · grind " + esc(r.grind) : ""}</div>
+      <div class="coach-btns"><button class="btn" data-act="coach-use">Brew with these changes</button><button class="btn ghost" data-act="coach-open">Steps & timer</button></div>
+      <button class="delete-link" style="color:var(--muted)" data-act="coach-get">Ask again</button></div>`; }
+  return `<div class="coach"><h3>Before your next ${w}</h3><p class="why">The coach reads your last brews (amounts, grind, taste notes and ratings) and suggests 1 or 2 changes to try next.</p>
+    <button class="btn ghost" data-act="coach-get">Get tips for my next ${w}</button>
+    ${Coach.note && Coach.noteFor === b.id ? `<div class="hint" role="status">${esc(Coach.note)}</div>` : ""}</div>`;
+}
+function coachBanner(b){
+  if (!coachFresh(b)) return Coach.busy === b.id ? `<div class="coach slim"><p class="why">The coach is still looking at your last brew…</p></div>` : "";
+  const r = b.coach.recipe, applied = /^Coach:/.test(state.logDraft.comments || "");
+  return `<div class="coach slim"><h3>Coach suggests</h3>${coachChanges(r)}${applied ? `<div class="hint">Applied below. Change anything you like.</div>` : `<button class="btn ghost" data-act="coach-use">Fill in these changes</button>`}</div>`;
+}
+Object.assign(actions, {
+  "coach-get"(){ Coach.get(state.params.id); },
+  "coach-use"(){ const b = getBean(state.params.id); if (!coachFresh(b)) return; const r = b.coach.recipe; startLog(r); state.logDraft.comments = "Coach: " + ((r.changes || [])[0] || r.name); render(); },
+  "coach-open"(){ const b = getBean(state.params.id); if (!coachFresh(b)) return; state.cur = clone(b.coach.recipe); go("recipe"); },
+});
 
 /* ================= taste, bean details, journal, compare, analytics ================= */
 const SENS = [["aroma","Aroma"],["acidity","Acidity"],["sweetness","Sweetness"],["bitterness","Bitterness"],["body","Body"],["clarity","Clarity"],["balance","Balance"],["aftertaste","Aftertaste"],["overall","Overall"]];
