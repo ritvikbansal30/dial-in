@@ -15,14 +15,15 @@
 <title>Dial-In Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Yellowtail&family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
 <style>
 /* Layout: one phone-width column; sticky title bar, content, fixed action dock at the bottom. */
 :root{
   --bg:#E8E1D5; --surface:#F5F0E7; --ink:#1F1B18; --muted:#6D645B; --line:#CDC2B2;
   --btn:#1F1B18; --btn-ink:#F5F0E7; --accent:#A8641E; --danger:#B3261E; --scrim:rgba(20,16,13,.55);
   --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
-  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-serif:"Fraunces",Georgia,serif;
+  --f-body:"Manrope","Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){
@@ -502,6 +503,57 @@ body{transition:background-color .35s ease,color .35s ease}
 .pk-tin .pk-body{aspect-ratio:.78;border-radius:10px/6px;background-image:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.18) 30%,transparent 55%,rgba(0,0,0,.28))}
 .pk-lid{position:absolute;left:-3%;right:-3%;top:-4%;height:14%;border-radius:50%/40%;background:linear-gradient(#d9d9d9,#8f8f8f);box-shadow:0 2px 3px rgba(0,0,0,.3)}
 .pkt.done .pk-body{filter:grayscale(.7) opacity(.6)}
+
+/* ================= studio shelf v3 (product-mockup look) ================= */
+:root{--wall1:#EFEDE8;--wall2:#E4E1DA;--ledge:#FBFAF7;--ledge-edge:#DAD5CC}
+:root[data-dark]{--wall1:#141414;--wall2:#0B0B0B;--ledge:#262626;--ledge-edge:#1A1A1A}
+body,.btn,.chip,.seg button,.navrow button{font-family:var(--f-body)!important}
+.hero h1{font-family:var(--f-serif)!important;font-weight:600!important;letter-spacing:-.02em!important;font-size:36px!important}
+:root[data-base] .bar h1{font-family:var(--f-serif)!important;font-weight:600!important;letter-spacing:-.01em!important}
+.coach h3,.lead h2{font-family:var(--f-serif)!important;font-weight:600!important}
+.shelves{gap:0!important;margin:8px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:18px max(16px,env(safe-area-inset-left,0px)) 10px;background:linear-gradient(180deg,var(--wall1),var(--wall2));border-radius:0;box-shadow:inset 0 10px 30px -20px rgba(0,0,0,.25)}
+.shelf{padding-top:22px}
+.shelf-row{gap:12px!important;padding:0 10px!important;min-height:0!important;align-items:end}
+.plank{display:none}
+.ledge{position:relative;height:14px;margin:0 -2px;background:var(--ledge);border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset}
+.ledge i{position:absolute;left:0;right:0;top:100%;height:8px;background:var(--ledge-edge);border-radius:0 0 2px 2px}
+.ledge::after{content:"";position:absolute;left:3%;right:3%;top:22px;height:26px;background:radial-gradient(50% 100% at 50% 0,rgba(0,0,0,.22),transparent);filter:blur(4px)}
+:root[data-dark] .ledge{box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 10px 6px;position:relative;z-index:1}
+.caps span{font-size:12px;font-weight:600;color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-cap{display:none!important}
+.pkt{position:relative;gap:0!important}
+.pk-body{overflow:hidden;box-shadow:none!important;background-color:var(--p);color:var(--i)}
+.pk-gloss{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,0) 9%,rgba(255,255,255,.22) 24%,rgba(255,255,255,0) 40%,rgba(0,0,0,0) 78%,rgba(0,0,0,.26) 100%)}
+.pk-shadow{position:absolute;left:8%;right:8%;bottom:-5px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);z-index:-1}
+.pkt:active .pk-body{transform:translateY(-8px)}
+/* label band: full-width brand band like real bags */
+.pk-band{position:absolute;left:0;right:0;top:46%;display:grid;gap:2px;padding:7% 8%;background:var(--l);color:var(--li);text-align:left}
+.pk-band small{font-size:6.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-band b{font-family:var(--f-serif);font-weight:600;font-size:12.5px;line-height:1.05;overflow-wrap:anywhere}
+.pk-band i{font-style:normal;font-size:6.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+/* stand-up pouch: tear-notch seal, zip line, rounded gusset */
+.pk-pouch .pk-body{aspect-ratio:.7;border-radius:4px 4px 14px 14px/4px 4px 8px 8px}
+.pk-pouch .pk-seal{position:absolute;left:0;right:0;top:0;height:9%;background:rgba(0,0,0,.08);border:0;border-bottom:1px solid rgba(0,0,0,.12)}
+.pk-pouch .pk-seal i{position:absolute;right:6%;top:35%;width:5px;height:5px;border-radius:50%;background:var(--wall1)}
+.pk-zip{position:absolute;left:0;right:0;top:15%;height:2px;background:rgba(0,0,0,.14);box-shadow:0 1px 0 rgba(255,255,255,.25)}
+.pk-pouch .pk-band{top:42%}
+/* flat-bottom bag with folded top and tin tie */
+.pk-kraft .pk-body{aspect-ratio:.58;border-radius:2px;background-image:repeating-linear-gradient(8deg,rgba(0,0,0,.025) 0 2px,transparent 2px 5px)}
+.pk-fold{position:absolute;left:0;right:0;top:0;height:13%;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.06));border-bottom:1px solid rgba(0,0,0,.15)}
+.pk-tie{position:absolute;left:-4%;right:-4%;top:9%;height:4px;border-radius:2px;background:linear-gradient(#e6e6e6,#9a9a9a)}
+.pk-valve{position:absolute;right:12%;top:22%;width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);z-index:1}
+.pk-kraft .pk-band{top:38%}
+/* box with lit top face */
+.pk-box .pk-body{aspect-ratio:.8;border-radius:1px;overflow:visible}
+.pk-top{position:absolute;left:0;right:0;bottom:100%;height:9px;background:linear-gradient(color-mix(in srgb,var(--p) 70%,#fff),var(--p));transform:skewX(-35deg);transform-origin:bottom;filter:brightness(1.05)}
+.pk-box .pk-band{top:30%}
+/* tin */
+.pk-tin .pk-body{aspect-ratio:.76;border-radius:8px/5px;overflow:visible}
+.pk-lid{position:absolute!important;left:-3%!important;right:-3%!important;top:-6%!important;height:12%!important;border-radius:50%/45%!important;background:linear-gradient(#f0f0f0,#a5a5a5 60%,#7a7a7a)!important;box-shadow:0 2px 3px rgba(0,0,0,.3)!important;z-index:2}
+.pk-tin .pk-band{top:34%}
+.pk-tin .pk-gloss{border-radius:8px/5px}
+.has-photo,.pk-body[style*="background-image"]{background-size:cover}
 </style>
 
 </head>
@@ -1310,18 +1362,16 @@ const packOf = b => PACKS.some(x => x[0] === b.pack) ? b.pack : ["pouch","kraft"
 function packetHTML(b){
   const t = themeOf(b), pk = packOf(b), name = (b.name || "Untitled").trim();
   const photo = b.photo && b.cover !== "art" && /^data:image\/(jpeg|png|webp);base64,/.test(b.photo);
+  const label = photo ? "" : `<span class="pk-band"><small>${esc(b.brand || "")}</small><b>${esc(name)}</b>${b.roast ? `<i>${esc(b.roast)} roast</i>` : ""}</span>`;
+  const top = pk === "tin" ? '<span class="pk-lid"></span>' : pk === "box" ? '<span class="pk-top"></span>' : pk === "kraft" ? '<span class="pk-fold"></span><span class="pk-tie"></span>' : '<span class="pk-seal"><i></i></span><span class="pk-zip"></span>';
   return `<button class="pkt pk-${pk}${b.finished ? " done" : ""}" data-act="open" data-id="${esc(b.id)}" aria-label="Open ${esc(name)}" style="${cardVars(t)}">
-    <span class="pk-body"${photo ? ` style="background-image:url('${b.photo}')"` : ""}>
-      ${pk === "tin" ? '<span class="pk-lid"></span>' : pk === "box" ? '<span class="pk-flap"></span>' : '<span class="pk-seal"></span>'}
-      ${pk === "kraft" ? '<span class="pk-valve"></span>' : ""}
-      ${photo ? "" : `<span class="pk-label"><b>${esc(name)}</b>${b.brand ? `<small>${esc(b.brand)}</small>` : ""}</span>`}
-    </span>
-    <span class="pk-cap">${esc(name)}</span>
+    <span class="pk-body"${photo ? ` style="background-image:url('${b.photo}')"` : ""}>${top}${pk === "kraft" || pk === "pouch" ? '<span class="pk-valve"></span>' : ""}${label}<span class="pk-gloss"></span></span>
+    <span class="pk-shadow" aria-hidden="true"></span>
   </button>`;
 }
 function shelfHTML(list){
   const rows = []; for (let i = 0; i < list.length; i += 3) rows.push(list.slice(i, i + 3));
-  return `<div class="shelves">${rows.map((r, ri) => `<div class="shelf" style="--d:${ri * .06}s"><div class="shelf-row">${r.map(packetHTML).join("")}</div><div class="plank" aria-hidden="true"></div></div>`).join("")}</div>`;
+  return `<div class="shelves">${rows.map((r, ri) => `<div class="shelf" style="--d:${ri * .06}s"><div class="shelf-row">${r.map(packetHTML).join("")}</div><div class="ledge" aria-hidden="true"><i></i></div><div class="caps">${r.map(b => `<span>${esc((b.name || "Untitled").trim())}</span>`).join("")}</div></div>`).join("")}</div>`;
 }
 
 /* ================= brew coach: reads your last brews, suggests the next one ================= */
