@@ -320,6 +320,37 @@ details.more > *:not(summary){margin-bottom:14px}
 .coach-links{display:flex;justify-content:center;gap:24px;margin-top:10px}
 .coach-links button{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .binfo div:last-of-type:nth-of-type(odd){grid-column:1/3}
+
+/* ---------- softer, cleaner surfaces ---------- */
+:root{--r:14px;--sh:0 1px 2px rgba(31,27,24,.06),0 6px 18px -10px rgba(31,27,24,.25)}
+.log,.rcp,.jrow,.coach,.linkrow,.navrow button,.stats div,.spec,.mth,.none,.steps li,.binfo,.cmpwrap,.aitest div,.impbox textarea,.custom{border-radius:var(--r);border-color:transparent!important;box-shadow:var(--sh)}
+.binfo{overflow:hidden;background:var(--surface);gap:0}.binfo div{border-bottom:1px solid var(--line)}
+.log{overflow:hidden}.log-head{border-bottom-color:var(--line)}
+.seg{border-radius:999px;border-color:transparent;box-shadow:var(--sh)}.seg button{border-radius:999px;transition:background .25s,color .25s}
+.btn{border-radius:var(--r);transition:transform .12s ease,filter .2s}.btn.ghost{border-width:1.5px}
+.chip{border-radius:999px}
+.coach{border-left:3px solid var(--accent)!important}
+.dock-in .btn{box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.bag{border-radius:18px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 18px 36px -18px rgba(0,0,0,.45)}
+.bag,.bag-label{transition:background-color .5s ease,color .5s ease}
+/* ---------- motion ---------- */
+@keyframes in-r{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes in-l{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes card-in{from{opacity:0;transform:translateY(26px) rotate(-1.6deg) scale(.96)}to{opacity:1;transform:none}}
+#app.enter > *{animation:in-r .32s cubic-bezier(.2,.8,.2,1) both}
+#app.enter-back > *{animation:in-l .32s cubic-bezier(.2,.8,.2,1) both}
+#app.enter .detail-card,#app.enter-back .detail-card{animation:card-in .55s cubic-bezier(.2,.9,.25,1.1) both}
+#app.enter .rail-item,#app.enter-back .rail-item{animation:card-in .5s cubic-bezier(.2,.9,.25,1.1) both}
+#app.enter .rail-item:nth-child(2),#app.enter-back .rail-item:nth-child(2){animation-delay:.07s}
+.logs > *,.jrow,.rcp,.coach,.hbars div,.navrow button{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.logs > *:nth-child(2),.jrow:nth-child(2),.navrow button:nth-child(2){animation-delay:.05s}
+.logs > *:nth-child(3),.jrow:nth-child(3),.navrow button:nth-child(3){animation-delay:.1s}
+.logs > *:nth-child(n+4),.jrow:nth-child(n+4),.navrow button:nth-child(4){animation-delay:.15s}
+.btn:active,.navrow button:active,.linkrow:active,.log:active,.rcp:active,.jmain:active{transform:scale(.97)}
+.rail-item .bag{transition:transform .25s ease,box-shadow .25s ease}.rail-item:active .bag{transform:scale(.97)}
+@media (hover:hover){.rail-item:hover .bag{transform:translateY(-3px) rotate(-.4deg)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 </head>
@@ -837,11 +868,18 @@ function vOverlay(){
 /* ================= render ================= */
 const VIEWS = {journal:vJournal, compare:vCompare, analytics:vAnalytics, calc:vCalc, recipes:vRecipes, recipe:vRecipe, timer:vTimer, home:vHome, detail:vDetail, "bean-theme":vTheme, "bean-form":vBeanForm, added:vAdded, "log-form":vLog, settings:vSettings};
 let lastScreen = null;
+// screen pairs that count as "going back", so the page slides the other way
+const BACKS = new Set(["detail>home","log-form>detail","recipes>home","recipes>detail","recipe>recipes","timer>recipe","journal>home","compare>journal","analytics>home","calc>home","settings>home","bean-form>home","bean-form>detail","theme>bean-form"]);
 function render(){
   const app = document.getElementById("app");
   app.innerHTML = (VIEWS[state.screen] || vHome)();
   document.getElementById("layer").innerHTML = vOverlay();
-  if (state.screen !== lastScreen) { window.scrollTo(0, 0); lastScreen = state.screen; }
+  if (state.screen !== lastScreen) {
+    window.scrollTo(0, 0);
+    const back = BACKS.has(lastScreen + ">" + state.screen);
+    app.classList.remove("enter", "enter-back"); void app.offsetWidth; app.classList.add(back ? "enter-back" : "enter");
+    lastScreen = state.screen;
+  }
   const rail = document.getElementById("rail");
   if (rail) {
     const items = rail.children, idx = Math.min(state.railIndex[state.mode] || 0, items.length - 1);
@@ -1792,6 +1830,41 @@ function scanError(e){
   return "Couldn't scan that photo. Check your connection and try again.";
 }
 function refreshForm(){ if (state.screen !== "bean-form") return; const y = window.scrollY; render(); window.scrollTo(0, y); }
+/* ---------- match the card to the real bag ---------- */
+const hexOk = v => /^#[0-9a-f]{6}$/i.test(v || "");
+const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const hexOf = ([r, g, b]) => "#" + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("").toUpperCase();
+const cdist = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+const satOf = ([r, g, b]) => { const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
+async function photoPalette(file){
+  // count colours in a small copy of the photo, ignoring the outer edge (usually table or hand)
+  try {
+    const bmp = await createImageBitmap(file), N = 56, c = document.createElement("canvas"); c.width = c.height = N;
+    const x = c.getContext("2d", {willReadFrequently:true}); x.drawImage(bmp, 0, 0, N, N);
+    const px = x.getImageData(0, 0, N, N).data, box = new Map();
+    for (let yy = 6; yy < N - 6; yy++) for (let xx = 6; xx < N - 6; xx++) {
+      const i = (yy * N + xx) * 4, k = (px[i] >> 4) + "," + (px[i+1] >> 4) + "," + (px[i+2] >> 4);
+      const e = box.get(k) || [0, 0, 0, 0]; e[0] += px[i]; e[1] += px[i+1]; e[2] += px[i+2]; e[3]++; box.set(k, e);
+    }
+    const total = (N - 12) ** 2;
+    const list = [...box.values()].map(e => ({c: [e[0] / e[3], e[1] / e[3], e[2] / e[3]], n: e[3] / total})).sort((a, b) => b.n - a.n);
+    const picked = []; for (const it of list) { if (picked.every(p => cdist(p.c, it.c) > 70)) picked.push(it); if (picked.length === 6) break; }
+    return picked;
+  } catch { return []; }
+}
+async function bagColours(f, file){
+  if (hexOk(f.bagColor) && hexOk(f.labelColor)) {
+    const bag = f.bagColor, label = cdist(rgbOf(f.bagColor), rgbOf(f.labelColor)) > 40 ? f.labelColor : (hexOk(f.accentColor) ? f.accentColor : f.labelColor);
+    const band = hexOk(f.accentColor) && f.accentColor !== label ? f.accentColor : hexOf(rgbOf(label).map(v => v + (255 - v) * .55));
+    return {paper: bag, label, band};
+  }
+  if (!file) return null;
+  const pal = await photoPalette(file); if (pal.length < 2) return null;
+  const paper = pal[0], rest = pal.slice(1).filter(p => p.n > .03);
+  const label = rest.sort((a, b) => satOf(b.c) * Math.sqrt(b.n) - satOf(a.c) * Math.sqrt(a.n))[0] || pal[1];
+  const band = pal.find(p => p !== paper && p !== label && p.n > .02);
+  return {paper: hexOf(paper.c), label: hexOf(label.c), band: band ? hexOf(band.c) : hexOf(label.c.map(v => v + (255 - v) * .55))};
+}
 const Scan = {
   busy:false, note:"",
   async run(files){
@@ -1818,7 +1891,10 @@ const Scan = {
       if (res.status === 404) throw {code:"not_configured"};
       let out = {}; try { out = await res.json(); } catch {}
       if (!res.ok) throw {code: out.error || "failed", status: out.status};
-      this.note = (extra ? "Used the first 4 photos. " : "") + this.apply(d, out.fields || {}) + ` (${Math.round((Date.now() - t0) / 1000)}s)`;
+      let msg = this.apply(d, out.fields || {});
+      const cols = await bagColours(out.fields || {}, files[0]);
+      if (cols) { d.theme = "custom"; d.custom = cols; msg += " Card colours matched to your bag (tap any theme to undo)."; }
+      this.note = (extra ? "Used the first 4 photos. " : "") + msg + ` (${Math.round((Date.now() - t0) / 1000)}s)`;
     } catch (e) { this.note = scanError(e && e.name === "AbortError" ? {code:"timeout"} : e); }
     clearTimeout(timer); clearInterval(tick);
     this.busy = false; refreshForm();
