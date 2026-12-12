@@ -473,6 +473,35 @@ body{transition:background-color .35s ease,color .35s ease}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--beanc,var(--ink)) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 .logs > .ping{animation:ping .9s ease-out}
 .coach-links{gap:18px!important}
+
+/* ================= shelf of packets (no scroll effects: smooth on phones) ================= */
+.rail-item,.rail{transition:none!important}
+.shelves{display:grid;gap:26px;margin-top:6px}
+.shelf{position:relative;animation:rise .45s var(--d) both}
+.shelf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;padding:0 6px;min-height:150px}
+.plank{height:12px;margin:0 -6px;border-radius:3px;background:linear-gradient(#c9b39a,#a88c6e);box-shadow:0 10px 14px -8px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.35) inset}
+:root[data-dark] .plank{background:linear-gradient(#3a3330,#24201e);box-shadow:0 10px 16px -8px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.08) inset}
+.pkt{display:grid;justify-items:center;gap:7px;min-width:0;width:100%;-webkit-tap-highlight-color:transparent}
+.pkt:active .pk-body{transform:translateY(-6px) rotate(-2deg)}
+.pk-body{position:relative;display:grid;place-items:center;width:100%;background-color:var(--p);background-size:cover;background-position:center;color:var(--i);box-shadow:inset 6px 0 10px -6px rgba(255,255,255,.35),inset -8px 0 12px -6px rgba(0,0,0,.25),0 8px 10px -6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1.3);will-change:transform}
+.pk-label{display:grid;gap:2px;width:78%;padding:7px 5px;background:var(--l);color:var(--li);border-radius:5px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.pk-label b{font-family:var(--f-display);font-weight:800;font-size:12px;line-height:1;text-transform:uppercase;overflow-wrap:anywhere;letter-spacing:.02em}
+.pk-label small{font-family:var(--f-mono);font-size:7px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-cap{font-size:12px;font-weight:600;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* stand-up pouch: crimped top, rounded gusset */
+.pk-pouch .pk-body{aspect-ratio:.72;border-radius:6px 6px 16px 16px/6px 6px 10px 10px}
+.pk-seal{position:absolute;left:0;right:0;top:0;height:11%;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px 4px);border-bottom:1px solid rgba(0,0,0,.18)}
+/* kraft flat-bottom bag: folded top, valve, paper texture */
+.pk-kraft .pk-body{aspect-ratio:.62;border-radius:3px 3px 4px 4px;background-image:linear-gradient(90deg,rgba(0,0,0,.08),transparent 18%,transparent 82%,rgba(0,0,0,.12)),repeating-linear-gradient(15deg,rgba(0,0,0,.03) 0 2px,transparent 2px 5px)}
+.pk-kraft .pk-seal{height:16%;border-radius:2px;background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.05));clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,8% 100%,0 70%)}
+.pk-valve{position:absolute;top:22%;width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
+/* box: square, top flap, side face */
+.pk-box .pk-body{aspect-ratio:.86;border-radius:2px;box-shadow:inset -10px 0 0 rgba(0,0,0,.12),0 8px 10px -6px rgba(0,0,0,.35)}
+.pk-flap{position:absolute;left:0;right:0;top:0;height:9%;background:rgba(0,0,0,.14)}
+/* tin: cylinder with lid */
+.pk-tin .pk-body{aspect-ratio:.78;border-radius:10px/6px;background-image:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.18) 30%,transparent 55%,rgba(0,0,0,.28))}
+.pk-lid{position:absolute;left:-3%;right:-3%;top:-4%;height:14%;border-radius:50%/40%;background:linear-gradient(#d9d9d9,#8f8f8f);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.pkt.done .pk-body{filter:grayscale(.7) opacity(.6)}
 </style>
 
 </head>
@@ -787,9 +816,7 @@ function vHome(){
     <button data-act="calc">${NAVI.calc}<span>Tools</span></button>
   </nav>
   <p class="kicker">${list.length ? `${list.length} ${list.length === 1 ? "bag" : "bags"} · ${weekBrews()} ${weekBrews() === 1 ? "brew" : "brews"} this week` : "Your coffee beans"}</p>
-  ${list.length ? `
-    <div class="rail" id="rail">${list.map(b => `<div class="rail-item" role="button" tabindex="0" data-act="open" data-id="${esc(b.id)}" aria-label="Open ${esc(b.name||"beans")}">${cardHTML(b)}</div>`).join("")}</div>
-    ${list.length > 1 ? `<div class="dots" id="dots">${list.map((_, i) => `<i class="${i===idx?"on":""}"></i>`).join("")}</div>` : ""}`
+  ${list.length ? shelfHTML(list)
   : `<div class="empty"><span class="ex-tag">Example bag</span>${cardHTML(sample)}<p>No ${w[2].toLowerCase()} beans yet. Add a bag to start logging ${w[1]}.</p></div>`}
   ${list.length ? `<div class="shelf-line" aria-hidden="true"></div>` : ""}
   <button class="fab" data-act="add-beans" aria-label="Add beans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add beans</span></button>`;
@@ -887,6 +914,7 @@ function vBeanForm(){
       : `<button class="linkrow" data-act="photo-pick"><span>${NAVI.camera}Add a bag photo as the card cover</span><span aria-hidden="true">›</span></button>`}
       <input type="file" id="photo-file" accept="image/*" hidden>
     </div>
+    <div class="field"><span class="glabel">Packaging on your shelf</span><div class="seg">${PACKS.map(([k, n]) => `<button data-act="pack" data-v="${k}" class="${packOf(d)===k?"on":""}" aria-pressed="${packOf(d)===k}">${n}</button>`).join("")}</div></div>
     ${editing ? "" : `<div class="field"><span class="glabel">Brewing style</span><div class="seg">${MODES.map(k => [k, MODE_WORD[k][2]]).map(([k, n]) => `<button data-act="bmode" data-v="${k}" class="${(d.mode||"pour")===k?"on":""}">${n}</button>`).join("")}</div></div>`}
     ${textField("name", "Coffee name", "e.g. Kalledevarapura Estate", L.name, d.name)}
     ${textField("brand", "Roaster / brand", "e.g. Hermanos Coffee", L.brand, d.brand)}
@@ -1033,7 +1061,7 @@ function railFx(){
   [...rail.children].forEach(it => { const c = it.offsetLeft + it.clientWidth / 2, k = Math.max(-1, Math.min(1, (c - mid) / it.clientWidth));
     it.style.setProperty("--k", k.toFixed(3)); it.style.setProperty("--ak", Math.abs(k).toFixed(3)); });
 }
-document.addEventListener("scroll", e => { if (e.target && e.target.id === "rail") requestAnimationFrame(railFx); }, true);
+
 function render(){
   const app = document.getElementById("app");
   app.innerHTML = (VIEWS[state.screen] || vHome)();
@@ -1265,6 +1293,7 @@ const actions = {
 Object.assign(actions, {
   base(el){ state.settings.base = el.dataset.v; Store.saveSettings(); applyLook(); render(); },
   cover(el){ state.draft.cover = el.dataset.v; refreshForm(); },
+  pack(el){ state.draft.pack = el.dataset.v; refreshForm(); },
   "photo-pick"(){ const i = document.getElementById("photo-file"); if (i) i.click(); },
   "photo-del"(){ delete state.draft.photo; delete state.draft.cover; refreshForm(); },
   async "photo-match"(){ const d = state.draft; if (!d.photo) return; const cols = await bagColours({}, await dataUrlFile(d.photo)); if (cols) { d.theme = "custom"; d.custom = cols; refreshForm(); toast("Colours matched to the photo"); } },
@@ -1274,6 +1303,26 @@ Object.assign(actions, {
     toast(n ? `Matched ${n} ${n === 1 ? "card" : "cards"} to their bag photos` : "No bags have a photo yet"); render();
   },
 });
+
+/* ================= the shelf: little packets standing on shelves ================= */
+const PACKS = [["pouch","Pouch"],["kraft","Kraft bag"],["box","Box"],["tin","Tin"]];
+const packOf = b => PACKS.some(x => x[0] === b.pack) ? b.pack : ["pouch","kraft","box","tin"][(String(b.id || b.name || "").split("").reduce((n, c) => n + c.charCodeAt(0), 0)) % 2 ? 0 : 1];
+function packetHTML(b){
+  const t = themeOf(b), pk = packOf(b), name = (b.name || "Untitled").trim();
+  const photo = b.photo && b.cover !== "art" && /^data:image\/(jpeg|png|webp);base64,/.test(b.photo);
+  return `<button class="pkt pk-${pk}${b.finished ? " done" : ""}" data-act="open" data-id="${esc(b.id)}" aria-label="Open ${esc(name)}" style="${cardVars(t)}">
+    <span class="pk-body"${photo ? ` style="background-image:url('${b.photo}')"` : ""}>
+      ${pk === "tin" ? '<span class="pk-lid"></span>' : pk === "box" ? '<span class="pk-flap"></span>' : '<span class="pk-seal"></span>'}
+      ${pk === "kraft" ? '<span class="pk-valve"></span>' : ""}
+      ${photo ? "" : `<span class="pk-label"><b>${esc(name)}</b>${b.brand ? `<small>${esc(b.brand)}</small>` : ""}</span>`}
+    </span>
+    <span class="pk-cap">${esc(name)}</span>
+  </button>`;
+}
+function shelfHTML(list){
+  const rows = []; for (let i = 0; i < list.length; i += 3) rows.push(list.slice(i, i + 3));
+  return `<div class="shelves">${rows.map((r, ri) => `<div class="shelf" style="--d:${ri * .06}s"><div class="shelf-row">${r.map(packetHTML).join("")}</div><div class="plank" aria-hidden="true"></div></div>`).join("")}</div>`;
+}
 
 /* ================= brew coach: reads your last brews, suggests the next one ================= */
 const latestLog = b => (b.logs || [])[(b.logs || []).length - 1];
@@ -2094,6 +2143,7 @@ const Scan = {
       let msg = this.apply(d, out.fields || {});
       const cols = await bagColours(out.fields || {}, files[0]);
       if (!d.photo) { const ph = await photoThumb(files[0]); if (ph) { d.photo = ph; d.cover = "photo"; } }
+      const pkF = String((out.fields || {}).packaging || "").toLowerCase(); if (PACKS.some(x => x[0] === pkF) && !d.pack) d.pack = pkF;
       if (cols) { d.theme = "custom"; d.custom = cols; msg += " Card colours matched to your bag (tap any theme to undo)."; }
       this.note = (extra ? "Used the first 4 photos. " : "") + msg + ` (${Math.round((Date.now() - t0) / 1000)}s)`;
     } catch (e) { this.note = scanError(e && e.name === "AbortError" ? {code:"timeout"} : e); }
