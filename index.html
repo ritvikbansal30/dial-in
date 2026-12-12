@@ -308,6 +308,18 @@ details.more > *:not(summary){margin-bottom:14px}
 .impbox textarea{width:100%;border:1.5px solid var(--line);padding:10px;min-height:110px;background:transparent;color:inherit;font:inherit}
 .impbox .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .impbox .btns .btn{font-size:16px;padding:12px 8px}
+.navrow{grid-template-columns:repeat(4,1fr)!important;gap:6px!important;margin-top:10px!important}
+.navrow button{border:0!important;background:var(--surface)!important;padding:10px 2px 9px!important;display:grid;justify-items:center;gap:4px;font-size:12.5px!important;letter-spacing:.06em!important}
+.navrow svg,.linkrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.navrow svg circle[r="1"]{fill:currentColor;stroke:none}
+.seg button{white-space:nowrap;font-size:15px;letter-spacing:.02em;padding:10px 4px}
+.linkrow{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--surface);padding:14px;margin-top:10px;font-weight:600;font-size:15px}
+.linkrow span:first-child{display:flex;align-items:center;gap:10px}.linkrow span:last-child{color:var(--muted);font-size:20px}
+.coach{border-width:0 0 0 3px!important;padding:14px 16px!important}
+.coach .btn{width:100%}
+.coach-links{display:flex;justify-content:center;gap:24px;margin-top:10px}
+.coach-links button{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.binfo div:last-of-type:nth-of-type(odd){grid-column:1/3}
 </style>
 
 </head>
@@ -594,8 +606,12 @@ function vHome(){
     ${MODES.map(m => `<button role="tab" data-act="mode" data-mode="${m}" class="${state.mode===m?"on":""}" aria-selected="${state.mode===m}">${MODE_WORD[m][2]}</button>`).join("")}
   </div>
   ${Cloud.status === "signedout" ? '<button class="nudge" data-act="go" data-to="settings">Sign in to back up your beans and sync them ›</button>' : ""}
-  <button class="nudge solid" data-act="open-recipes">${MODE_WORD[state.mode][2]} recipes, ideas and timer ›</button>
-  <div class="navrow"><button data-act="go" data-to="journal">Journal</button><button data-act="go" data-to="analytics">Analytics</button><button data-act="calc">Calculators</button></div>
+  <nav class="navrow" aria-label="Tools">
+    <button data-act="open-recipes">${NAVI.recipes}<span>Recipes</span></button>
+    <button data-act="go" data-to="journal">${NAVI.journal}<span>Journal</span></button>
+    <button data-act="go" data-to="analytics">${NAVI.analytics}<span>Analytics</span></button>
+    <button data-act="calc">${NAVI.calc}<span>Tools</span></button>
+  </nav>
   <p class="kicker">Your coffee beans${list.length ? ` · ${list.length} ${list.length === 1 ? "bag" : "bags"}` : ""}</p>
   ${list.length ? `
     <div class="rail" id="rail">${list.map(b => `<div class="rail-item" role="button" tabindex="0" data-act="open" data-id="${esc(b.id)}" aria-label="Open ${esc(b.name||"beans")}">${cardHTML(b)}</div>`).join("")}</div>
@@ -631,11 +647,9 @@ function vDetail(){
   return bar(iconBtn("go", "back", "Back", 'data-to="home"'), b.name || "Beans", iconBtn("menu", "more", "Bean options")) + `
   <div class="detail-card">${cardHTML(b)}</div>
   <div class="rate"><span>Coffee rating</span>${starsInput("rate-bean", b.rating)}</div>
-  ${beanInfoHTML(b)}
-  <button class="nudge solid" data-act="open-recipes" data-id="${esc(b.id)}">Recipe ideas for these beans ›</button>
-  <button class="nudge solid" style="margin-top:8px" data-act="which-method" ${Rec.mbusy ? "disabled" : ""}>${Rec.mbusy ? "Searching the web…" : "Which brew method suits these beans? ›"}</button>
   ${coachHTML(b)}
-  ${methodCard(b)}
+  <button class="linkrow" data-act="open-recipes" data-id="${esc(b.id)}"><span>${NAVI.recipes}Recipe ideas for these beans</span><span aria-hidden="true">›</span></button>
+  ${beanInfoHTML(b)}
   <div class="sec-h">${w[1][0].toUpperCase()+w[1].slice(1)} <small>${logs.length ? "Newest first" : ""}</small></div>
   <div class="logs">${logs.length ? logs.map(({g, i}) => `
     <button class="log" data-act="edit-log" data-i="${i}">
@@ -1082,8 +1096,8 @@ function coachHTML(b){
   if (coachFresh(b)) { const r = b.coach.recipe;
     return `<div class="coach"><h3>Before your next ${w}</h3>${coachChanges(r)}
       <div class="coach-spec">${esc(recMeta(r))}${r.grind ? " · grind " + esc(r.grind) : ""}</div>
-      <div class="coach-btns"><button class="btn" data-act="coach-use">Brew with these changes</button><button class="btn ghost" data-act="coach-open">Steps & timer</button></div>
-      <button class="delete-link" style="color:var(--muted)" data-act="coach-get">Ask again</button></div>`; }
+      <button class="btn" data-act="coach-use">Brew with these changes</button>
+      <div class="coach-links"><button data-act="coach-open">Steps & timer</button><button data-act="coach-get">Ask again</button></div></div>`; }
   return `<div class="coach"><h3>Before your next ${w}</h3><p class="why">The coach reads your last brews (amounts, grind, taste notes and ratings) and suggests 1 or 2 changes to try next.</p>
     <button class="btn ghost" data-act="coach-get">Get tips for my next ${w}</button>
     ${Coach.note && Coach.noteFor === b.id ? `<div class="hint" role="status">${esc(Coach.note)}</div>` : ""}</div>`;
@@ -1100,6 +1114,11 @@ Object.assign(actions, {
 });
 
 /* ================= taste, bean details, journal, compare, analytics ================= */
+const NAVI = {
+  recipes:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
+  journal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+  analytics:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  calc:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>'};
 const SENS = [["aroma","Aroma"],["acidity","Acidity"],["sweetness","Sweetness"],["bitterness","Bitterness"],["body","Body"],["clarity","Clarity"],["balance","Balance"],["aftertaste","Aftertaste"],["overall","Overall"]];
 const FLAVOURS = ["Floral","Fruity","Citrus","Berry","Stone fruit","Tropical","Chocolate","Caramel","Nutty","Spicy","Earthy","Herbal","Sweet","Tea-like","Winey","Syrupy"];
 const BEAN_MORE = [["region","Region","e.g. Huila, Chikmagalur",40],["farm","Farm / producer","e.g. Finca El Paraiso",40],["variety","Variety","e.g. Gesha, SL28",40],["altitude","Altitude","e.g. 1,900 masl",20],["harvest","Harvest year","e.g. 2026",10],["rest","Resting period","e.g. 14",3],["price","Price paid","e.g. 950",8],["storage","Storage","e.g. Valved bag, airtight jar",40]];
