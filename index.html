@@ -333,7 +333,7 @@ details.more > *:not(summary){margin-bottom:14px}
 .coach{border-left:3px solid var(--accent)!important}
 .dock-in .btn{box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
 .bag{border-radius:18px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 18px 36px -18px rgba(0,0,0,.45)}
-.bag,.bag-label{transition:background-color .5s ease,color .5s ease}
+
 /* ---------- motion ---------- */
 @keyframes in-r{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 @keyframes in-l{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
@@ -344,7 +344,7 @@ details.more > *:not(summary){margin-bottom:14px}
 #app.enter .detail-card,#app.enter-back .detail-card{animation:card-in .55s cubic-bezier(.2,.9,.25,1.1) both}
 #app.enter .rail-item,#app.enter-back .rail-item{animation:card-in .5s cubic-bezier(.2,.9,.25,1.1) both}
 #app.enter .rail-item:nth-child(2),#app.enter-back .rail-item:nth-child(2){animation-delay:.07s}
-.logs > *,.jrow,.rcp,.coach,.hbars div,.navrow button{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+#app.enter :is(.logs > *,.jrow,.rcp,.coach,.hbars div,.navrow button){animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
 .logs > *:nth-child(2),.jrow:nth-child(2),.navrow button:nth-child(2){animation-delay:.05s}
 .logs > *:nth-child(3),.jrow:nth-child(3),.navrow button:nth-child(3){animation-delay:.1s}
 .logs > *:nth-child(n+4),.jrow:nth-child(n+4),.navrow button:nth-child(4){animation-delay:.15s}
@@ -361,7 +361,7 @@ details.more > *:not(summary){margin-bottom:14px}
 :root[data-base="slate"]:not([data-dark]){--bg:#EEF1F5;--surface:#FFFFFF;--ink:#0F172A;--muted:#5B6476;--line:#DCE1E8;--btn:#1E293B;--btn-ink:#FFFFFF;--accent:#2563EB;color-scheme:light}
 :root[data-base="slate"][data-dark]{--bg:#0B1020;--surface:#151B2E;--ink:#E5E9F2;--muted:#8B93A7;--line:#263049;--btn:#E5E9F2;--btn-ink:#0B1020;--accent:#6EA2FF;color-scheme:dark}
 :root[data-base="noir"]{--bg:#0E0E0F;--surface:#18181A;--ink:#F2F2F2;--muted:#9A9A9E;--line:#29292C;--btn:#F2F2F2;--btn-ink:#0E0E0F;--accent:#E8B04B;color-scheme:dark}
-body{transition:background-color .35s ease,color .35s ease}
+
 .bases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .bases button{display:grid;justify-items:center;gap:6px;padding:10px 2px;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh);font-size:12px;font-weight:600}
 .bases button.on{outline:2px solid var(--accent);outline-offset:1px}
@@ -478,13 +478,14 @@ body{transition:background-color .35s ease,color .35s ease}
 /* ================= shelf of packets (no scroll effects: smooth on phones) ================= */
 .rail-item,.rail{transition:none!important}
 .shelves{display:grid;gap:26px;margin-top:6px}
-.shelf{position:relative;animation:rise .45s var(--d) both}
+.shelf{position:relative}
+#app.enter .shelf{animation:rise .45s var(--d) both}
 .shelf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;padding:0 6px;min-height:150px}
 .plank{height:12px;margin:0 -6px;border-radius:3px;background:linear-gradient(#c9b39a,#a88c6e);box-shadow:0 10px 14px -8px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.35) inset}
 :root[data-dark] .plank{background:linear-gradient(#3a3330,#24201e);box-shadow:0 10px 16px -8px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.08) inset}
 .pkt{display:grid;justify-items:center;gap:7px;min-width:0;width:100%;-webkit-tap-highlight-color:transparent}
 .pkt:active .pk-body{transform:translateY(-6px) rotate(-2deg)}
-.pk-body{position:relative;display:grid;place-items:center;width:100%;background-color:var(--p);background-size:cover;background-position:center;color:var(--i);box-shadow:inset 6px 0 10px -6px rgba(255,255,255,.35),inset -8px 0 12px -6px rgba(0,0,0,.25),0 8px 10px -6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1.3);will-change:transform}
+.pk-body{position:relative;display:grid;place-items:center;width:100%;contain:paint;background-color:var(--p);background-size:cover;background-position:center;color:var(--i);box-shadow:inset 6px 0 10px -6px rgba(255,255,255,.35),inset -8px 0 12px -6px rgba(0,0,0,.25),0 8px 10px -6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1.3)}
 .pk-label{display:grid;gap:2px;width:78%;padding:7px 5px;background:var(--l);color:var(--li);border-radius:5px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .pk-label b{font-family:var(--f-display);font-weight:800;font-size:12px;line-height:1;text-transform:uppercase;overflow-wrap:anywhere;letter-spacing:.02em}
 .pk-label small{font-family:var(--f-mono);font-size:7px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1193,7 +1194,22 @@ function startLog(rec){
     if (b.mode === "pour" && rec.method && METHODS.includes(rec.method)) state.logDraft.method = rec.method;
     const tm = rec.steps.filter(x => x.secs > 0).reduce((n, x) => n + x.secs, 0);
     if (b.mode === "espresso" && rec.steps.length === 1 && tm) state.logDraft.time = tm;
-    state.logDraft.comments = "Recipe: " + rec.name;
+    const g = state.logDraft, nn = v => v != null && v !== "" && +v > 0;
+    g.x = g.x || {};
+    if (b.mode === "pour") {
+      const mm = String(rec.method || "").toLowerCase(), hit = METHODS.find(m => mm.includes(m.toLowerCase().split(" ")[0]));
+      if (hit) g.method = hit;
+      if (rec.method) g.x.dripper = rec.method.slice(0, 40);
+      if (nn(rec.bloomWater)) g.x.bloomW = String(rec.bloomWater);
+      if (nn(rec.bloomTime)) g.x.bloomT = String(rec.bloomTime);
+      if ((rec.pours || []).length) { g.stages = rec.pours.map(x => ({w: String(x.water), t: x.at === "" || x.at == null ? "" : String(x.at)})); }
+      const total = (rec.steps || []).reduce((n, x) => n + (+x.secs || 0), 0); if (total) g.time = total;
+    }
+    if (b.mode === "espresso") { if (nn(rec.shotTime)) g.time = +rec.shotTime; if (nn(rec.preinfusion)) g.x.preinf = String(rec.preinfusion); }
+    if (b.mode === "aeropress") { if (nn(rec.steepTime)) g.steep = String(rec.steepTime); if (nn(rec.pressTime)) g.press = String(rec.pressTime); if (nn(rec.bloomWater)) g.x.bloomW = String(rec.bloomWater); }
+    const outV = b.mode === "espresso" ? rec.yield : rec.water;
+    if (nn(rec.dose) && nn(outV)) g.target = String(Math.round(+outV / +rec.dose * 10) / 10);
+    g.comments = "Recipe: " + rec.name;
   }
   go("log-form", {i: null});
 }
@@ -1666,6 +1682,41 @@ function vCalc(){
   <div style="height:40px"></div>`;
 }
 
+/* ================= built-in recipe book: well-known methods, written up in our own words ================= */
+const st = (text, secs) => ({text, secs});
+const BOOK = [
+  {id:"bk-v60-1cup", mode:"pour", name:"One-cup V60, gentle pours", method:"V60", dose:"15", water:"250", tempC:95, grind:"medium-fine", bloomWater:"45", bloomTime:"45", pours:[{water:"55", at:"45"},{water:"50", at:"75"},{water:"50", at:"100"},{water:"50", at:"125"}],
+   note:"Popular modern V60 approach: a big bloom, several small pours and a gentle swirl so the bed drains flat. Aim to finish around 3:00.",
+   steps:[st("Rinse the paper with hot water, discard it, add 15 g coffee and level the bed", 0), st("Bloom: pour 45 g, swirl the dripper so all grounds are wet", 45), st("Pour to 100 g, slowly in small circles", 30), st("Pour to 150 g", 25), st("Pour to 200 g", 25), st("Pour to 250 g, then give one gentle swirl", 25), st("Let it draw down; aim to finish near 3:00", 60)]},
+  {id:"bk-46", mode:"pour", name:"4:6 method (five equal pours)", method:"V60", dose:"20", water:"300", tempC:92, grind:"coarse, like sea salt", bloomWater:"60", bloomTime:"45", pours:[{water:"60", at:"45"},{water:"60", at:"90"},{water:"60", at:"135"},{water:"60", at:"180"}],
+   note:"A well-known competition method. The first 40% of the water sets sweetness vs acidity (a smaller first pour tastes sweeter), the last 60% sets strength (more pours, stronger).",
+   steps:[st("Add 20 g coarse coffee to a rinsed filter", 0), st("Pour 1: 60 g", 45), st("Pour 2: 60 g (more here = brighter, less = sweeter)", 45), st("Pour 3: 60 g", 45), st("Pour 4: 60 g", 45), st("Pour 5: 60 g, then let it drain", 45), st("Remove the dripper around 3:30", 0)]},
+  {id:"bk-kalita", mode:"pour", name:"Kalita Wave pulse pour", method:"Kalita Wave", dose:"20", water:"320", tempC:94, grind:"medium", bloomWater:"50", bloomTime:"40", pours:[{water:"70", at:"40"},{water:"70", at:"75"},{water:"65", at:"110"},{water:"65", at:"145"}],
+   note:"Flat-bed brewer that forgives uneven pouring. Keep the water level steady and pour in the centre.",
+   steps:[st("Rinse filter, add 20 g, shake flat", 0), st("Bloom with 50 g", 40), st("Pulse to 120 g", 35), st("Pulse to 190 g", 35), st("Pulse to 255 g", 35), st("Pulse to 320 g", 35), st("Draw down, finish near 3:30", 60)]},
+  {id:"bk-chemex", mode:"pour", name:"Chemex for two", method:"Chemex", dose:"30", water:"500", tempC:95, grind:"medium-coarse", bloomWater:"70", bloomTime:"45", pours:[{water:"150", at:"45"},{water:"140", at:"105"},{water:"140", at:"165"}],
+   note:"The thick Chemex paper gives a very clean cup. Grind coarser than V60 or it will choke.",
+   steps:[st("Rinse the thick filter well (triple layer on the spout side), add 30 g", 0), st("Bloom with 70 g", 45), st("Pour to 220 g", 60), st("Pour to 360 g", 60), st("Pour to 500 g", 60), st("Draw down, finish around 4:30", 90)]},
+  {id:"bk-ap-classic", mode:"aeropress", name:"Inverted classic", orient:"inverted", filter:"paper", dose:"15", water:"230", tempC:88, grind:"medium-fine", steepTime:"90", pressTime:"30",
+   note:"Inverted keeps the coffee from dripping through early, so steep time is exact.",
+   steps:[st("Set the AeroPress upside down with the plunger at the 4 mark, add 15 g", 0), st("Pour 230 g of water", 15), st("Stir 3 times, put on the rinsed filter cap", 10), st("Steep", 65), st("Flip carefully onto your cup", 5), st("Press gently", 30)]},
+  {id:"bk-ap-gentle", mode:"aeropress", name:"Standard, no-stir gentle press", orient:"standard", filter:"paper", dose:"11", water:"200", tempC:95, grind:"medium-fine", steepTime:"150", pressTime:"30",
+   note:"A widely shared modern approach: lower dose, hot water, a long steep and a slow press for a clean, sweet cup.",
+   steps:[st("Put the AeroPress on the cup the normal way, rinsed paper in, add 11 g", 0), st("Pour 200 g quickly, insert the plunger 1 cm to stop drips", 10), st("Steep", 120), st("Give it a gentle swirl", 10), st("Wait", 30), st("Press slowly; stop at the hiss", 30)]},
+  {id:"bk-ap-bypass", mode:"aeropress", name:"Strong concentrate + top-up", orient:"standard", filter:"paper", dose:"18", water:"220", tempC:85, grind:"fine", steepTime:"60", pressTime:"25",
+   note:"Brew a short strong shot, then add hot water. Good for darker roasts or with milk.",
+   steps:[st("Add 18 g fine coffee", 0), st("Pour 100 g, stir 10 times", 15), st("Steep", 45), st("Press into the cup", 25), st("Top up with 120 g hot water", 0)]},
+  {id:"bk-esp-classic", mode:"espresso", name:"Classic 1:2 shot", dose:"18", yield:"36", tempC:93, grind:"fine", shotTime:"28",
+   note:"The everyday starting point. Taste, then adjust grind first: sour means finer, bitter means coarser.",
+   steps:[st("Dose 18 g, distribute (WDT), tamp level", 0), st("Pull until 36 g in the cup", 28), st("Taste and note sour, balanced or bitter", 0)]},
+  {id:"bk-esp-ristretto", mode:"espresso", name:"Ristretto 1:1.5", dose:"18", yield:"27", tempC:93, grind:"fine", shotTime:"24",
+   note:"Shorter, syrupy and sweeter. Great for milk drinks and darker roasts.",
+   steps:[st("Dose 18 g, distribute, tamp", 0), st("Pull until 27 g", 24)]},
+  {id:"bk-esp-light", mode:"espresso", name:"Light-roast 1:2.5 with pre-infusion", dose:"18", yield:"45", tempC:95, grind:"fine", shotTime:"32", preinfusion:"8",
+   note:"Light roasts need more extraction: hotter water, longer ratio and a soft pre-infusion.",
+   steps:[st("Dose 18 g, WDT, tamp", 0), st("Pre-infuse at low pressure", 8), st("Full pressure until 45 g", 24)]},
+];
+
 /* ================= recipes (AI ideas, import from your book, step timer) ================= */
 const fmtClock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 function recSpec(r){
@@ -1683,7 +1734,7 @@ const recCard = r => `<button class="rcp" data-act="open-rec" data-id="${esc(r.i
 const Rec = {
   busy:false, note:"", kind:"", list:[], imp:{text:""}, beanId:null,
   saved(){ return Array.isArray(state.settings.recipes) ? state.settings.recipes : []; },
-  find(id){ return this.list.find(x => x.id === id) || this.saved().find(x => x.id === id); },
+  find(id){ return this.list.find(x => x.id === id) || this.saved().find(x => x.id === id) || BOOK.find(x => x.id === id); },
   async run(action, files){
     if (this.busy) return;
     const mode = state.rmode, b = state.params.id ? getBean(state.params.id) : null;
@@ -1697,7 +1748,8 @@ const Rec = {
       const body = {action, mode};
       if (action === "suggest") {
         body.bean = b ? {name:b.name, brand:b.brand, origin:b.origin, flavour:b.flavour, roast:b.roast, process:b.process} : {};
-        body.library = this.saved().filter(r => r.mode === mode).slice(0, 12).map(r => ({name:r.name, dose:r.dose, water:r.water, orient:r.orient, note:r.note}));
+        body.library = this.saved().filter(r => r.mode === mode).slice(0, 10).concat(BOOK.filter(r => r.mode === mode)).map(r => ({name:r.name, dose:r.dose, water:r.water, yield:r.yield, tempC:r.tempC, orient:r.orient, grind:r.grind, note:r.note}));
+        if (b) body.brews = (b.logs || []).slice(-4).map(g => ({dose:g.dose, water:g.water, yield:g.yield, tempC:g.tempC, grind:g.grind, time:g.time || g.steep, stars:g.rating, notes:g.comments}));
       } else {
         body.text = text.slice(0, 8000);
         let images = [];
@@ -1745,6 +1797,8 @@ function vRecipes(){
   <button class="btn" style="margin-top:14px" data-act="suggest" ${Rec.busy || !ok ? "disabled" : ""}>${Rec.busy && Rec.kind === "suggest" ? "Thinking…" : b ? "Suggest recipes for this bean" : "Suggest " + MODE_WORD[mode][2] + " recipes"}</button>
   <div class="hint" id="rec-note" role="status">${esc(!ok ? "Sign in from Settings to get AI recipe ideas. Saved recipes and the timer work without it." : note)}</div>
   ${shown.length ? `<div class="sec-h">${Rec.kindShown === "import" ? "Read from your book" : "Ideas"} <small>${shown.length > 1 && Rec.kindShown === "import" ? `<a href="#" data-act="save-all" style="color:var(--accent)">Save all</a>` : ""}</small></div>${shown.map(recCard).join("")}` : ""}
+  <div class="sec-h">Recipe book <small>classic methods</small></div>
+  ${BOOK.filter(r => r.mode === mode).map(recCard).join("")}
   <div class="sec-h">Saved <small>${saved.length ? saved.length + (saved.length === 1 ? " recipe" : " recipes") : ""}</small></div>
   ${saved.length ? saved.map(recCard).join("") : `<div class="none">No saved ${MODE_WORD[mode][2]} recipes yet. Save an idea, or add one from your recipe book below.</div>`}
   <div class="sec-h">Add from your recipe book</div>
