@@ -1823,6 +1823,8 @@ function vRecipe(){
   <ol class="steps">${r.steps.map((x, i) => `<li><i>${i + 1}</i><span>${esc(x.text)}</span><em>${x.secs ? fmtClock(x.secs) : ""}</em></li>`).join("")}</ol>
   ${r.research || (r.sources && r.sources.length) ? `<div class="sec-h">What the research said</div>${r.research ? `<p class="why" style="color:var(--ink)">${esc(r.research)}</p>` : ""}${r.sources && r.sources.length ? `<p class="why">Drew on: ${esc(r.sources.map(x => x.title).join(", "))}</p>` : ""}` : ""}
   ${r.note ? `<div class="sec-h">Note</div><p class="why" style="color:var(--ink)">${esc(r.note)}</p>` : ""}
+  ${state.sharedIn ? `<p class="why">A friend shared this recipe with you.</p>` : ""}
+  <button class="linkrow" data-act="share-rec"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>Share with a friend</span><span aria-hidden="true">›</span></button>
   ${saved ? `<button class="delete-link" data-act="del-rec">Delete this recipe</button>` : `<button class="delete-link" style="color:var(--ink)" data-act="save-rec">Save to my recipes</button>`}
   <div style="height:260px"></div>
   <div class="dock"><div class="dock-in"><button class="btn" data-act="start-timer">Start step timer</button><button class="btn ghost" data-act="improve-rec" ${Rec.ibusy ? "disabled" : ""}>${Rec.ibusy ? "Comparing with the web…" : "Make it better"}</button>${Rec.inote && Rec.ifor === r.id ? `<div class="hint" role="status" style="margin:0;text-align:center">${esc(Rec.inote)}</div>` : ""}${b ? `<button class="btn ghost" data-act="log-rec">Log this brew</button>` : ""}</div></div>`;
@@ -1893,7 +1895,7 @@ Object.assign(actions, {
   "imp-text"(){ Rec.run("import"); },
   "imp-photo"(){ const i = document.getElementById("rec-file"); if (i) i.click(); },
   "open-rec"(el){ const r = Rec.find(el.dataset.id); if (!r) return; state.cur = clone(r); go("recipe"); },
-  "save-rec"(){ if (Rec.save(state.cur)) { toast("Saved"); render(); } },
+  "save-rec"(){ if (Rec.save(state.cur)) { state.sharedIn = false; toast("Saved to your recipes"); render(); } },
   "save-all"(){ const n = Rec.list.filter(r => Rec.save(r)).length; toast(n ? `Saved ${n} ${n === 1 ? "recipe" : "recipes"}` : "Already saved"); render(); },
   "del-rec"(){ state.overlay = {type:"confirm", title:"Delete this recipe?", text:"It is removed from your saved recipes.", ok:"Delete", act:"del-rec-ok"}; render(); },
   "del-rec-ok"(){ Rec.remove(state.cur.id); state.cur = null; go("recipes"); toast("Deleted"); },
@@ -1970,6 +1972,70 @@ Object.assign(actions, {
     const base = {recipe:{name:r.name, dose:r.dose, water:r.water, yield:r.yield, tempC:r.tempC, grind:r.grind, orient:r.orient, filter:r.filter, steps:r.steps}};
     if (b && (b.mode || "pour") === r.mode) base.lastBrews = (b.logs || []).slice(-3).map(g => ({dose:g.dose, water:g.water, yield:g.yield, grind:g.grind, tempC:g.tempC, rating:g.rating, notes:g.comments}));
     Rec.improve(r.mode, beanInfo(b), base, r.id);
+  },
+});
+
+/* ================= share a recipe with a friend: image card + link that opens in Dial-In ================= */
+const b64u = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
+const SHARE_KEYS = ["name","mode","method","dose","water","yield","tempC","grind","orient","filter","note","bloomWater","bloomTime","pours","shotTime","steepTime","pressTime","preinfusion","steps"];
+function recLink(r){ const o = {}; SHARE_KEYS.forEach(k => { if (r[k] != null && r[k] !== "" && !(Array.isArray(r[k]) && !r[k].length)) o[k] = r[k]; }); return location.origin + "/#r=" + b64u(JSON.stringify(o)); }
+function readSharedRecipe(){
+  const m = location.hash.match(/^#r=([A-Za-z0-9_-]+)$/); if (!m) return false;
+  try {
+    const o = JSON.parse(unb64u(m[1])), r = {};
+    SHARE_KEYS.forEach(k => { if (o[k] != null) r[k] = o[k]; });
+    r.name = String(r.name || "Shared recipe").slice(0, 60); r.mode = MODES.includes(r.mode) ? r.mode : "pour";
+    r.steps = (Array.isArray(r.steps) ? r.steps : []).slice(0, 14).map(x => ({text: String(x && x.text || "").slice(0, 160), secs: Math.min(3600, Math.max(0, +(x && x.secs) || 0))})).filter(x => x.text);
+    ["note","grind","method"].forEach(k => { if (r[k]) r[k] = String(r[k]).slice(0, 200); });
+    r.id = newId(); r.source = "friend";
+    history.replaceState(null, "", location.pathname);
+    state.cur = r; state.sharedIn = true; state.screen = "recipe"; state.params = {}; return true;
+  } catch { history.replaceState(null, "", location.pathname); return false; }
+}
+async function drawRecipeCard(r){
+  try { await document.fonts.ready; } catch {}
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const ink = "#111", mut = "#6b6b6b", bg = "#F6F4EF", acc = "#1F3A2B";
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.fillStyle = acc; x.fillRect(0, 0, W, 16);
+  x.fillStyle = mut; x.font = "600 30px Manrope, sans-serif"; x.fillText(MODE_WORD[r.mode][2].toUpperCase() + " RECIPE", 80, 120);
+  x.fillStyle = ink; x.font = "600 78px Fraunces, Georgia, serif";
+  const wrap = (t, maxW, lh, y, font, col, maxLines = 3) => { x.font = font; x.fillStyle = col; const words = String(t).split(/\s+/); let line = "", n = 0;
+    for (const w of words) { const tt = line ? line + " " + w : w; if (x.measureText(tt).width > maxW && line) { x.fillText(line, 80, y); y += lh; line = w; if (++n >= maxLines - 1) { } } else line = tt; }
+    if (line) { x.fillText(line, 80, y); y += lh; } return y; };
+  let y = wrap(r.name, W - 160, 88, 215, "600 78px Fraunces, Georgia, serif", ink);
+  const specs = recSpec(r).slice(0, 6); y += 20;
+  const cw = (W - 160) / 3;
+  specs.forEach(([v, k], i) => { const cx = 80 + (i % 3) * cw, cy = y + Math.floor(i / 3) * 130;
+    x.fillStyle = "#fff"; x.fillRect(cx + 4, cy, cw - 8, 112);
+    x.fillStyle = ink; let fs = 40, tv = String(v); x.font = `600 ${fs}px Manrope, sans-serif`;
+    while (x.measureText(tv).width > cw - 52 && fs > 24) { fs -= 2; x.font = `600 ${fs}px Manrope, sans-serif`; }
+    while (x.measureText(tv).width > cw - 52 && tv.length > 3) tv = tv.slice(0, -2) + "…";
+    x.fillText(tv, cx + 26, cy + 56);
+    x.fillStyle = mut; x.font = "600 22px Manrope, sans-serif"; x.fillText(k.toUpperCase(), cx + 26, cy + 92); });
+  y += Math.ceil(specs.length / 3) * 130 + 40;
+  x.fillStyle = mut; x.font = "600 26px Manrope, sans-serif"; x.fillText("STEPS", 80, y); y += 50;
+  for (const [i, s] of r.steps.slice(0, 8).entries()) {
+    if (y > H - 170) break;
+    x.fillStyle = acc; x.font = "700 32px Manrope, sans-serif"; x.fillText(String(i + 1), 80, y);
+    const ty = y; y = (function(){ x.font = "500 32px Manrope, sans-serif"; x.fillStyle = ink; const words = s.text.split(/\s+/); let line = "", yy = ty, n = 0;
+      for (const w of words) { const tt = line ? line + " " + w : w; if (x.measureText(tt).width > W - 330 && line) { x.fillText(line, 130, yy); yy += 42; line = w; n++; } else line = tt; }
+      x.fillText(line, 130, yy); return yy + 56; })();
+    if (s.secs) { x.fillStyle = mut; x.font = "600 28px 'IBM Plex Mono', monospace"; x.textAlign = "right"; x.fillText(fmtClock(s.secs), W - 80, ty); x.textAlign = "left"; }
+  }
+  x.fillStyle = mut; x.font = "600 26px Manrope, sans-serif"; x.fillText("Open the link to save it in Dial-In", 80, H - 80);
+  return new Promise(ok => c.toBlob(ok, "image/png"));
+}
+Object.assign(actions, {
+  async "share-rec"(){
+    const r = state.cur; if (!r) return; const link = recLink(r), text = `${r.name}: a ${MODE_WORD[r.mode][2]} recipe for you. Open to save it in Dial-In: ${link}`;
+    try {
+      const blob = await drawRecipeCard(r), file = blob && new File([blob], (r.name || "recipe").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") + ".png", {type:"image/png"});
+      if (file && navigator.canShare && navigator.canShare({files:[file], text})) { await navigator.share({files:[file], text, title:r.name}); return; }
+      if (navigator.share) { await navigator.share({title:r.name, text, url:link}); return; }
+      await navigator.clipboard.writeText(text); toast("Link copied. Paste it to your friend.");
+    } catch (e) { if (!(e && e.name === "AbortError")) { try { await navigator.clipboard.writeText(text); toast("Link copied. Paste it to your friend."); } catch { toast("Couldn't share from this browser"); } } }
   },
 });
 
@@ -2425,6 +2491,7 @@ document.addEventListener("change", e => {
   }
 });
 
+readSharedRecipe();
 Store.init();
 })();
 </script>
