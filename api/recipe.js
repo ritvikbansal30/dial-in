@@ -69,7 +69,14 @@ ${WANT(want)}
 Coffee: ${JSON.stringify(bean)}
 ${library.length ? "Reference recipes (the person's saved ones and well-known methods). Prefer adapting the one that suits this coffee best, keep its name with \"(adapted)\", and say what you changed for this coffee in why: " + JSON.stringify(library) + "\n" : ""}${brews.length ? "Their recent brews of this coffee (stars out of 5, notes): " + JSON.stringify(brews) + ". Use them: if something tasted sour or bitter, adjust for it.\n" : ""}Rules:
 - mode must be "${mode}".
-- why: one short sentence on why it suits this coffee (roast, process, flavour).
+- Tailor every number to THIS bean, not a generic recipe. Reason from its roast, process, origin and flavour notes:
+  light roast or washed/high-grown: hotter water (93-96 °C), finer grind, longer ratio, more agitation to extract enough;
+  natural, honey or anaerobic/fermented: a little cooler (90-93 °C), slightly coarser, gentle pours to keep it clean and not boozy;
+  medium roast: middle of the range;
+  dark roast, monsooned or robusta-heavy: cooler (85-90 °C), coarser, shorter contact, tighter ratio for milk, avoid harsh bitterness;
+  bright fruit or floral notes: protect acidity and clarity; chocolate, nutty or caramel notes: build sweetness and body.
+  If their past brews show a problem (sour, bitter, thin), correct it.
+- why: 1 or 2 sentences naming exactly which bean traits (roast, process, origin, notes) drove the temperature, grind and ratio you chose.
 - dose, water, yield, tempC (Celsius) and secs are digits only, no units. Use "" for yield when it does not apply.
 - grind: a plain description such as "medium-fine, like table salt". Do not invent clicker numbers for a grinder you do not know.
 - steps: 3 to 9 short imperative steps. secs is how long to wait or run that step, "0" when the step needs no timer.
@@ -86,7 +93,8 @@ const PRIMARY_MS = Number(process.env.RECIPE_PRIMARY_MS) || 13000;
 const GROUND_MS = Number(process.env.RECIPE_SEARCH_MS) || 9000; // search step gets this long, then we fall back to a plain answer
 const SHAPE = `{"recipes":[{"name":"","mode":"","method":"","why":"","research":"","dose":"","water":"","yield":"","tempC":"","grind":"","orient":"","filter":"","note":"","tips":"","changes":[""],"bloomWater":"","bloomTime":"","pours":[{"water":"","at":""}],"shotTime":"","steepTime":"","pressTime":"","preinfusion":"","steps":[{"text":"","secs":""}]}]}`;
 const SEARCH_NOTE = (mode, n) => `\nFirst search the web for well-regarded ${mode} recipes that suit this coffee (roaster guides, barista champions, respected coffee educators). Adapt what you find to this coffee. In "why", say briefly what the recipe is based on, e.g. "Adapted from a World AeroPress Championship style recipe". Only claim a source you actually found. Write exactly ${n || 2} recipe${(n || 2) > 1 ? "s" : ""}. In "research", write 2 or 3 short plain sentences saying what the sources you found recommend for this kind of coffee (grind, ratio, temperature, technique), so the person can read it in an app without opening links. Reply with ONLY JSON in exactly this shape, no markdown: ${SHAPE}`;
-const IMPROVE = (mode, bean, base) => `You are a careful coffee brewing coach. ${METHOD_HELP[mode]}
+const IMPROVE = (mode, bean, base, want) => `You are a careful coffee brewing coach. ${METHOD_HELP[mode]}
+${WANT(want)}
 Coffee: ${JSON.stringify(bean)}
 This is what the person has been doing (their saved recipe, or their last brews with ratings out of 5 and tasting notes): ${JSON.stringify(base)}
 Brews are oldest first; the last one is the most recent. Dial in the way a good barista does:
@@ -193,7 +201,9 @@ module.exports = async function handler(req, res) {
     if (!mode) return res.status(400).json({ error: "bad_request" });
     let base = body.base && typeof body.base === "object" ? body.base : {};
     if (JSON.stringify(base).length > 6000) base = { recipe: base.recipe || null, lastBrews: (base.lastBrews || []).slice(-2) };
-    prompt = IMPROVE(mode, bean, base); parts = [{ text: prompt }];
+    const wv = body.want && typeof body.want === "object" ? body.want : null;
+    const want = wv ? { serve: wv.serve === "iced" ? "iced" : "hot", drink: str(wv.drink, 30), milk: wv.milk === "milk" ? "milk" : "", cups: ["1", "2", "3"].includes(String(wv.cups)) ? String(wv.cups) : "1", goal: str(wv.goal, 30) } : null;
+    prompt = IMPROVE(mode, bean, base, want); parts = [{ text: prompt }];
   } else if (action === "suggest") {
     if (!mode) return res.status(400).json({ error: "bad_request" });
     const library = (Array.isArray(body.library) ? body.library : []).slice(0, 16).map((r) => ({ name: str(r && r.name, 60), dose: str(r && r.dose, 6), water: str(r && r.water, 6), yield: str(r && r.yield, 6), tempC: str(r && r.tempC, 4), orient: str(r && r.orient, 10), grind: str(r && r.grind, 60), note: str(r && r.note, 140) }));

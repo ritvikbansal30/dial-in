@@ -558,6 +558,8 @@ body,.btn,.chip,.seg button,.navrow button{font-family:var(--f-body)!important}
 .has-photo,.pk-body[style*="background-image"]{background-size:cover}
 
 .want{background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-top:14px;display:grid;gap:8px}
+.want-sheet .want{box-shadow:none;padding:0;margin:0 0 12px;background:none}
+.want-sheet{max-height:86vh;overflow:auto}
 .want h3{margin:0 0 2px;font-family:var(--f-serif);font-weight:600;font-size:19px}
 .want .glabel{margin-top:4px}
 .want .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -1101,6 +1103,13 @@ function vOverlay(){
       <button class="btn danger" data-act="ask-remove">Remove beans</button>
       <button class="btn ghost" data-act="dismiss-btn">Cancel</button></div></div>`;
   }
+  if (o.type === "want") {
+    const b = getBean(state.params.id), mode = (b && b.mode) || "pour";
+    return `<div class="scrim" data-act="dismiss"><div class="sheet want-sheet" role="dialog" aria-label="What are you making?">
+      ${wantHTML(mode, b)}
+      <button class="btn" data-act="coach-go">Get tips for this</button>
+      <button class="btn ghost" data-act="dismiss-btn">Cancel</button></div></div>`;
+  }
   if (o.type === "modepick") {
     const b = getBean(state.params.id);
     return `<div class="scrim" data-act="dismiss"><div class="sheet" role="dialog" aria-label="Choose shelf">
@@ -1414,7 +1423,7 @@ const latestLog = b => (b.logs || [])[(b.logs || []).length - 1];
 const coachFresh = b => { const l = latestLog(b), c = b.coach; return !!(l && c && c.recipe && c.forLog === (l.id || String(b.logs.length - 1))); };
 const Coach = {
   busy:null, note:"", noteFor:null,
-  async get(id){
+  async get(id, asked){
     const b = getBean(id); if (!b || !latestLog(b) || this.busy) return;
     if (!(Cloud.user && Cloud.sb)) { this.note = "Sign in from Settings to get brew coaching."; this.noteFor = id; render(); return; }
     this.busy = id; this.note = ""; if (state.screen === "detail") { const y = scrollY; render(); scrollTo(0, y); }
@@ -1423,7 +1432,7 @@ const Coach = {
       const { data } = await Cloud.sb.auth.getSession(); const token = data && data.session ? data.session.access_token : null;
       if (!token) throw {code:"unauthorized"};
       const brews = b.logs.slice(-5).map(g => ({date:g.date, method:g.method, machine:g.machine, grinder:g.grinder, grind:g.grind, dose:g.dose, water:g.water, yield:g.yield, tempC:g.tempC, time:g.time, steep:g.steep, press:g.press, orient:g.orient, filter:g.filter, serve:g.serve, drink:g.drink, extras:g.x, pours:g.stages, stars:g.rating, taste:g.sens, flavours:g.tags, notes:g.comments}));
-      const res = await fetch("/api/recipe", {method:"POST", signal:ctl.signal, headers:{"Content-Type":"application/json", Authorization:"Bearer " + token}, body:JSON.stringify({action:"improve", mode:b.mode || "pour", bean:beanInfo(b), base:{lastBrews:brews}})});
+      const res = await fetch("/api/recipe", {method:"POST", signal:ctl.signal, headers:{"Content-Type":"application/json", Authorization:"Bearer " + token}, body:JSON.stringify({action:"improve", mode:b.mode || "pour", bean:beanInfo(b), base:{lastBrews:brews}, want: asked && Rec.want ? {serve: Rec.want.serve, drink: (b.mode === "espresso" ? Rec.want.drink : ""), milk: (b.mode === "espresso" ? "" : Rec.want.milk), cups: Rec.want.cups, goal: (GOALS.find(g => g[0] === Rec.want.goal) || GOALS[0])[1]} : null})});
       let out = {}; try { out = await res.json(); } catch {}
       if (res.status === 404) throw {code:"not_configured"};
       if (!res.ok) throw {code: out.error || "failed", status: out.status};
@@ -1460,7 +1469,8 @@ function coachBanner(b){
   return `<div class="coach slim"><h3>Coach suggests</h3>${coachChanges(r)}${applied ? `<div class="hint">Applied below. Change anything you like.</div>` : `<button class="btn ghost" data-act="coach-use">Fill in these changes</button>`}</div>`;
 }
 Object.assign(actions, {
-  "coach-get"(){ Coach.get(state.params.id); },
+  "coach-get"(){ Rec.want = null; wantOf(getBean(state.params.id)); state.overlay = {type:"want"}; render(); },
+  "coach-go"(){ state.overlay = null; Coach.get(state.params.id, true); },
   "coach-brew"(){ const b = getBean(state.params.id); if (!coachFresh(b)) return; const r = clone(b.coach.recipe); state.cur = r; if (r.steps && r.steps.length) Tm.start(r); else actions["coach-use"](); },
   flip(el){ const x = el.querySelector(".bagx"); if (x) x.classList.toggle("flipped"); },
   tl(el){ const i = +el.dataset.i, n = (getBean(state.params.id).logs || []).length; const card = document.querySelectorAll(".logs > *")[n - 1 - i]; if (card) { card.scrollIntoView({behavior:"smooth", block:"center"}); card.classList.remove("ping"); void card.offsetWidth; card.classList.add("ping"); } },
@@ -1818,8 +1828,6 @@ function vRecipes(){
   <button class="btn" style="margin-top:14px" data-act="suggest" ${Rec.busy || !ok ? "disabled" : ""}>${Rec.busy && Rec.kind === "suggest" ? "Thinking…" : b ? "Suggest recipes for this bean" : "Suggest " + MODE_WORD[mode][2] + " recipes"}</button>
   <div class="hint" id="rec-note" role="status">${esc(!ok ? "Sign in from Settings to get AI recipe ideas. Saved recipes and the timer work without it." : note)}</div>
   ${shown.length ? `<div class="sec-h">${Rec.kindShown === "import" ? "Read from your book" : "Ideas"} <small>${shown.length > 1 && Rec.kindShown === "import" ? `<a href="#" data-act="save-all" style="color:var(--accent)">Save all</a>` : ""}</small></div>${shown.map(recCard).join("")}` : ""}
-  <div class="sec-h">Recipe book <small>classic methods</small></div>
-  ${BOOK.filter(r => r.mode === mode).map(recCard).join("")}
   <div class="sec-h">Saved <small>${saved.length ? saved.length + (saved.length === 1 ? " recipe" : " recipes") : ""}</small></div>
   ${saved.length ? saved.map(recCard).join("") : `<div class="none">No saved ${MODE_WORD[mode][2]} recipes yet. Save an idea, or add one from your recipe book below.</div>`}
   <div class="sec-h">Add from your recipe book</div>
