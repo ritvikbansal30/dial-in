@@ -339,8 +339,9 @@ details.more > *:not(summary){margin-bottom:14px}
 @keyframes in-l{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes card-in{from{opacity:0;transform:translateY(26px) rotate(-1.6deg) scale(.96)}to{opacity:1;transform:none}}
-#app.enter > *{animation:in-r .32s cubic-bezier(.2,.8,.2,1) both}
-#app.enter-back > *{animation:in-l .32s cubic-bezier(.2,.8,.2,1) both}
+#app.enter{animation:fadein .2s ease-out both}
+@keyframes fadein{from{opacity:.001}to{opacity:1}}
+#app.enter-back{animation:fadein .2s ease-out both}
 #app.enter .detail-card,#app.enter-back .detail-card{animation:card-in .55s cubic-bezier(.2,.9,.25,1.1) both}
 #app.enter .rail-item,#app.enter-back .rail-item{animation:card-in .5s cubic-bezier(.2,.9,.25,1.1) both}
 #app.enter .rail-item:nth-child(2),#app.enter-back .rail-item:nth-child(2){animation-delay:.07s}
@@ -367,7 +368,7 @@ details.more > *:not(summary){margin-bottom:14px}
 .bases button.on{outline:2px solid var(--accent);outline-offset:1px}
 .bases i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.bases b{width:12px;height:12px;border-radius:50%}
 /* ---------- glow behind the bean card ---------- */
-.glow{position:absolute;left:0;right:0;top:0;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 50% 30%,color-mix(in srgb,var(--g2) 55%,transparent),transparent 72%),radial-gradient(90% 60% at 50% 12%,color-mix(in srgb,var(--g1) 65%,transparent),transparent 78%);animation:glow-in .8s ease both}
+.glow{position:absolute;left:0;right:0;top:0;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 50% 30%,color-mix(in srgb,var(--g2) 55%,transparent),transparent 72%),radial-gradient(90% 60% at 50% 12%,color-mix(in srgb,var(--g1) 65%,transparent),transparent 78%);}
 @keyframes glow-in{from{opacity:0}to{opacity:1}}
 #app{position:relative;isolation:isolate}
 .rail-item{min-width:0}.rail-item .bag{max-width:100%}.bag-name{overflow-wrap:anywhere}
@@ -377,8 +378,8 @@ details.more > *:not(summary){margin-bottom:14px}
 .bag.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.6) 100%);pointer-events:none}
 .bag.has-photo > *:not(.bag-photo){position:relative;z-index:1}
 .bag.has-photo .bag-notes{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.bag.has-photo .bag-label{background:color-mix(in srgb,var(--l) 86%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:transparent;border-radius:10px}
-.bag.has-photo .bag-table{background:color-mix(in srgb,var(--p) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:10px;overflow:hidden}
+.bag.has-photo .bag-label{background:color-mix(in srgb,var(--l) 86%,transparent);border-color:transparent;border-radius:10px}
+.bag.has-photo .bag-table{background:color-mix(in srgb,var(--p) 88%,transparent);border-radius:10px;overflow:hidden}
 .photobox .seg{margin-bottom:8px}
 .photo-acts{display:flex;flex-wrap:wrap;gap:8px 16px}.photo-acts button{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
@@ -555,6 +556,12 @@ body,.btn,.chip,.seg button,.navrow button{font-family:var(--f-body)!important}
 .pk-tin .pk-band{top:34%}
 .pk-tin .pk-gloss{border-radius:8px/5px}
 .has-photo,.pk-body[style*="background-image"]{background-size:cover}
+
+.want{background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-top:14px;display:grid;gap:8px}
+.want h3{margin:0 0 2px;font-family:var(--f-serif);font-weight:600;font-size:19px}
+.want .glabel{margin-top:4px}
+.want .chips{display:flex;flex-wrap:wrap;gap:6px}
+.want .glabel{margin:6px 0 -2px!important}.chip.on{background:var(--btn)!important;color:var(--btn-ink)!important;border-color:var(--btn)!important}
 </style>
 
 </head>
@@ -803,6 +810,15 @@ function applyLook(){
 }
 
 /* ================= card ================= */
+const PHOTO_URLS = new Map();
+function photoURL(d){
+  // turn a stored data: photo into a short blob: URL once, so renders don't re-decode a 100 KB string each time
+  if (!d) return ""; const key = d.length + ":" + d.slice(-48);
+  let u = PHOTO_URLS.get(key); if (u) return u;
+  try { const [h, b64] = d.split(","), bin = atob(b64), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    u = URL.createObjectURL(new Blob([a], {type: (h.match(/data:([^;]+)/) || [])[1] || "image/jpeg"})); } catch { u = d; }
+  PHOTO_URLS.set(key, u); return u;
+}
 function cardHTML(b, opt = {}){
   const t = themeOf(b);
   const name = (b.name || "").trim(), noName = !name;
@@ -817,7 +833,7 @@ function cardHTML(b, opt = {}){
   const dots = `<div class="roast-dots" aria-label="${b.roast ? esc(b.roast) + " roast" : "Roast not set"}">${ROASTS.map((r, i) => `<i class="${i === ri ? "on" : ""}"></i>`).join("")}</div>`;
   return `<div class="bagx f-${esc(b.labelFont||"condensed")}" style="${cardVars(t)}">
    <div class="bag front${photo ? " has-photo" : ""}" style="${cardVars(t)}">
-    ${photo ? `<div class="bag-photo" style="background-image:url('${b.photo}')"></div>` : ""}
+    ${photo ? `<div class="bag-photo" style="background-image:url('${photoURL(b.photo)}')"></div>` : ""}
     <div class="bag-crimp" aria-hidden="true"></div>
     <div class="bag-notes">${b.flavour ? esc(b.flavour) : '<span class="ph">Flavour notes</span>'}</div>
     <div class="bag-label st-${esc(b.labelStyle||"block")}">
@@ -1115,12 +1131,15 @@ function railFx(){
     it.style.setProperty("--k", k.toFixed(3)); it.style.setProperty("--ak", Math.abs(k).toFixed(3)); });
 }
 
+let lastHTML = "", lastLayer = "";
 function render(){
   const app = document.getElementById("app");
-  app.innerHTML = (VIEWS[state.screen] || vHome)();
+  const html = (VIEWS[state.screen] || vHome)(), layer = vOverlay();
+  if (html === lastHTML && layer === lastLayer && state.screen === lastScreen) return;
+  if (html !== lastHTML || state.screen !== lastScreen) { app.innerHTML = html; lastHTML = html; }
   const bb = ["detail","log-form"].includes(state.screen) && state.params.id ? getBean(state.params.id) : null;
   if (bb) app.style.setProperty("--beanc", themeOf(bb).label); else app.style.removeProperty("--beanc");
-  document.getElementById("layer").innerHTML = vOverlay();
+  if (layer !== lastLayer) { document.getElementById("layer").innerHTML = layer; lastLayer = layer; }
   if (state.screen !== lastScreen) {
     window.scrollTo(0, 0);
     const back = BACKS.has(lastScreen + ">" + state.screen);
@@ -1381,7 +1400,7 @@ function packetHTML(b){
   const label = photo ? "" : `<span class="pk-band"><small>${esc(b.brand || "")}</small><b>${esc(name)}</b>${b.roast ? `<i>${esc(b.roast)} roast</i>` : ""}</span>`;
   const top = pk === "tin" ? '<span class="pk-lid"></span>' : pk === "box" ? '<span class="pk-top"></span>' : pk === "kraft" ? '<span class="pk-fold"></span><span class="pk-tie"></span>' : '<span class="pk-seal"><i></i></span><span class="pk-zip"></span>';
   return `<button class="pkt pk-${pk}${b.finished ? " done" : ""}" data-act="open" data-id="${esc(b.id)}" aria-label="Open ${esc(name)}" style="${cardVars(t)}">
-    <span class="pk-body"${photo ? ` style="background-image:url('${b.photo}')"` : ""}>${top}${pk === "kraft" || pk === "pouch" ? '<span class="pk-valve"></span>' : ""}${label}<span class="pk-gloss"></span></span>
+    <span class="pk-body"${photo ? ` style="background-image:url('${photoURL(b.photo)}')"` : ""}>${top}${pk === "kraft" || pk === "pouch" ? '<span class="pk-valve"></span>' : ""}${label}<span class="pk-gloss"></span></span>
     <span class="pk-shadow" aria-hidden="true"></span>
   </button>`;
 }
@@ -1749,6 +1768,7 @@ const Rec = {
       if (action === "suggest") {
         body.bean = b ? {name:b.name, brand:b.brand, origin:b.origin, flavour:b.flavour, roast:b.roast, process:b.process} : {};
         body.library = this.saved().filter(r => r.mode === mode).slice(0, 10).concat(BOOK.filter(r => r.mode === mode)).map(r => ({name:r.name, dose:r.dose, water:r.water, yield:r.yield, tempC:r.tempC, orient:r.orient, grind:r.grind, note:r.note}));
+        const w = wantOf(b); body.want = {serve: w.serve, drink: mode === "espresso" ? w.drink : "", milk: mode === "espresso" ? "" : w.milk, cups: w.cups, goal: (GOALS.find(g => g[0] === w.goal) || GOALS[0])[1]};
         if (b) body.brews = (b.logs || []).slice(-4).map(g => ({dose:g.dose, water:g.water, yield:g.yield, tempC:g.tempC, grind:g.grind, time:g.time || g.steep, stars:g.rating, notes:g.comments}));
       } else {
         body.text = text.slice(0, 8000);
@@ -1794,6 +1814,7 @@ function vRecipes(){
   const note = Rec.busy ? (Rec.kind === "import" ? "Reading your recipes…" : "Searching the web and writing recipes… about 30 seconds at most.") : Rec.note;
   return bar(iconBtn("go", "back", "Back", `data-to="${b ? "detail" : "home"}"`), "Recipes", "") + seg + `
   <div class="lead"><h2>${b ? esc(b.name || "These beans") : MODE_WORD[mode][2] + " recipe book"}</h2><p>${b ? MODE_WORD[mode][2] + " · ideas picked for this roast, process and flavour" : "Saved recipes, ideas and a step timer"}</p></div>
+  ${wantHTML(mode, b)}
   <button class="btn" style="margin-top:14px" data-act="suggest" ${Rec.busy || !ok ? "disabled" : ""}>${Rec.busy && Rec.kind === "suggest" ? "Thinking…" : b ? "Suggest recipes for this bean" : "Suggest " + MODE_WORD[mode][2] + " recipes"}</button>
   <div class="hint" id="rec-note" role="status">${esc(!ok ? "Sign in from Settings to get AI recipe ideas. Saved recipes and the timer work without it." : note)}</div>
   ${shown.length ? `<div class="sec-h">${Rec.kindShown === "import" ? "Read from your book" : "Ideas"} <small>${shown.length > 1 && Rec.kindShown === "import" ? `<a href="#" data-act="save-all" style="color:var(--accent)">Save all</a>` : ""}</small></div>${shown.map(recCard).join("")}` : ""}
@@ -1822,6 +1843,7 @@ function vRecipe(){
   <div class="sec-h">Steps <small>${total ? "about " + fmtClock(total) : "no timings"}</small></div>
   <ol class="steps">${r.steps.map((x, i) => `<li><i>${i + 1}</i><span>${esc(x.text)}</span><em>${x.secs ? fmtClock(x.secs) : ""}</em></li>`).join("")}</ol>
   ${r.research || (r.sources && r.sources.length) ? `<div class="sec-h">What the research said</div>${r.research ? `<p class="why" style="color:var(--ink)">${esc(r.research)}</p>` : ""}${r.sources && r.sources.length ? `<p class="why">Drew on: ${esc(r.sources.map(x => x.title).join(", "))}</p>` : ""}` : ""}
+  ${r.tips ? `<div class="sec-h">If it tastes off</div><p class="why" style="color:var(--ink);white-space:pre-line">${esc(r.tips)}</p>` : ""}
   ${r.note ? `<div class="sec-h">Note</div><p class="why" style="color:var(--ink)">${esc(r.note)}</p>` : ""}
   ${state.sharedIn ? `<p class="why">A friend shared this recipe with you.</p>` : ""}
   <button class="linkrow" data-act="share-rec"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>Share with a friend</span><span aria-hidden="true">›</span></button>
@@ -1889,7 +1911,7 @@ function vTimer(){
   <div class="dock"><div class="dock-in"><button class="btn" data-act="tm-toggle">${t.running ? "Pause" : t.elapsed ? "Resume" : "Start"}</button></div></div>`;
 }
 Object.assign(actions, {
-  "open-recipes"(el){ Rec.imp = {text:""}; Rec.list = []; Rec.note = ""; go("recipes", {id: el.dataset.id || null, rm: el.dataset.rm || null}); },
+  "open-recipes"(el){ Rec.want = null; Rec.imp = {text:""}; Rec.list = []; Rec.note = ""; go("recipes", {id: el.dataset.id || null, rm: el.dataset.rm || null}); },
   rmode(el){ state.rmode = el.dataset.v; Rec.note = ""; render(); },
   suggest(){ Rec.run("suggest"); },
   "imp-text"(){ Rec.run("import"); },
@@ -1974,6 +1996,24 @@ Object.assign(actions, {
     Rec.improve(r.mode, beanInfo(b), base, r.id);
   },
 });
+
+/* ---------- "what are you making?" before AI suggestions ---------- */
+const GOALS = [["balanced","Balanced"],["sweeter","Sweeter"],["brighter","Brighter, fruitier"],["bolder","Bolder, stronger"],["clean","Light & clean"]];
+function wantOf(b){
+  if (!Rec.want) { const l = b && (b.logs || []).slice(-1)[0]; Rec.want = {serve: (l && l.serve) || "hot", drink: (l && l.drink) || "", milk: "black", cups: "1", goal: "balanced"}; }
+  return Rec.want;
+}
+function wantHTML(mode, b){
+  const w = wantOf(b), chip = (k, v, n) => `<button class="chip sm ${w[k] === v ? "on" : ""}" data-act="want" data-k="${k}" data-v="${esc(v)}" aria-pressed="${w[k] === v}">${esc(n)}</button>`;
+  const drinks = mode === "espresso" ? (w.serve === "iced" ? ICED_DRINKS : HOT_DRINKS).filter(d => d !== "Other") : null;
+  return `<div class="want"><h3>What are you making?</h3>
+    <div class="seg">${["hot","iced"].map(v => `<button data-act="want" data-k="serve" data-v="${v}" class="${w.serve === v ? "on" : ""}">${v === "hot" ? "Hot" : "Iced"}</button>`).join("")}</div>
+    ${drinks ? `<span class="glabel">Drink</span><div class="chips">${drinks.map(d => chip("drink", d, d)).join("")}</div>`
+      : `<span class="glabel">How you drink it</span><div class="chips">${chip("milk", "black", "Black")}${chip("milk", "milk", "With milk")}</div>`}
+    <span class="glabel">How many cups</span><div class="chips">${["1","2","3"].map(v => chip("cups", v, v === "1" ? "1 cup" : v + " cups")).join("")}</div>
+    <span class="glabel">Taste you're after</span><div class="chips">${GOALS.map(([v, n]) => chip("goal", v, n)).join("")}</div></div>`;
+}
+Object.assign(actions, { want(el){ const w = Rec.want; w[el.dataset.k] = el.dataset.v; if (el.dataset.k === "serve") w.drink = ""; const y = scrollY; render(); scrollTo(0, y); } });
 
 /* ================= share a recipe with a friend: image card + link that opens in Dial-In ================= */
 const b64u = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -2404,7 +2444,7 @@ async function shareFlow(b){
     const blob = await new Promise(r => cv.toBlob(r, "image/png"));
     if (!state.overlay || state.overlay.type !== "share") return;
     state.overlay.src = cv.toDataURL("image/png"); state.overlay.blob = blob;
-    document.getElementById("layer").innerHTML = vOverlay();
+    lastLayer = vOverlay(); document.getElementById("layer").innerHTML = lastLayer;
   } catch { toast("Couldn't draw the card."); state.overlay = null; render(); }
 }
 
