@@ -564,6 +564,18 @@ body,.btn,.chip,.seg button,.navrow button{font-family:var(--f-body)!important}
 .want .glabel{margin-top:4px}
 .want .chips{display:flex;flex-wrap:wrap;gap:6px}
 .want .glabel{margin:6px 0 -2px!important}.chip.on{background:var(--btn)!important;color:var(--btn-ink)!important;border-color:var(--btn)!important}
+
+.bag.back{justify-content:flex-start!important;gap:.7em;padding:1.4em 1.2em!important;overflow:auto}
+.bk-head b{display:block;font-family:var(--f-serif);font-weight:600;font-size:1.35em;line-height:1.1;overflow-wrap:anywhere}
+.bk-head small{display:block;font-size:.7em;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:.3em}
+.bk-notes{margin:0;font-size:.85em;opacity:.85;line-height:1.35}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.bk-grid div{padding:.55em 0;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);min-width:0}
+.bk-grid div:nth-child(odd){padding-right:.6em}
+.bk-grid dt{font-size:.6em;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.bk-grid dd{margin:.15em 0 0;font-size:.85em;font-weight:600;overflow-wrap:anywhere}
+.bk-empty{grid-column:1/3;font-size:.8em;opacity:.7;border:0!important}
+.bk-stars{font-size:.9em;letter-spacing:.1em}
 </style>
 
 </head>
@@ -846,15 +858,10 @@ function cardHTML(b, opt = {}){
     ${b.finished ? '<div class="stamp">Finished</div>' : ""}
    </div>
    <div class="bag back" style="${cardVars(t)}" aria-hidden="true">
-    <div class="bag-notes">${esc(shown)}</div>
-    <div class="bag-table">
-      <div class="bag-band"><span>${word}</span><span>${opt.placeholder && !cnt ? "--" : cnt}</span></div>
-      <div class="bag-cell lc">${c(b.roast && b.roast + " roast", "-- roast")}</div>
-      <div class="bag-cell">${c(b.process, "-- process")}</div>
-      <div class="bag-cell lc">${c(fmtDot(b.roastDate), "-- date")}</div>
-      <div class="bag-cell">${c(b.grams && b.grams + " g", "-- g")}</div>
-      <div class="bag-stars" aria-label="${b.rating||0} of 5 stars">${starsTxt(b.rating)}</div>
-    </div>
+    <div class="bk-head"><b>${esc(shown)}</b>${b.brand ? `<small>${esc(b.brand)}</small>` : ""}</div>
+    ${b.flavour ? `<p class="bk-notes">${esc(b.flavour)}</p>` : ""}
+    <dl class="bk-grid">${[["Origin", b.origin],["Region", b.region],["Farm", b.farm],["Variety", b.variety],["Altitude", b.altitude],["Process", b.process],["Roast", b.roast],["Roasted", fmtDot(b.roastDate)],["Harvest", b.harvest],["Weight", b.grams && b.grams + " g"],["Rest", b.rest && b.rest + " days"],["Storage", b.storage]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("") || `<div class="bk-empty">Add origin, altitude, variety and more in Edit</div>`}</dl>
+    ${b.rating ? `<div class="bk-stars">${starsTxt(b.rating)}</div>` : ""}
     <div class="bag-hint">Tap to flip back</div>
    </div>
   </div>`;
@@ -1503,7 +1510,7 @@ function radarSVG(list, size, labels){
   return out + "</svg>";
 }
 function beanInfoHTML(b){
-  const rows = BEAN_MORE.filter(([k]) => b[k]).map(([k, n]) => [n, k === "rest" ? b[k] + " days" : b[k]]);
+  const rows = []; // origin, farm, altitude etc. now live on the back of the bag
   if (b.roastDate) {
     const days = Math.floor((Date.parse(today()) - Date.parse(b.roastDate)) / 864e5);
     if (days >= 0) rows.unshift(["Roast age", days + (days === 1 ? " day" : " days") + (b.rest ? (days >= +b.rest ? " · rested" : ` · ready in ${+b.rest - days} d`) : "")]);
