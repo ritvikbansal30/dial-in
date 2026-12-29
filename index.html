@@ -594,19 +594,6 @@ button{touch-action:manipulation}
 .flash li b:first-child{text-align:right}.flash li b:last-of-type{text-align:left}.flash li i{font-style:normal;opacity:.6}
 .flash li span{grid-column:1/4;font-size:12.5px;opacity:.8}
 .flash .btn{width:100%;margin-top:6px;background:var(--i);color:var(--p)}
-
-/* ---------- ready-to-brew ---------- */
-:root{--ok:#2F7D4F;--warn:#A5620B}:root[data-dark]{--ok:#6CC48D;--warn:#E3A64B}
-.caps>div{min-width:0;display:grid;justify-items:center;align-content:start;gap:3px}.caps span{max-width:100%}
-.caps em{font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}.caps em.ready{color:var(--ok)}.caps em.soon{color:var(--warn)}
-.rdy-line{margin:-4px 0 12px;font-size:14px;color:var(--muted)}.rdy-line b{color:var(--ink);font-weight:600}
-.rdy{background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;margin-top:12px}
-.rdy h3{margin:0 0 2px;font-family:var(--f-serif);font-weight:600;font-size:19px}.rdy.ready h3{color:var(--ok)}.rdy.soon h3{color:var(--warn)}
-.rdy p{margin:0;font-size:14px;color:var(--muted)}.rdy small{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
-.rdy-bar{position:relative;height:8px;border-radius:8px;background:var(--line);margin:16px 6px 8px}
-.rdy-bar i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--ok);opacity:.55}
-.rdy-bar b{position:absolute;top:-4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);border:3px solid var(--surface)}
-.rdy-ax{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 </style>
 
 </head>
@@ -925,7 +912,6 @@ function vHome(){
     <button data-act="calc">${NAVI.calc}<span>Tools</span></button>
   </nav>
   <p class="kicker">${list.length ? `${list.length} ${list.length === 1 ? "bag" : "bags"} · ${weekBrews()} ${weekBrews() === 1 ? "brew" : "brews"} this week` : "Your coffee beans"}</p>
-  ${readyLine(list)}
   ${list.length ? shelfHTML(list)
   : `<div class="empty"><span class="ex-tag">Example bag</span>${cardHTML(sample)}<p>No ${w[2].toLowerCase()} beans yet. Add a bag to start logging ${w[1]}.</p></div>`}
   ${list.length ? `<div class="shelf-line" aria-hidden="true"></div>` : ""}
@@ -962,7 +948,6 @@ function vDetail(){
   <div class="detail-card" data-act="flip" role="button" tabindex="0" aria-label="Flip the bag to see its details">${cardHTML(b)}</div>
   <p class="fliphint">Tap the bag to flip it</p>
   <div class="rate"><span>Coffee rating</span>${starsInput("rate-bean", b.rating)}</div>
-  ${readyHTML(b)}
   ${coachHTML(b)}
   ${beanInfoHTML(b)}
   <div class="sec-h">${w[1][0].toUpperCase()+w[1].slice(1)} <small>${logs.length ? "Newest first" : ""}</small></div>
@@ -1501,41 +1486,9 @@ function packetHTML(b){
     <span class="pk-shadow" aria-hidden="true"></span>
   </button>`;
 }
-/* ---------- ready-to-brew dates: rest after roasting, then the window it tastes best in ---------- */
-// usual rest and best-by, in days after roast (rules of thumb; the bean's own "Resting period" wins)
-const REST = {"Light":[10,50], "Medium-light":[8,45], "Medium":[7,40], "Medium-dark":[5,35], "Dark":[4,30]};
-const addDays = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
-const fmtShort = d => fmtLong(d).replace(/ \d{4}$/, "");
-function readiness(b){
-  if (!b.roastDate || b.finished) return null;
-  const age = Math.round((Date.parse(today()) - Date.parse(b.roastDate)) / 864e5); if (!(age >= 0)) return null;
-  const [r, end] = REST[b.roast] || REST.Medium, own = num(b.rest);
-  const rest = own || r + (b.mode === "espresso" ? 3 : 0), best = Math.max(end, rest + 21);        // espresso needs a little longer
-  const ready = addDays(b.roastDate, rest), until = addDays(b.roastDate, best), left = rest - age;
-  const k = left > 0 ? "rest" : age <= best - 7 ? "ready" : age <= best ? "soon" : "past";
-  return {k, age, rest, best, ready, until, own: !!own, left,
-    chip: k === "rest" ? `Ready in ${left}d` : k === "ready" ? "Ready" : k === "soon" ? "Use soon" : "Past best",
-    title: k === "rest" ? `Ready to brew ${fmtShort(ready)}` : k === "ready" ? "Ready to brew" : k === "soon" ? `Use it by ${fmtShort(until)}` : "Past its best",
-    text: k === "rest" ? `Resting for ${left} more ${left === 1 ? "day" : "days"}. Brewing now can taste sharp or gassy.` : k === "ready" ? `At its best until about ${fmtShort(until)}.` : k === "soon" ? "Flavour starts fading after that, so finish this bag first." : `Best before about ${fmtShort(until)}. Still fine to drink, just flatter; try a finer grind.`};
-}
-function readyHTML(b){
-  const r = readiness(b);
-  if (!r) return b.roastDate || b.finished ? "" : `<button class="linkrow" data-act="edit-bean"><span>Add the roast date to see when it's ready</span><span aria-hidden="true">›</span></button>`;
-  const span = r.best + 7, pc = d => Math.min(100, Math.max(0, d / span * 100)).toFixed(1);
-  return `<div class="rdy ${r.k}"><h3>${r.title}</h3><p>${r.text}</p>
-    <div class="rdy-bar" role="img" aria-label="Day ${r.age} after roasting"><i style="left:${pc(r.rest)}%;right:${(100 - pc(r.best)).toFixed(1)}%"></i><b style="left:${pc(r.age)}%"></b></div>
-    <div class="rdy-ax"><span>Roasted ${fmtShort(b.roastDate)}</span><span>Day ${r.age}</span><span>${fmtShort(r.until)}</span></div>
-    <small>${r.own ? `Using your ${r.rest}-day rest.` : `Usual ${r.rest}-day rest for ${b.roast ? "a " + b.roast.toLowerCase() + " roast" : "coffee"}${b.mode === "espresso" ? " espresso" : ""}. Change it under Resting period in Edit.`}</small></div>`;
-}
-function readyLine(list){
-  const l = list.map(b => ({b, r: readiness(b)})).filter(x => x.r), nm = x => esc((x.b.name || "Untitled").trim());
-  const soon = l.filter(x => x.r.k === "soon").sort((a, z) => a.r.until < z.r.until ? -1 : 1)[0], next = l.filter(x => x.r.k === "rest").sort((a, z) => a.r.left - z.r.left)[0];
-  const out = [soon ? `Use <b>${nm(soon)}</b> by ${fmtShort(soon.r.until)}` : "", next ? `<b>${nm(next)}</b> is ready ${next.r.left === 1 ? "tomorrow" : "on " + fmtShort(next.r.ready)}` : ""].filter(Boolean);
-  return out.length ? `<p class="rdy-line">${out.join(" · ")}</p>` : "";
-}
 function shelfHTML(list){
   const rows = []; for (let i = 0; i < list.length; i += 3) rows.push(list.slice(i, i + 3));
-  return `<div class="shelves">${rows.map((r, ri) => `<div class="shelf" style="--d:${ri * .06}s"><div class="shelf-row">${r.map(packetHTML).join("")}</div><div class="ledge" aria-hidden="true"><i></i></div><div class="caps">${r.map(b => { const rd = readiness(b); return `<div><span>${esc((b.name || "Untitled").trim())}</span>${rd ? `<em class="${rd.k}">${rd.chip}</em>` : ""}</div>`; }).join("")}</div></div>`).join("")}</div>`;
+  return `<div class="shelves">${rows.map((r, ri) => `<div class="shelf" style="--d:${ri * .06}s"><div class="shelf-row">${r.map(packetHTML).join("")}</div><div class="ledge" aria-hidden="true"><i></i></div><div class="caps">${r.map(b => `<span>${esc((b.name || "Untitled").trim())}</span>`).join("")}</div></div>`).join("")}</div>`;
 }
 
 /* ================= brew coach: reads your last brews, suggests the next one ================= */
@@ -1747,6 +1700,10 @@ function radarSVG(list, size, labels){
 }
 function beanInfoHTML(b){
   const rows = []; // origin, farm, altitude etc. now live on the back of the bag
+  if (b.roastDate) {
+    const days = Math.floor((Date.parse(today()) - Date.parse(b.roastDate)) / 864e5);
+    if (days >= 0) rows.unshift(["Roast age", days + (days === 1 ? " day" : " days") + (b.rest ? (days >= +b.rest ? " · rested" : ` · ready in ${+b.rest - days} d`) : "")]);
+  }
   const used = (b.logs || []).reduce((n, g) => n + (num(g.dose) || 0), 0);
   if (used) rows.push(["Coffee used", Math.round(used) + " g in " + b.logs.length + (b.logs.length === 1 ? " brew" : " brews")]);
   if (!rows.length && !b.notes) return "";
