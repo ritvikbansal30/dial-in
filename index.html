@@ -2664,7 +2664,7 @@ async function shareFlow(b){
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]"); if (!el) return;
   const fn = actions[el.dataset.act]; if (!fn) return;
-  if (el.dataset.act !== "dismiss") e.preventDefault();
+  if (el.dataset.act !== "dismiss" && el.type !== "checkbox") e.preventDefault();   // cancelling the click would untick a checkbox
   fn(el, e);
 });
 document.addEventListener("keydown", e => {
