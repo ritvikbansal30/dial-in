@@ -339,13 +339,10 @@ details.more > *:not(summary){margin-bottom:14px}
 @keyframes in-l{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes card-in{from{opacity:0;transform:translateY(26px) rotate(-1.6deg) scale(.96)}to{opacity:1;transform:none}}
-#app.enter{animation:fadein .2s ease-out both}
-@keyframes fadein{from{opacity:.001}to{opacity:1}}
-#app.enter-back{animation:fadein .2s ease-out both}
-#app.enter .detail-card,#app.enter-back .detail-card{animation:card-in .55s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes settle{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app.enter .detail-card,#app.enter .shelves{animation:settle .26s cubic-bezier(.2,.8,.2,1) both}
 #app.enter .rail-item,#app.enter-back .rail-item{animation:card-in .5s cubic-bezier(.2,.9,.25,1.1) both}
 #app.enter .rail-item:nth-child(2),#app.enter-back .rail-item:nth-child(2){animation-delay:.07s}
-#app.enter :is(.logs > *,.jrow,.rcp,.coach,.hbars div,.navrow button){animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
 .logs > *:nth-child(2),.jrow:nth-child(2),.navrow button:nth-child(2){animation-delay:.05s}
 .logs > *:nth-child(3),.jrow:nth-child(3),.navrow button:nth-child(3){animation-delay:.1s}
 .logs > *:nth-child(n+4),.jrow:nth-child(n+4),.navrow button:nth-child(4){animation-delay:.15s}
@@ -459,12 +456,12 @@ details.more > *:not(summary){margin-bottom:14px}
 .detail-card{cursor:pointer}
 .fliphint{text-align:center;color:var(--muted);font-size:12.5px;margin:8px 0 0}
 /* shelf */
-.shelf-line{height:10px;margin:-6px 6% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(2px)}
+.shelf-line{height:10px;margin:-6px 6% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)}
 :root[data-dark] .shelf-line{background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent)}
 .rail{padding-top:16px!important}
 .rail-item{transform:translateY(calc((1 - var(--ak)) * -10px)) scale(calc(1 - var(--ak) * .07))!important}
 /* floating add button */
-.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:8px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);animation:rise .5s .2s both}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:8px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
 .fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .fab:active{transform:scale(.94)}
 /* brew timeline */
@@ -480,7 +477,6 @@ details.more > *:not(summary){margin-bottom:14px}
 .rail-item,.rail{transition:none!important}
 .shelves{display:grid;gap:26px;margin-top:6px}
 .shelf{position:relative}
-#app.enter .shelf{animation:rise .45s var(--d) both}
 .shelf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;padding:0 6px;min-height:150px}
 .plank{height:12px;margin:0 -6px;border-radius:3px;background:linear-gradient(#c9b39a,#a88c6e);box-shadow:0 10px 14px -8px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.35) inset}
 :root[data-dark] .plank{background:linear-gradient(#3a3330,#24201e);box-shadow:0 10px 16px -8px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.08) inset}
@@ -519,7 +515,7 @@ body,.btn,.chip,.seg button,.navrow button{font-family:var(--f-body)!important}
 .plank{display:none}
 .ledge{position:relative;height:14px;margin:0 -2px;background:var(--ledge);border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset}
 .ledge i{position:absolute;left:0;right:0;top:100%;height:8px;background:var(--ledge-edge);border-radius:0 0 2px 2px}
-.ledge::after{content:"";position:absolute;left:3%;right:3%;top:22px;height:26px;background:radial-gradient(50% 100% at 50% 0,rgba(0,0,0,.22),transparent);filter:blur(4px)}
+.ledge::after{content:"";position:absolute;left:3%;right:3%;top:22px;height:26px;background:radial-gradient(50% 100% at 50% 0,rgba(0,0,0,.22),transparent)}
 :root[data-dark] .ledge{box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
 .caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 10px 6px;position:relative;z-index:1}
 .caps span{font-size:12px;font-weight:600;color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -576,6 +572,28 @@ body,.btn,.chip,.seg button,.navrow button{font-family:var(--f-body)!important}
 .bk-grid dd{margin:.15em 0 0;font-size:.85em;font-weight:600;overflow-wrap:anywhere}
 .bk-empty{grid-column:1/3;font-size:.8em;opacity:.7;border:0!important}
 .bk-stars{font-size:.9em;letter-spacing:.1em}
+
+/* ================= quick log + taste match ================= */
+button{touch-action:manipulation}
+.log{content-visibility:auto;contain-intrinsic-size:auto 190px}
+.dock-in.pair{display:grid;grid-template-columns:3fr 2fr;gap:8px}
+.sheet h3{font-family:var(--f-serif)!important;font-weight:600;text-transform:none}
+.quick .chips{gap:6px;margin:6px 0 10px}.quick .two{align-items:start}
+.flash{background:var(--p)!important;color:var(--i);border-radius:24px;max-width:350px;justify-items:center;text-align:center;padding:22px 20px 18px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.flash small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.flash h3{font-size:26px;margin:0}
+.flash p{color:inherit;opacity:.8;font-size:13px;margin:0}.flash .near{opacity:1;font-size:14px}
+.fl-ring{position:relative;width:140px;height:140px;display:grid;place-items:center}
+.fl-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.fl-ring circle{fill:none;stroke:currentColor;stroke-opacity:.18;stroke-width:9;stroke-linecap:round}
+.fl-ring .on{stroke-opacity:1;stroke-dasharray:100;stroke-dashoffset:var(--to);animation:fl .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes fl{from{stroke-dashoffset:100}}
+.fl-ring b{font-family:var(--f-serif);font-weight:600;font-size:36px}
+.flash ul{list-style:none;margin:4px 0 0;padding:0;width:100%;display:grid;gap:0}
+.flash li{display:grid;grid-template-columns:1fr 20px 1fr;gap:2px 6px;padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:15px}
+.flash li b:first-child{text-align:right}.flash li b:last-of-type{text-align:left}.flash li i{font-style:normal;opacity:.6}
+.flash li span{grid-column:1/4;font-size:12.5px;opacity:.8}
+.flash .btn{width:100%;margin-top:6px;background:var(--i);color:var(--p)}
 </style>
 
 </head>
@@ -940,10 +958,11 @@ function vDetail(){
       <div class="log-grid">${logCells(b, g).map(([v, k]) => `<div><strong>${esc(v)}</strong><small>${k}</small></div>`).join("")}</div>
       ${g.sens ? `<div class="log-r">${radarSVG([{sens:g.sens}], 92, false)}<div><b>${g.sens.overall ? g.sens.overall + "/10" : "—"}</b><small>Overall</small>${(g.tags || []).length ? `<span>${esc(g.tags.join(", "))}</span>` : ""}</div></div>` : (g.tags || []).length ? `<div class="log-x">${esc(g.tags.join(", "))}</div>` : ""}
       ${xSummary(b, g) ? `<div class="log-x">${esc(xSummary(b, g))}</div>` : ""}
+      ${g.recipe ? `<div class="log-x">Recipe: ${esc(g.recipe)}</div>` : ""}
       ${g.comments ? `<div class="log-note">${esc(g.comments)}</div>` : ""}
     </button>`).join("") : `<div class="none">No ${w[1]} logged yet. Log your first ${w[0]} to start dialing in this bag.</div>`}
   </div>
-  <div class="dock"><div class="dock-in"><button class="btn" data-act="new-log">Log a ${w[0]}</button></div></div>`;
+  <div class="dock"><div class="dock-in ${logs.length ? "pair" : ""}"><button class="btn" data-act="new-log">Log a ${w[0]}</button>${logs.length ? `<button class="btn ghost" data-act="repeat-log">Same as last</button>` : ""}</div></div>`;
 }
 
 function starsInput(act, val, cls = ""){
@@ -1110,6 +1129,11 @@ function vOverlay(){
       <button class="btn danger" data-act="ask-remove">Remove beans</button>
       <button class="btn ghost" data-act="dismiss-btn">Cancel</button></div></div>`;
   }
+  if (o.type === "quick") return vQuick(o);
+  if (o.type === "match") return vMatch(o);
+  if (o.type === "pickbean") return `<div class="scrim" data-act="dismiss"><div class="sheet" role="dialog" aria-label="Which bag?"><h3>Which bag did you use?</h3>
+      ${beansFor(o.mode).filter(b => !b.finished).map(b => `<button class="linkrow" data-act="pick-bean" data-id="${esc(b.id)}"><span>${esc(b.name || "Untitled")}</span><span aria-hidden="true">›</span></button>`).join("")}
+      <button class="btn ghost" data-act="dismiss-btn">Cancel</button></div></div>`;
   if (o.type === "want") {
     const b = getBean(state.params.id), mode = (b && b.mode) || "pour";
     return `<div class="scrim" data-act="dismiss"><div class="sheet want-sheet" role="dialog" aria-label="What are you making?">
@@ -1147,19 +1171,50 @@ function railFx(){
     it.style.setProperty("--k", k.toFixed(3)); it.style.setProperty("--ak", Math.abs(k).toFixed(3)); });
 }
 
-let lastHTML = "", lastLayer = "";
+/* Update only what differs. Rebuilding the page on every tap restarted its animations and re-decoded every photo. */
+const KEEP_CLASS = ["flipped", "ping"];                     // classes set by touch, not by render
+function morphInto(root, html){ const t = document.createElement("template"); t.innerHTML = html; morphKids(root, t.content); }
+function morphKids(a, b){
+  const old = [...a.childNodes], now = [...b.childNodes];
+  now.forEach((n, i) => {
+    const o = old[i];
+    if (!o) a.appendChild(n);
+    else if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) a.replaceChild(n, o);
+    else if (o.nodeType !== 1) { if (o.data !== n.data) o.data = n.data; }
+    else morphEl(o, n);
+  });
+  old.slice(now.length).forEach(o => o.remove());
+}
+function morphEl(o, n){
+  const tag = o.nodeName, valChanged = o.getAttribute("value") !== n.getAttribute("value");
+  for (const { name } of [...o.attributes]) if (!n.hasAttribute(name) && name !== "open") o.removeAttribute(name);
+  for (const { name, value } of [...n.attributes]) {
+    let v = value;
+    if (name === "class") KEEP_CLASS.forEach(k => { if (o.classList.contains(k)) v += " " + k; });
+    if (o.getAttribute(name) !== v) o.setAttribute(name, v);
+  }
+  const managed = Object.keys(o.dataset).length > 0;
+  if (tag === "TEXTAREA") { if (o.defaultValue !== n.defaultValue || managed) { o.defaultValue = n.defaultValue; if (o.value !== n.value) o.value = n.value; } return; }
+  morphKids(o, n);
+  if (tag === "INPUT" && o.type === "checkbox") o.checked = n.checked;
+  else if ((tag === "INPUT" && o.type !== "file" && (managed || valChanged)) || tag === "SELECT") { if (o.value !== n.value) o.value = n.value; }
+}
+let lastHTML = "", lastLayer = "", enterT;
 function render(){
   const app = document.getElementById("app");
   const html = (VIEWS[state.screen] || vHome)(), layer = vOverlay();
   if (html === lastHTML && layer === lastLayer && state.screen === lastScreen) return;
-  if (html !== lastHTML || state.screen !== lastScreen) { app.innerHTML = html; lastHTML = html; }
+  if (state.screen !== lastScreen) app.innerHTML = html;
+  else if (html !== lastHTML) morphInto(app, html);
+  lastHTML = html;
   const bb = ["detail","log-form"].includes(state.screen) && state.params.id ? getBean(state.params.id) : null;
   if (bb) app.style.setProperty("--beanc", themeOf(bb).label); else app.style.removeProperty("--beanc");
-  if (layer !== lastLayer) { document.getElementById("layer").innerHTML = layer; lastLayer = layer; }
+  if (layer !== lastLayer) { morphInto(document.getElementById("layer"), layer); lastLayer = layer; }
   if (state.screen !== lastScreen) {
     window.scrollTo(0, 0);
     const back = BACKS.has(lastScreen + ">" + state.screen);
     app.classList.remove("enter", "enter-back"); void app.offsetWidth; app.classList.add(back ? "enter-back" : "enter");
+    clearTimeout(enterT); enterT = setTimeout(() => app.classList.remove("enter", "enter-back"), 450);   // play once per visit
     lastScreen = state.screen;
   }
   const rail = document.getElementById("rail");
@@ -1208,33 +1263,60 @@ function confetti(b){
 /* ================= flows ================= */
 function go(screen, params){ if (screen !== "timer") Tm.stop(); state.screen = screen; if (params) state.params = {...state.params, ...params}; state.overlay = null; render(); }
 function previewRefresh(){ const p = document.getElementById("preview"); if (p) p.innerHTML = cardHTML(state.draft, {placeholder:true}); }
+/* turn form values into the stored shape */
+function tidyLog(b, g){
+  g.tempC = fromUnit(g.temp); delete g.temp;
+  g.serve = g.serve || "hot"; if (g.serve !== "iced" || b.mode === "espresso") delete g.ice; if (b.mode !== "espresso") delete g.drink;
+  if (b.mode !== "aeropress") { ["orient","filter","steep","press","topup"].forEach(k => delete g[k]); }
+  else { ["steep","press"].forEach(k => { if (g[k] === "" || g[k] == null) delete g[k]; else g[k] = +g[k] || 0; }); delete g.time; delete g.machine; delete g.method; }
+  ["grinder","machine","grind","comments"].forEach(k => g[k] = (g[k]||"").trim());
+  const KEEP = {espresso:["preinf","bar","basket","wdt","wprof"], aeropress:["stirs","bloomW","force","wprof"], perc:["bloomW","bloomT","dripper","filterT","rinse","wprof"], switch:["bloomW","bloomT","steepT","release"], french:["steepT","crust","skim"], moka:["heat","start"], cold:["hours","dilute","where"], ap:[]};
+  const keep = KEEP[b.mode === "espresso" || b.mode === "aeropress" ? b.mode : FAMILY(g.method)] || [];
+  const x = {}; Object.entries(g.x || {}).forEach(([k, v]) => { if (keep.includes(k) && v !== "" && v != null) x[k] = XTEXT.includes(k) ? String(v).trim().slice(0, 40) : /^[a-z]+$/.test(String(v)) ? String(v) : (num(v) || 0); }); Object.keys(x).forEach(k => { if (x[k] === "") delete x[k]; });
+  if (Object.keys(x).length) g.x = x; else delete g.x;
+  g.stages = (g.stages || []).filter(s => num(s.w)).map(s => { const o = {w: num(s.w), t: s.t === "" || s.t == null ? null : Math.round(num(s.t))}; if ((s.n || "").trim()) o.n = s.n.trim().slice(0, 40); return o; });
+  const sens = {}; SENS.forEach(([k]) => { const v = +((g.sens || {})[k]) || 0; if (v >= 1 && v <= 10) sens[k] = v; });
+  if (Object.keys(sens).length) g.sens = sens; else delete g.sens;
+  g.tags = [...new Set((g.tags || []).map(t => String(t).trim().slice(0, 24)).filter(Boolean))].slice(0, 12); if (!g.tags.length) delete g.tags;
+  if (!g.stages.length || b.mode !== "pour" || FAMILY(g.method) !== "perc") delete g.stages;
+  if (g.target === "" || !num(g.target)) delete g.target; else g.target = num(g.target);
+  delete g._manual; delete g._auto;
+  if (g.time !== "" && g.time != null) g.time = +g.time || 0;
+  return g;
+}
 function lastLog(b){
   const own = (b.logs || [])[b.logs ? b.logs.length - 1 : 0];
   if (own) return own;
   const sameMode = state.beans.filter(x => (x.mode||"pour") === (b.mode||"pour")).flatMap(x => x.logs || []);
   return sameMode.sort((a, c) => (c.createdAt||0) - (a.createdAt||0))[0] || {};
 }
-function startLog(rec){
-  const b = getBean(state.params.id), prev = lastLog(b);
-  state.logDraft = {date: today(), grinder: prev.grinder || "", machine: prev.machine || "", method: prev.method || "", grind: prev.grind || "",
+function startLog(rec){ state.logDraft = buildDraft(getBean(state.params.id), rec); go("log-form", {i: null}); }
+const hasNum = v => /\d/.test(String(v || ""));
+function buildDraft(b, rec){
+  const prev = lastLog(b);
+  const d = {date: today(), grinder: prev.grinder || "", machine: prev.machine || "", method: prev.method || "", grind: prev.grind || "",
     dose: prev.dose || "", water: prev.water || "", yield: prev.yield || "", time: prev.time ?? "", temp: toUnit(prev.tempC ?? null), serve: prev.serve || "hot", drink: prev.drink || "", ice: prev.ice || "", rating: 0, comments: "",
     orient: prev.orient || "standard", filter: prev.filter || "paper", steep: prev.steep ?? "", press: prev.press ?? "", topup: prev.topup || "",
     x: clone(prev.x || {}), stages: clone(prev.stages || []), target: prev.target || ""};
   if (rec) {
-    const put = (k, v) => { if (v != null && v !== "") state.logDraft[k] = String(v); };
-    put("dose", rec.dose); put("grind", rec.grind);
+    const put = (k, v) => { if (v != null && v !== "") d[k] = String(v); };
+    put("dose", rec.dose); // a recipe that only says "medium-fine" must not wipe the click setting you dialled in
+    if (rec.grind && (hasNum(rec.grind) || !hasNum(d.grind))) d.grind = String(rec.grind).split(/[,(]/)[0].trim().slice(0, 24);
+    if (rec.serve) { d.serve = rec.serve; d.drink = rec.drink || (prev.serve === rec.serve ? d.drink : convertDrink(d.drink, rec.serve)); d.ice = ""; }
+    if (d.serve === "iced") { const ice = (rec.steps || []).map(x => x.text).concat(rec.changes || []).join(" ").match(/(\d+)\s*g(?:rams)?\s+(?:of\s+)?ice/i); if (ice) d.ice = ice[1]; }
+    if (b.mode === "pour") { d.stages = []; ["bloomW","bloomT"].forEach(k => delete d.x[k]); }
     if (b.mode === "espresso") put("yield", rec.yield); else put("water", rec.water);
-    if (rec.tempC) state.logDraft.temp = toUnit(rec.tempC);
-    if (b.mode === "aeropress") { if (rec.orient) state.logDraft.orient = rec.orient; if (rec.filter) state.logDraft.filter = rec.filter; }
-    if (b.mode === "pour" && rec.method && METHODS.includes(rec.method)) state.logDraft.method = rec.method;
+    if (rec.tempC) d.temp = toUnit(rec.tempC);
+    if (b.mode === "aeropress") { if (rec.orient) d.orient = rec.orient; if (rec.filter) d.filter = rec.filter; }
+    if (b.mode === "pour" && rec.method && METHODS.includes(rec.method)) d.method = rec.method;
     const tm = rec.steps.filter(x => x.secs > 0).reduce((n, x) => n + x.secs, 0);
-    if (b.mode === "espresso" && rec.steps.length === 1 && tm) state.logDraft.time = tm;
-    const g = state.logDraft, nn = v => v != null && v !== "" && +v > 0;
+    if (b.mode === "espresso" && rec.steps.length === 1 && tm) d.time = tm;
+    const g = d, nn = v => v != null && v !== "" && +v > 0;
     g.x = g.x || {};
     if (b.mode === "pour") {
       const mm = String(rec.method || "").toLowerCase(), hit = METHODS.find(m => mm.includes(m.toLowerCase().split(" ")[0]));
       if (hit) g.method = hit;
-      if (rec.method) g.x.dripper = rec.method.slice(0, 40);
+      if (rec.method && !(g.x.dripper && hit && g.x.dripper.toLowerCase().includes(hit.toLowerCase().split(" ")[0]))) g.x.dripper = rec.method.slice(0, 40);
       if (nn(rec.bloomWater)) g.x.bloomW = String(rec.bloomWater);
       if (nn(rec.bloomTime)) g.x.bloomT = String(rec.bloomTime);
       if ((rec.pours || []).length) { g.stages = rec.pours.map(x => ({w: String(x.water), t: x.at === "" || x.at == null ? "" : String(x.at)})); }
@@ -1246,7 +1328,7 @@ function startLog(rec){
     if (nn(rec.dose) && nn(outV)) g.target = String(Math.round(+outV / +rec.dose * 10) / 10);
     g.comments = "Recipe: " + rec.name;
   }
-  go("log-form", {i: null});
+  return d;
 }
 
 const actions = {
@@ -1336,30 +1418,14 @@ const actions = {
     g.temp = toUnit(g.tempC ?? null); state.logDraft = g; go("log-form", {i});
   },
   "save-log"(){
-    const b = clone(getBean(state.params.id)), g = clone(state.logDraft);
-    g.tempC = fromUnit(g.temp); delete g.temp;
-    g.serve = g.serve || "hot"; if (g.serve !== "iced" || b.mode === "espresso") delete g.ice; if (b.mode !== "espresso") delete g.drink;
-    if (b.mode !== "aeropress") { ["orient","filter","steep","press","topup"].forEach(k => delete g[k]); }
-    else { ["steep","press"].forEach(k => { if (g[k] === "" || g[k] == null) delete g[k]; else g[k] = +g[k] || 0; }); delete g.time; delete g.machine; delete g.method; }
-    ["grinder","machine","grind","comments"].forEach(k => g[k] = (g[k]||"").trim());
-    const KEEP = {espresso:["preinf","bar","basket","wdt","wprof"], aeropress:["stirs","bloomW","force","wprof"], perc:["bloomW","bloomT","dripper","filterT","rinse","wprof"], switch:["bloomW","bloomT","steepT","release"], french:["steepT","crust","skim"], moka:["heat","start"], cold:["hours","dilute","where"], ap:[]};
-    const keep = KEEP[b.mode === "espresso" || b.mode === "aeropress" ? b.mode : FAMILY(g.method)] || [];
-    const x = {}; Object.entries(g.x || {}).forEach(([k, v]) => { if (keep.includes(k) && v !== "" && v != null) x[k] = XTEXT.includes(k) ? String(v).trim().slice(0, 40) : /^[a-z]+$/.test(String(v)) ? String(v) : (num(v) || 0); }); Object.keys(x).forEach(k => { if (x[k] === "") delete x[k]; });
-    if (Object.keys(x).length) g.x = x; else delete g.x;
-    g.stages = (g.stages || []).filter(s => num(s.w)).map(s => { const o = {w: num(s.w), t: s.t === "" || s.t == null ? null : Math.round(num(s.t))}; if ((s.n || "").trim()) o.n = s.n.trim().slice(0, 40); return o; });
-    const sens = {}; SENS.forEach(([k]) => { const v = +((g.sens || {})[k]) || 0; if (v >= 1 && v <= 10) sens[k] = v; });
-    if (Object.keys(sens).length) g.sens = sens; else delete g.sens;
-    g.tags = [...new Set((g.tags || []).map(t => String(t).trim().slice(0, 24)).filter(Boolean))].slice(0, 12); if (!g.tags.length) delete g.tags;
-    if (!g.stages.length || b.mode !== "pour" || FAMILY(g.method) !== "perc") delete g.stages;
-    if (g.target === "" || !num(g.target)) delete g.target; else g.target = num(g.target);
-    delete g._manual; delete g._auto;
-    if (g.time !== "" && g.time != null) g.time = +g.time || 0;
+    const b = clone(getBean(state.params.id)), g = tidyLog(b, clone(state.logDraft));
     b.logs = b.logs || [];
     const w = MODE_WORD[b.mode || "pour"][0];
     if (state.params.i != null) { b.logs[state.params.i] = g; toast(`${w[0].toUpperCase()+w.slice(1)} updated`); }
     else { g.id = newId(); g.createdAt = Date.now(); b.logs.push(g); toast(`${w[0].toUpperCase()+w.slice(1)} ${b.logs.length} logged`); }
     const isNew = state.params.i == null;
     Store.saveBean(b); state.logDraft = null; go("detail", {i: null});
+    showMatch(b.id, g.id);
     if (isNew && Cloud.user && Cloud.sb) setTimeout(() => Coach.get(b.id), 400);
   },
   "ask-del-log"(){ const w = MODE_WORD[getBean(state.params.id).mode || "pour"][0]; state.overlay = {type:"confirm", title:`Delete this ${w}?`, text:"This can't be undone.", ok:"Delete", act:"del-log"}; render(); },
@@ -1446,7 +1512,7 @@ const Coach = {
       const r = (out.recipes || []).find(x => x && x.name && Array.isArray(x.steps));
       if (!r) throw {code:"failed"};
       const cur = clone(getBean(id)), l = latestLog(cur);
-      cur.coach = {forLog: l.id || String(cur.logs.length - 1), at: Date.now(), recipe: {...r, id: newId(), source: "coach", mode: cur.mode || "pour"}};
+      cur.coach = {forLog: l.id || String(cur.logs.length - 1), at: Date.now(), recipe: {...r, ...(asked && Rec.want ? {serve:Rec.want.serve, drink:Rec.want.drink} : {}), id: newId(), source: "coach", mode: cur.mode || "pour"}};
       Store.saveBean(cur);
     } catch (e) { const to = (e && e.name === "AbortError") || (e && e.code === "timeout"); this.note = to ? "The coach took too long to answer. Tap the button to try again." : scanError(e).replace("scan service", "coach").replace(/photos?/, "input"); this.noteFor = id; }
     clearTimeout(timer); this.busy = null;
@@ -1465,7 +1531,7 @@ function coachHTML(b){
     return `<div class="coach"><h3>Before your next ${w}</h3>${coachChanges(r)}
       <div class="coach-spec">${esc(recMeta(r))}${r.grind ? " · grind " + esc(r.grind) : ""}</div>
       <button class="btn" data-act="coach-brew">Brew it</button>
-      <div class="coach-links"><button data-act="coach-use">Just log it</button><button data-act="coach-open">See steps</button><button data-act="coach-get">Ask again</button></div></div>`; }
+      <div class="coach-links"><button data-act="coach-log">Just log it</button><button data-act="coach-open">See steps</button><button data-act="coach-get">Ask again</button></div></div>`; }
   return `<div class="coach"><h3>Before your next ${w}</h3><p class="why">The coach reads your last brews (amounts, grind, taste notes and ratings) and suggests 1 or 2 changes to try next.</p>
     <button class="btn ghost" data-act="coach-get">Get tips for my next ${w}</button>
     ${Coach.note && Coach.noteFor === b.id ? `<div class="hint" role="status">${esc(Coach.note)}</div>` : ""}</div>`;
@@ -1484,6 +1550,129 @@ Object.assign(actions, {
   "coach-use"(){ const b = getBean(state.params.id); if (!coachFresh(b)) return; const r = b.coach.recipe; startLog(r); state.logDraft.comments = "Coach: " + ((r.changes || [])[0] || r.name); render(); },
   "coach-open"(){ const b = getBean(state.params.id); if (!coachFresh(b)) return; state.cur = clone(b.coach.recipe); go("recipe"); },
 });
+
+/* ================= one-tap logging: save first, then ask only what the app can't know ================= */
+function quickLog(b0, rec){
+  const b = clone(b0), d = buildDraft(b, rec); if (rec) d.recipe = rec.name; d.comments = "";
+  const g = tidyLog(b, d); g.id = newId(); g.createdAt = Date.now();
+  b.logs = (b.logs || []).concat(g); Store.saveBean(b); state.logDraft = null;
+  go("detail", {id: b.id, i: null});
+  state.overlay = {type:"quick", id:b.id, logId:g.id, rating:0, tags:[], grind:g.grind || "", time:g.time ?? "", recGrind: rec && rec.grind && !hasNum(rec.grind) ? rec.grind : ""};
+  render();
+}
+function vQuick(o){
+  const b = getBean(o.id), g = b && (b.logs || []).find(x => x.id === o.logId); if (!g) return "";
+  const w = MODE_WORD[b.mode || "pour"][0], esp = b.mode === "espresso";
+  const line = [g.dose && (esp ? g.yield : g.water) ? `${g.dose} g → ${esp ? g.yield : g.water} g` : "", g.tempC != null ? tempTxt(g.tempC) : "", g.serve === "iced" ? "Iced" : "", g.grinder, esp ? g.machine : g.method].filter(Boolean).join(" · ");
+  const all = FLAVOURS.concat(o.tags.filter(t => !FLAVOURS.includes(t)));
+  return `<div class="scrim" data-act="q-done" data-bg="1"><div class="sheet quick" role="dialog" aria-label="Brew logged">
+    <h3>${w[0].toUpperCase() + w.slice(1)} logged</h3><p>${esc(line)}</p>
+    <div class="${esp ? "two" : ""}"><div class="field"><label for="q-grind"><span>Grind you used</span></label><div class="inrow"><input id="q-grind" data-quick="grind" maxlength="24" value="${esc(o.grind)}" placeholder="e.g. 24 clicks" autocomplete="off"></div>${o.recGrind ? `<div class="hint">Recipe says ${esc(o.recGrind)}</div>` : ""}</div>
+    ${esp ? `<div class="field"><label for="q-time"><span>Shot time</span></label><div class="inrow"><input id="q-time" data-quick="time" inputmode="numeric" maxlength="3" value="${esc(o.time)}" autocomplete="off"><span class="suf">s</span></div></div>` : ""}</div>
+    <div class="field"><span class="glabel">How was it?</span>${starsInput("q-rate", o.rating, "sm")}</div>
+    <div class="field"><span class="glabel">What did you taste?</span><div class="chips">${all.map(t => `<button class="chip sm ${o.tags.includes(t) ? "on" : ""}" data-act="q-tag" data-v="${esc(t)}" aria-pressed="${o.tags.includes(t)}">${esc(t)}</button>`).join("")}</div>
+      <div class="inrow tagadd"><input id="q-new" list="notes-list" maxlength="24" placeholder="Something else, e.g. honey" autocomplete="off"><button class="chip sm" data-act="q-add">Add</button></div>
+      <datalist id="notes-list">${NOTE_NAMES.map(n => `<option value="${n}">`).join("")}</datalist></div>
+    <button class="btn" data-act="q-done">Done</button>
+    <div class="coach-links"><button data-act="q-edit">Edit all details</button><button data-act="q-undo">Undo this log</button></div></div></div>`;
+}
+function quickSave(o){
+  const b = clone(getBean(o.id)), g = b && (b.logs || []).find(x => x.id === o.logId); if (!g) return null;
+  qAddTyped(o);
+  g.rating = o.rating; g.grind = o.grind.trim(); if (o.tags.length) g.tags = o.tags.slice(0, 12); if (b.mode === "espresso" && o.time !== "") g.time = +o.time || 0;
+  Store.saveBean(b); return b;
+}
+function qAddTyped(o){ const i = document.getElementById("q-new"), t = (i && i.value || "").trim().slice(0, 24); if (t && !o.tags.some(x => x.toLowerCase() === t.toLowerCase())) o.tags.push(t[0].toUpperCase() + t.slice(1)); if (i) i.value = ""; }
+Object.assign(actions, {
+  "coach-log"(){ const b = getBean(state.params.id); if (coachFresh(b)) quickLog(b, b.coach.recipe); },
+  "repeat-log"(){ quickLog(getBean(state.params.id), null); },
+  "pick-bean"(el){ const rec = state.cur || (state.timer && state.timer.rec), b = getBean(el.dataset.id); if (rec && b) quickLog(b, rec); },
+  "q-rate"(el){ const o = state.overlay, v = +el.dataset.v; o.rating = o.rating === v ? 0 : v; render(); },
+  "q-tag"(el){ const o = state.overlay, t = el.dataset.v; o.tags = o.tags.includes(t) ? o.tags.filter(x => x !== t) : o.tags.concat(t); render(); },
+  "q-add"(){ qAddTyped(state.overlay); render(); },
+  "q-done"(el, e){
+    if (el.dataset.bg && e.target !== el) return;
+    const o = state.overlay; quickSave(o); state.overlay = null; render();
+    showMatch(o.id, o.logId);
+    if (Cloud.user && Cloud.sb) Coach.get(o.id);
+  },
+  "q-edit"(){ const o = state.overlay, b = quickSave(o); if (!b) return; actions["edit-log"]({dataset:{i: b.logs.findIndex(x => x.id === o.logId)}}); },
+  "q-undo"(){ const o = state.overlay, b = clone(getBean(o.id)); b.logs = b.logs.filter(x => x.id !== o.logId); Store.saveBean(b); state.overlay = null; render(); toast("Log removed"); },
+});
+
+/* ================= taste match: how close your notes are to the bag's, by distance on the flavour wheel ================= */
+// families in wheel order, so neighbours in this list (and first/last) taste related
+const WHEEL = [
+  ["Fruity", {"berry":"berry,berries,blackberry,raspberry,blueberry,strawberry,cranberry,mulberry,gooseberry,black currant,blackcurrant,currant,red currant,jamun",
+    "stone fruit":"stone fruit,nectarine,peach,apricot,plum,cherry,black cherry",
+    "citrus":"citrus,orange,lemon,lime,grapefruit,mandarin,tangerine,clementine,yuzu,sweet lime,mosambi,kinnow,pomelo,blood orange,marmalade",
+    "tropical fruit":"tropical,tropical fruit,mango,pineapple,passion fruit,passionfruit,papaya,guava,lychee,litchi,banana,jackfruit,coconut,melon,watermelon,kiwi,dragon fruit,starfruit",
+    "orchard fruit":"apple,green apple,red apple,pear,grape,white grape,pomegranate,quince",
+    "dried fruit":"dried fruit,raisin,date,fig,prune,sultana,dried apricot,tamarind,kokum"}],
+  ["Fermented", {"boozy":"winey,wine,red wine,white wine,whisky,whiskey,rum,brandy,cognac,liqueur,boozy,champagne,cider,beer,sangria", "funky":"funky,fermented,kombucha,yogurt,yoghurt,vinegar,lactic,cheese"}],
+  ["Herbal", {"herb":"herbal,herb,mint,basil,lemongrass,thyme,sage,eucalyptus,tulsi,rosemary,green tea,matcha,grassy,vegetal", "earth":"earthy,woody,cedar,sandalwood,tobacco,leather,mushroom,mossy,malt,malty,cereal,grain,barley"}],
+  ["Roasty", {"roast":"roasty,roasted,smoky,smoke,toast,toasty,burnt,ash"}],
+  ["Spicy", {"spice":"spicy,spice,spices,cinnamon,clove,cardamom,nutmeg,black pepper,pepper,ginger,star anise,anise,allspice,masala"}],
+  ["Nutty & chocolate", {"nut":"nutty,nut,almond,hazelnut,walnut,peanut,cashew,pecan,macadamia,pistachio,praline,marzipan,nougat", "chocolate":"chocolate,cocoa,cacao,dark chocolate,milk chocolate,white chocolate,mocha,cacao nib,brownie"}],
+  ["Sweet", {"sugar":"sweet,caramel,honey,toffee,brown sugar,cane sugar,sugarcane,jaggery,molasses,maple syrup,maple,syrupy,butterscotch,fudge,panela,demerara,candy,dulce de leche", "creamy":"vanilla,cream,creamy,butter,buttery,custard,biscuit,shortbread,cake"}],
+  ["Floral", {"flower":"floral,flower,flowers,honeysuckle,jasmine,rose,lavender,hibiscus,orange blossom,chamomile,elderflower,violet,magnolia,lily,osmanthus", "tea":"tea like,tea-like,tea,black tea,bergamot,earl grey,oolong,white tea"}],
+];
+const NOTE = new Map(), GROUP_WORDS = {fruity:0, fruit:0, spicy:4, spice:4, herbal:2, roasty:3, sweet:6, floral:7, funky:1, fermented:1};
+WHEEL.forEach(([fam, subs], f) => Object.entries(subs).forEach(([sub, list]) => list.split(",").forEach((n, i) => NOTE.set(n, {n, f, sub, wide: i === 0 && !(n in GROUP_WORDS)}))));
+Object.entries(GROUP_WORDS).forEach(([n, f]) => NOTE.set(n, {n, f, sub:null}));
+const NOTE_NAMES = [...NOTE.keys()].filter(n => !/s$|like$/.test(n)).sort().map(n => n[0].toUpperCase() + n.slice(1));
+const NOTE_RE = new RegExp("(^|[^a-z])(" + [...NOTE.keys()].sort((a, b) => b.length - a.length).map(n => n.replace(/[-]/g, "\\-")).join("|") + ")(?:e?s)?(?![a-z])", "g");
+function findNotes(text, loose){
+  const out = [], t = String(text || "").toLowerCase().replace(/([a-z])ies\b/g, "$1y");      // blueberries -> blueberry
+  for (const m of t.matchAll(NOTE_RE)) {
+    if (loose && /\b(no|not|without|less|lacks?|missing|didn'?t (?:get|taste))\s+(?:any\s+|much\s+)?$/.test(t.slice(0, m.index + m[1].length))) continue;
+    if (!out.some(x => x.n === m[2])) out.push(NOTE.get(m[2]));
+  }
+  return out;
+}
+const cap = t => t[0].toUpperCase() + t.slice(1);
+function noteSim(a, b){
+  const fa = WHEEL[a.f][0], fb = WHEEL[b.f][0];
+  if (a.n === b.n) return [1, "Spot on"];
+  if (a.f === b.f) {
+    if (!a.sub || !b.sub) return [.8, `Both ${fa.toLowerCase()}`];
+    if (a.sub === b.sub) return [a.wide || b.wide ? .9 : .85, `Same group: ${a.sub}`];
+    return [.65, `Both ${fa.toLowerCase()}`];
+  }
+  const d = Math.abs(a.f - b.f), gap = Math.min(d, WHEEL.length - d);
+  if (gap === 1) return [.5, `Neighbours: ${fa.toLowerCase()} and ${fb.toLowerCase()}`];
+  if ([fa, fb].sort().join() === "Fruity,Sweet") return [.45, "Different groups, both on the sweet side"];
+  return [gap === 2 ? .2 : .05, `Different: ${fa.toLowerCase()} and ${fb.toLowerCase()}`];
+}
+function tasteMatch(bag, got){
+  if (!bag.length || !got.length) return null;
+  const best = (x, list) => list.map(y => ({x, y, s: noteSim(x, y)})).sort((p, q) => q.s[0] - p.s[0])[0];
+  const pairs = bag.map(x => best(x, got)), avg = l => l.reduce((n, p) => n + p.s[0], 0) / l.length;
+  return {pct: Math.round((avg(pairs) * .6 + avg(got.map(x => best(x, bag))) * .4) * 100), pairs};
+}
+const tastedIn = g => { const out = findNotes((g.tags || []).join(", ")); findNotes(String(g.comments || "").replace(/^(Recipe|Coach):[^\n]*/, ""), true).forEach(n => { if (!out.some(x => x.n === n.n)) out.push(n); }); return out; };
+/* shown once per brew, after you've said what you tasted */
+function showMatch(id, logId){
+  const b = clone(getBean(id)), g = b && (b.logs || []).find(x => x.id === logId); if (!g || g.matchShown) return;
+  const m = tasteMatch(findNotes(b.flavour), tastedIn(g)); if (!m) return;
+  g.matchShown = true; Store.saveBean(b);
+  state.overlay = {type:"match", id, logId}; render();
+}
+function vMatch(o){
+  const b = getBean(o.id), g = b && (b.logs || []).find(x => x.id === o.logId); if (!g) return "";
+  const got = tastedIn(g), m = tasteMatch(findNotes(b.flavour), got); if (!m) return "";
+  const title = m.pct >= 85 ? "Spot on" : m.pct >= 65 ? "Very close" : m.pct >= 40 ? "Same neighbourhood" : "Your own take";
+  const same = x => (x.name || "").trim().toLowerCase() === (b.name || "").trim().toLowerCase();
+  const near = state.beans.filter(x => x.id !== b.id && !same(x) && x.flavour).map(x => ({x, m: tasteMatch(findNotes(x.flavour), got)})).filter(z => z.m && z.m.pct >= Math.max(60, m.pct + 10)).sort((p, q) => q.m.pct - p.m.pct)[0];
+  return `<div class="scrim center" data-act="dismiss"><div class="sheet flash" role="dialog" aria-label="Taste match" style="${cardVars(themeOf(b))}">
+    <small>${esc(b.name || "This coffee")}</small>
+    <div class="fl-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="on" pathLength="100" style="--to:${100 - m.pct}"/></svg><b>${m.pct}%</b></div>
+    <h3>${title}</h3>
+    <ul>${m.pairs.map(p => `<li><b>${esc(cap(p.x.n))}</b><i aria-hidden="true">${p.s[0] === 1 ? "=" : "≈"}</i><b>${esc(cap(p.y.n))}</b><span>${esc(p.s[1])}</span></li>`).join("")}</ul>
+    <p>Bag's note on the left, yours on the right.</p>
+    ${near ? `<p class="near">What you tasted is closer to <b>${esc(near.x.name)}</b> on your shelf (${near.m.pct}%).</p>` : ""}
+    <button class="btn" data-act="dismiss-btn">Nice</button></div></div>`;
+}
 
 /* ================= taste, bean details, journal, compare, analytics ================= */
 const NAVI = {
@@ -1805,7 +1994,7 @@ const Rec = {
       if (res.status === 404) throw {code:"not_configured"};
       let out = {}; try { out = await res.json(); } catch {}
       if (!res.ok) throw {code: out.error || "failed", status: out.status};
-      const got = (out.recipes || []).filter(r => r && r.name && Array.isArray(r.steps)).map(r => ({...r, id:newId(), source: action === "import" ? "book" : "ai"}));
+      const got = (out.recipes || []).filter(r => r && r.name && Array.isArray(r.steps)).map(r => ({...r, id:newId(), source: action === "import" ? "book" : "ai", ...(action === "suggest" && Rec.want ? {serve:Rec.want.serve, drink:mode === "espresso" ? Rec.want.drink : ""} : {})}));
       this.list = got; this.beanId = b ? b.id : null; this.kindShown = action;
       this.note = got.length ? (action === "import" ? "Check the amounts below before you save. Reading can make mistakes." : (out.searched ? "Based on what turned up in a web search (summary inside each recipe). Still starting points, so adjust to taste." : "Web search wasn't available, so these are general starting points. Adjust to taste."))
                             : (action === "import" ? "Couldn't find a recipe in that. Try a clearer photo, or paste the text." : "Nothing came back. Try again.");
@@ -1864,7 +2053,7 @@ function vRecipe(){
   <button class="linkrow" data-act="share-rec"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>Share with a friend</span><span aria-hidden="true">›</span></button>
   ${saved ? `<button class="delete-link" data-act="del-rec">Delete this recipe</button>` : `<button class="delete-link" style="color:var(--ink)" data-act="save-rec">Save to my recipes</button>`}
   <div style="height:260px"></div>
-  <div class="dock"><div class="dock-in"><button class="btn" data-act="start-timer">Start step timer</button><button class="btn ghost" data-act="improve-rec" ${Rec.ibusy ? "disabled" : ""}>${Rec.ibusy ? "Comparing with the web…" : "Make it better"}</button>${Rec.inote && Rec.ifor === r.id ? `<div class="hint" role="status" style="margin:0;text-align:center">${esc(Rec.inote)}</div>` : ""}${b ? `<button class="btn ghost" data-act="log-rec">Log this brew</button>` : ""}</div></div>`;
+  <div class="dock"><div class="dock-in"><button class="btn" data-act="start-timer">Start step timer</button><button class="btn ghost" data-act="improve-rec" ${Rec.ibusy ? "disabled" : ""}>${Rec.ibusy ? "Comparing with the web…" : "Make it better"}</button>${Rec.inote && Rec.ifor === r.id ? `<div class="hint" role="status" style="margin:0;text-align:center">${esc(Rec.inote)}</div>` : ""}<button class="btn ghost" data-act="log-rec">Log this brew</button></div></div>`;
 }
 
 const Tm = {
@@ -1912,7 +2101,7 @@ function vTimer(){
   const r = t.rec, s = r.steps[t.i], nxt = r.steps[t.i + 1], b0 = state.params.id ? getBean(state.params.id) : null, b = b0 && (b0.mode || "pour") === r.mode ? b0 : null;
   if (t.done) return bar(iconBtn("go", "close", "Close", 'data-to="recipe"'), "Done", "") + `
     <div class="tm"><div class="now" style="font-size:54px">${fmtClock(t.elapsed)}</div><div class="txt">${esc(r.name)} is ready. Taste it, then write down what you would change.</div></div>
-    <div class="dock"><div class="dock-in">${b ? `<button class="btn" data-act="log-rec">Log this brew</button>` : ""}<button class="btn ${b ? "ghost" : ""}" data-act="tm-reset">Start over</button></div></div>`;
+    <div class="dock"><div class="dock-in"><button class="btn" data-act="log-rec">Log this brew</button><button class="btn ghost" data-act="tm-reset">Start over</button></div></div>`;
   return bar(iconBtn("go", "close", "Close timer", 'data-to="recipe"'), "Timer", "") + `
   <div class="tm">
     <div class="next" style="margin:0 0 12px">${esc(r.name)}</div>
@@ -1941,7 +2130,10 @@ Object.assign(actions, {
   "tm-next"(){ Tm.next(); },
   "tm-prev"(){ Tm.prev(); },
   "tm-reset"(){ Tm.start(state.timer.rec); },
-  "log-rec"(){ const rec = state.cur || (state.timer && state.timer.rec); const bb = state.params.id && getBean(state.params.id); if (!bb || !rec || (bb.mode || "pour") !== rec.mode) return; go("detail"); startLog(rec); },
+  "log-rec"(){ const rec = state.cur || (state.timer && state.timer.rec); const bb = state.params.id && getBean(state.params.id); if (!rec) return;
+    if (bb && (bb.mode || "pour") === rec.mode) { quickLog(bb, rec); return; }
+    if (!beansFor(rec.mode).length) { toast(`Add a bag to your ${MODE_WORD[rec.mode][2]} shelf first`); return; }
+    state.overlay = {type:"pickbean", mode:rec.mode}; render(); },
 });
 
 function methodCard(b){
@@ -2190,7 +2382,12 @@ const Cloud = {
   subscribe(){
     this.unsub();
     this.chan = this.sb.channel("beans-" + this.user.id)
-      .on("postgres_changes", {event:"*", schema:"public", table:"beans", filter:"user_id=eq." + this.user.id}, () => { clearTimeout(this.rt); this.rt = setTimeout(() => this.sync(), 600); })
+      .on("postgres_changes", {event:"*", schema:"public", table:"beans", filter:"user_id=eq." + this.user.id}, m => {
+        const row = m && m.new && m.new.id ? m.new : null, mine = row && state.beans.find(b => b.id === row.id);
+        if (mine && Date.parse(row.updated_at) === mine.updatedAt) return;            // echo of this phone's own save
+        if (m && m.eventType === "DELETE" && m.old && m.old.id && !state.beans.some(b => b.id === m.old.id)) return;
+        clearTimeout(this.rt); this.rt = setTimeout(() => this.sync(), 600);
+      })
       .subscribe();
   },
   unsub(){ if (this.chan) { this.sb.removeChannel(this.chan); this.chan = null; } },
@@ -2483,6 +2680,7 @@ document.addEventListener("input", e => {
     return;
   }
   if (el.dataset.r) { Rec.imp[el.dataset.r] = el.value; return; }
+  if (el.dataset.quick && state.overlay) { state.overlay[el.dataset.quick] = el.dataset.quick === "time" ? el.value.replace(/\D/g, "") : el.value; return; }
   if (el.dataset.c != null) { const v = cleanNum(el.value, 7); if (v !== el.value) el.value = v; Calc.set(el.dataset.c, v); return; }
   if (el.dataset.sens && state.logDraft) { const g = state.logDraft; g.sens = g.sens || {}; g.sens[el.dataset.sens] = +el.value; const o = document.getElementById("sv-" + el.dataset.sens); if (o) o.textContent = +el.value ? el.value + "/10" : "—"; return; }
   if (el.dataset.xt && state.logDraft) { const g = state.logDraft; g.x = g.x || {}; g.x[el.dataset.xt] = el.value; return; }
