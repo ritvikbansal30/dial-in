@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#1B1816">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Dial-In Journal</title>
@@ -616,6 +617,121 @@ button{touch-action:manipulation}
 .stp label{display:flex;align-items:baseline;gap:3px}.stp input{width:42px;border:0;background:none;color:inherit;font:600 17px var(--f-body);text-align:right;padding:0;outline-offset:4px}.stp i{font-style:normal;color:var(--muted);font-size:14px}
 .stp input.ri{text-align:left}.dose>span{min-width:52px}
 .dose-r{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* ================= Fruit: each coffee takes the colour and drawing of what it tastes of ================= */
+:root{--k1:#dd1738;--k2:#2f3fd6;--k3:#0b7d5c;--k4:#e08a00;--k5:#8240d1}
+:root[data-dark]{--k1:#ff5b73;--k2:#8b98ff;--k3:#35c795;--k4:#ffb52b;--k5:#c08bff}
+:root[data-base="fruit"]{--fb:#ffd23d;--fi:#4a1c00;--fw:#ffb52b;--pad:18px;--f-display:Anybody,Impact,sans-serif;--f-serif:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;--f-body:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;--f-mono:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;--r:0px;--sh:none}
+:root[data-base="fruit"]:not([data-dark]){--bg:#fff;--surface:#fff;--ink:#151515;--muted:#5d5d5d;--line:#151515;--btn:#151515;--btn-ink:#fff;--accent:#151515;--danger:#c4122f;color-scheme:light}
+:root[data-base="fruit"][data-dark]{--bg:#161616;--surface:#161616;--ink:#f6f6f6;--muted:#b4b4b4;--line:#f6f6f6;--btn:#f6f6f6;--btn-ink:#161616;--accent:#f6f6f6;--danger:#ff6f7f;color-scheme:dark}
+:root[data-base="fruit"] #app *,:root[data-base="fruit"] #layer *{text-transform:none!important;letter-spacing:0!important;border-radius:0!important;box-shadow:none!important}
+:root[data-base="fruit"] body{font-size:16.5px;line-height:1.4}
+:root[data-base="fruit"] body::before{background:var(--barc,var(--bg))}
+:root[data-base="fruit"] #app{padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px));--ed:calc(-1 * max(var(--pad),env(safe-area-inset-left,0px)));overflow-x:clip}
+.fit{display:block;font-family:Anybody,Impact,sans-serif;font-weight:800;line-height:.9;white-space:nowrap;width:max-content;max-width:none}
+.fbig{font-family:Anybody,Impact,sans-serif;font-weight:800;font-stretch:78%;font-variant-numeric:tabular-nums}
+.fpic{position:absolute;left:0;right:0;top:0;aspect-ratio:1;pointer-events:none}.fpic svg{position:absolute;overflow:visible}
+.fart{display:block;width:100%;overflow:visible}
+/* home */
+.ftop{display:flex;justify-content:space-between;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);margin:0 var(--ed);padding:6px calc(-1 * var(--ed)) 0}
+.ftabs{display:flex;gap:20px}.ftabs button{height:50px;font-weight:600;color:var(--muted);border-bottom:4px solid transparent}.ftabs .on{color:var(--ink);border-color:var(--ink)}
+.bands{margin:0 var(--ed)}
+.band{display:flex;flex-direction:column;justify-content:flex-end;position:relative;width:100%;min-height:136px;overflow:hidden;background:var(--fb);color:var(--fi);text-align:left;padding:56px 18px 16px}
+.band:not(.big){content-visibility:auto;contain-intrinsic-size:auto 136px}
+.band.big{padding-top:min(64%,300px);padding-bottom:18px}.band .fit+.fit{margin-top:4px}
+.band>*:not(.fpic){position:relative}.band small{display:block;font-size:16px;font-weight:600;margin-top:12px;line-height:1.3}
+.band.fin{min-height:84px;padding-top:20px}.band.fin .fpic{opacity:.35}.band.fin small{margin-top:6px}
+.fnav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--bg);padding:0 max(18px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(18px,env(safe-area-inset-left,0px))}
+.fnav div{max-width:444px;margin:auto;display:flex;justify-content:space-between}.fnav button{height:60px;font-weight:600;color:var(--muted)}.fnav .on{color:var(--ink)}
+.flist button,.flist label{display:block;width:100%;text-align:left;border-top:2px solid var(--line);padding:14px 0;color:var(--muted);line-height:1.35}.flist b{display:block;font-size:21px;color:var(--ink)}
+.fh{font-size:34px;line-height:1.05;font-weight:700;margin:26px 0 20px}
+/* one coffee */
+.fbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:flex;justify-content:space-between;margin:0 var(--ed);height:0}
+.fbar .icon{width:54px;height:54px;background:var(--fb);color:var(--fi)}
+.fx{display:grid;perspective:1600px}
+.fside{grid-area:1/1;position:relative;overflow:hidden;background:var(--fb);color:var(--fi);padding:0 18px 16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column}
+.fside.front{padding-top:min(82%,392px)}.fside .fit{position:relative}.fside .fit+.fit{margin-top:5px}.fside>p{position:relative;margin:16px 0 0;font-size:18px;line-height:1.3}
+.fside.back{padding-top:64px}.fx:not(.flipped)>.back,.fx.flipped>.front{pointer-events:none}
+.fside h2{font-size:28px;line-height:1.1;margin:0 0 12px}.fside dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:0}.fside dl div{border-top:2px solid;padding:6px 0 9px;min-width:0}.fside dt{font-size:15px}.fside dd{margin:0;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.fside dl .w{grid-column:1/3}
+.fphoto{width:100%;height:190px;background-size:cover;background-position:center;margin-bottom:14px}
+.fd .detail-card{margin:0 var(--ed)}
+.fx-l{display:flex;flex-wrap:wrap;gap:0 24px;margin:0 var(--ed);padding:0 18px 8px;background:var(--fb);color:var(--fi)}
+.fl{min-height:48px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ntiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 var(--ed)}
+.nt{height:106px;position:relative;overflow:hidden;background:var(--fb);color:var(--fi);padding:9px 9px 8px 10px;display:flex;align-items:flex-end;font-weight:700;font-size:min(15px,3.6vw);line-height:1.05;text-align:left;width:100%}.nt>svg{position:absolute;width:72px;right:-8px;top:-8px;overflow:visible}.nt span{position:relative;overflow-wrap:anywhere}
+.nt.sum{background:var(--btn);color:var(--btn-ink);font-weight:600}.nt.off>svg{opacity:.3}
+.frate{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;margin-top:14px}
+:root[data-base="fruit"] .stars-in{gap:4px}:root[data-base="fruit"] .stars-in button{width:44px;height:44px;padding:3px}:root[data-base="fruit"] .stars-in button.off{opacity:.25}:root[data-base="fruit"] .stars-in.sm button{width:52px;height:52px}
+.taste5{margin-top:34px}.taste5 h2,.fsec{font-size:25px;line-height:1.1;margin:0}.taste5 p{margin:8px 0 0}.rd{width:100%;height:auto;display:block;margin:8px 0 6px}.rd text{font:600 13px "Familjen Grotesk",Arial,sans-serif;fill:var(--ink)}
+.lg{display:grid;grid-template-columns:22px 1fr auto;gap:14px;width:100%;padding:12px 0;border-top:2px solid var(--line);align-items:center;text-align:left;min-height:48px}.lg i{width:22px;height:22px;background:var(--k)}.lg.off i{background:none;border:3px solid var(--k)}.lg.off span{color:var(--muted)}.lg b{font-size:22px}
+.cup{list-style:none;margin:14px var(--ed) 16px;padding:0;display:flex;flex-direction:column-reverse;color:var(--fi)}
+.cup li{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:end;padding:0 18px 8px;font-weight:600;background:var(--fw)}.cup li:nth-child(even){background:var(--fb)}.cup i{font-style:normal;font-weight:400}.cup b{font-size:25px;line-height:1}
+/* timer */
+.fbrew{position:relative;margin:0 var(--ed);min-height:calc(100dvh - env(safe-area-inset-top,0px));background:var(--fb);color:var(--fi);overflow:hidden;display:flex;flex-direction:column;padding:0 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.fbrew>*{position:relative}.fwater{position:absolute!important;inset:0;background:var(--fw);transform-origin:bottom;transition:transform .3s linear}
+.fbrew .icon{margin-left:-10px;height:58px}.fmid{margin:auto 0;padding:10px 0 24px}.fmid>p{margin:0;font-size:22px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
+.fmid .num{font-size:min(31vw,140px);line-height:.95;margin:12px 0 8px}.fmid .num.sm{font-size:44px;margin:4px 0 14px}.fmid .meta{font-size:16.5px;font-weight:400;display:flex;justify-content:space-between;margin-top:18px}
+.frow{display:flex;gap:2px}.frow button{flex:1;min-height:66px;padding:0 16px;background:var(--fi);color:var(--fb);font-weight:700;font-size:18px;text-align:left}.frow button[disabled]{opacity:.45}
+/* everything else, flattened to match */
+:root[data-base="fruit"] .bar{grid-template-columns:60px 1fr 60px;margin:0 -10px;min-height:60px}
+:root[data-base="fruit"] .bar h1{font-family:var(--f-body)!important;font-weight:700!important;font-size:20px;text-align:center}
+:root[data-base="fruit"] .txtbtn{font-family:var(--f-body);font-size:17px;padding:12px 10px}
+:root[data-base="fruit"] .btn{font-weight:700;font-size:18px!important;padding:19px 18px!important;text-align:left;border:2px solid var(--btn)}
+:root[data-base="fruit"] .btn.ghost{background:var(--bg);color:var(--ink);border:2px solid var(--ink)}:root[data-base="fruit"] .btn.danger{background:var(--danger);border-color:var(--danger)}
+:root[data-base="fruit"] .dock{background:var(--bg);padding:10px max(18px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}.dock.up{bottom:calc(60px + env(safe-area-inset-bottom,0px))!important;padding-bottom:0!important}
+:root[data-base="fruit"] .dock-in{max-width:444px;gap:2px}
+:root[data-base="fruit"] .sec-h{font-family:var(--f-body);font-weight:700;font-size:22px;color:var(--ink);margin:34px 0 10px}
+:root[data-base="fruit"] .seg{border:0;padding:0;gap:0;background:none;border:2px solid var(--ink)}:root[data-base="fruit"] .seg button{font-weight:600;font-size:16px;color:var(--ink);min-height:46px;padding:8px 6px}:root[data-base="fruit"] .seg button.on{background:var(--btn);color:var(--btn-ink)}
+:root[data-base="fruit"] .chip,:root[data-base="fruit"] .chip.sm{border:2px solid var(--ink);color:var(--ink);font-weight:600;font-size:16px;min-height:42px;padding:7px 12px}:root[data-base="fruit"] .chips{gap:6px}
+:root[data-base="fruit"] :is(.log,.rcp,.jrow,.coach,.linkrow,.stats div,.spec,.mth,.steps li,.binfo,.aitest div,.row,.status,.ratio,.authbox,.want,.custom,.cmpwrap){background:none;border:0!important;border-top:2px solid var(--line)!important;padding-left:0!important;padding-right:0!important}
+:root[data-base="fruit"] :is(.logs,.steps,.rows){gap:0}:root[data-base="fruit"] .rcp,:root[data-base="fruit"] .jrow{margin:0}
+:root[data-base="fruit"] .none{border:0;border-top:2px solid var(--line)!important;text-align:left;padding:14px 0}
+:root[data-base="fruit"] :is(.glabel,.group>label,.field label,.hint,.set-p,.why,.rate span,.lockrow,.log-note,.log-x,.coach-links button,.dose-r,.rcp span,.steps li em){font-size:15px;color:var(--muted)}
+:root[data-base="fruit"] :is(.glabel,.field label){color:var(--ink);font-weight:600}
+:root[data-base="fruit"] .inrow{border-bottom:2px solid var(--line)}:root[data-base="fruit"] .inrow input,:root[data-base="fruit"] .inrow select{font-size:19px;font-weight:600}:root[data-base="fruit"] .inrow input::placeholder{font-weight:400}
+:root[data-base="fruit"] :is(.field textarea,.impbox textarea){border:2px solid var(--line);font-size:17px}
+:root[data-base="fruit"] .inrow select option{color:#151515}
+:root[data-base="fruit"] .log-head{border:0;padding:12px 0 4px;flex-wrap:wrap}:root[data-base="fruit"] .log-head b{font-family:var(--f-body);font-size:20px;font-weight:700}:root[data-base="fruit"] .log-head span{font-size:15px;white-space:normal}:root[data-base="fruit"] .log-head em{font-weight:700;font-size:20px}
+:root[data-base="fruit"] :is(.log-grid,.spec) div{border:0;text-align:left;padding:6px 0}:root[data-base="fruit"] :is(.log-grid,.spec) strong{font-size:20px;font-weight:700}:root[data-base="fruit"] :is(.log-grid,.spec) small{font-size:15px}
+:root[data-base="fruit"] :is(.log-note,.log-x,.log-r){border:0;padding:4px 0 6px}:root[data-base="fruit"] .log{padding-bottom:10px;content-visibility:visible}:root[data-base="fruit"] .log-r small,:root[data-base="fruit"] .log-r span{font-size:15px}
+:root[data-base="fruit"] .tag{border:0;padding:0;font-size:15px;color:var(--ink);font-weight:600}
+:root[data-base="fruit"] .coach{border:0!important;margin-top:26px;padding:0!important}:root[data-base="fruit"] .coach h3,:root[data-base="fruit"] .mth h3{font-size:25px;color:var(--ink);font-weight:700;line-height:1.1;margin-bottom:8px}
+:root[data-base="fruit"] .coach-ch{list-style:none;padding:0;font-size:17px;gap:6px}:root[data-base="fruit"] .coach-spec{display:none}:root[data-base="fruit"] .coach-links{justify-content:flex-start;gap:4px 24px!important;flex-wrap:wrap}:root[data-base="fruit"] .coach-links button{min-height:44px;color:var(--ink);font-size:16.5px;text-decoration-thickness:2px}
+:root[data-base="fruit"] .dose{border-top:2px solid var(--line);margin:0;min-height:62px;gap:4px 10px}:root[data-base="fruit"] .dose>span{font-size:17px;flex:1}:root[data-base="fruit"] .want .dose{border:0;min-height:0}
+:root[data-base="fruit"] .stp{border:0;background:none}:root[data-base="fruit"] .stp button{width:50px;height:58px;font-size:28px}:root[data-base="fruit"] .stp input{width:52px;font-size:22px;font-weight:700}:root[data-base="fruit"] .stp i{font-size:19px;color:var(--ink);font-weight:700}:root[data-base="fruit"] .dose-r{flex-basis:100%;text-align:right;min-height:40px}
+:root[data-base="fruit"] .pp li{background:color-mix(in srgb,currentColor 12%,transparent)}
+:root[data-base="fruit"] .special{margin:30px var(--ed) 0;padding:22px 18px 18px;background:var(--btn);color:var(--btn-ink)}:root[data-base="fruit"] .special>small,:root[data-base="fruit"] .sp-src,:root[data-base="fruit"] .sp-m{font-size:15px;opacity:1}:root[data-base="fruit"] .special h3{font-size:25px;font-weight:700}:root[data-base="fruit"] .special p{font-size:16.5px}
+:root[data-base="fruit"] .sp-b{gap:2px}:root[data-base="fruit"] .sp-b button{text-align:left;padding:16px 14px;background:var(--btn-ink);color:var(--btn)}:root[data-base="fruit"] .sp-b button+button{background:none;color:var(--btn-ink);border:2px solid var(--btn-ink)}
+:root[data-base="fruit"] .rcp b,:root[data-base="fruit"] .jmain b{font-size:20px;font-weight:700;font-family:var(--f-body)}:root[data-base="fruit"] .rcp small{font-size:16px}
+:root[data-base="fruit"] .lead{text-align:left}:root[data-base="fruit"] .lead h2{font-size:30px;line-height:1.05;font-weight:700!important}:root[data-base="fruit"] .lead p{font-size:16.5px}
+:root[data-base="fruit"] .want{padding:0;margin-top:20px;border:0!important;gap:10px}:root[data-base="fruit"] .want h3{font-size:25px;font-weight:700}
+:root[data-base="fruit"] .steps li{font-size:17px;padding:12px 0}:root[data-base="fruit"] .steps li i{font-family:var(--f-body);font-weight:700}
+:root[data-base="fruit"] .jrow{grid-template-columns:60px 1fr auto;gap:0 14px;padding:12px 0!important;align-items:start}:root[data-base="fruit"] .jmain{padding:0}:root[data-base="fruit"] .jmain :is(span,small){font-size:15px}:root[data-base="fruit"] .jrow em{padding:0;font-size:20px;font-weight:700}:root[data-base="fruit"] .jpick{padding:0;font-size:15px;min-height:40px}.jsq{grid-row:1/3;width:60px;height:60px;background:var(--fb);overflow:hidden}.jsq svg{width:74px;margin:6px 0 0 7px;display:block;overflow:visible}.jpick input{width:20px;height:20px;accent-color:var(--ink)}
+:root[data-base="fruit"] .stats{gap:14px}:root[data-base="fruit"] .stats div{text-align:left}:root[data-base="fruit"] .stats b{font-size:30px}:root[data-base="fruit"] .stats small,:root[data-base="fruit"] .row small{font-size:15px}
+:root[data-base="fruit"] .set-h,:root[data-base="fruit"] .sub{font-family:var(--f-body);font-size:20px;font-weight:700;border-color:var(--line)}:root[data-base="fruit"] .set-p{margin-top:2px}
+:root[data-base="fruit"] .bases button{background:none;font-size:15px}:root[data-base="fruit"] .bases button.on{outline:3px solid var(--ink)}:root[data-base="fruit"] .bases i{border:1px solid var(--muted)}
+:root[data-base="fruit"] .sheet{padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));gap:4px}:root[data-base="fruit"] .sheet h3{text-align:left;font-size:27px;font-weight:700!important;line-height:1.1;margin-bottom:8px}:root[data-base="fruit"] .sheet p{text-align:left}
+:root[data-base="fruit"] .sheet .field{margin-top:12px}:root[data-base="fruit"] .sheet img{max-width:100%;border:0}
+:root[data-base="fruit"] .flash{background:var(--fb)!important;color:var(--fi);justify-items:start;text-align:left}:root[data-base="fruit"] .flash :is(small,p,li span){font-size:15px;opacity:1}:root[data-base="fruit"] .flash .btn{background:var(--fi);color:var(--fb);border-color:var(--fi)}:root[data-base="fruit"] .flash li{border-top:2px solid}
+.tm-pct{font-size:110px;line-height:.9;margin:6px 0 2px}.ftm{width:100%;height:16px;background:var(--fw)}.ftm i{display:block;height:100%;background:var(--fi)}
+:root[data-base="fruit"] .sl{font-size:16.5px;font-weight:600}:root[data-base="fruit"] .sl b{font-size:17px}:root[data-base="fruit"] .sl input{height:34px;accent-color:var(--ink)}
+:root[data-base="fruit"] details.more{border-top:2px solid var(--line)}:root[data-base="fruit"] details.more summary{font-family:var(--f-body);font-size:18px;font-weight:700}
+:root[data-base="fruit"] .preview-sticky{margin:0 var(--ed);padding:0;top:calc(env(safe-area-inset-top,0px) + 60px)}:root[data-base="fruit"] .preview{max-width:none;margin:0}.preview .band{min-height:120px;padding-top:44px;content-visibility:visible}.preview .ntiles{margin:0}.preview .nt{height:58px;font-size:13px;padding:5px 6px}.preview .nt>svg{width:38px;right:-4px;top:-5px}.preview .nt.on{outline:4px solid var(--ink);outline-offset:-4px}
+:root[data-base="fruit"] .tline{border-bottom:2px solid var(--line);margin:0;height:52px;padding:0}:root[data-base="fruit"] .tline button{flex-basis:20px}:root[data-base="fruit"] .tline i{width:16px;background:var(--ink)}
+:root[data-base="fruit"] .toast{border-radius:0;font-weight:600;font-size:16px}:root[data-base="fruit"] .nudge{border:0;background:var(--btn);color:var(--btn-ink);text-align:left;margin:0 var(--ed);width:auto;padding:14px 18px;font-size:16px;font-weight:600;min-width:calc(100% + 36px)}
+:root[data-base="fruit"] .added{text-align:left;padding-top:20px}:root[data-base="fruit"] .added h2{font-family:var(--f-body);font-size:34px;font-weight:700;margin:0 0 4px}.added .fx{margin:0 var(--ed)}
+:root[data-base="fruit"] .cmp th{background:var(--bg)}:root[data-base="fruit"] .cmp :is(th,td){font-size:15px;border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+:root[data-base="fruit"] .hbars i{background:var(--ink)}:root[data-base="fruit"] .glow,:root[data-base="fruit"] .fliphint{display:none}
+:root[data-base="fruit"] button:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+.fx:not(.flipped)>.back{position:absolute;inset:0;overflow:hidden}.fx.flipped>.front{position:absolute;inset:0}.fx>.back{min-height:470px}
+:root[data-base="fruit"] svg [stroke="var(--line)"]{stroke-opacity:.25}
+:root[data-base="fruit"] .ratio{border:0!important}:root[data-base="fruit"] .impbox textarea{border:2px solid var(--line)!important}
+:root[data-base="fruit"] .dock-in.pair{grid-template-columns:1fr 1fr}
+:root[data-base="fruit"] .log-head b{font-size:20px}:root[data-base="fruit"] :is(.log-head b,.bar h1,.coach h3)::first-letter{text-transform:uppercase!important}.log-head b{display:inline-block}
+:root[data-base="fruit"] [aria-label="Bean options"]{gap:0}:root[data-base="fruit"] [aria-label="Bean options"] .btn{background:none;color:var(--ink);border:0;border-top:2px solid var(--line);padding:15px 0!important}:root[data-base="fruit"] [aria-label="Bean options"] .btn:first-child{border-top:0}:root[data-base="fruit"] [aria-label="Bean options"] .danger{color:var(--danger)}
+:root[data-base="fruit"] .flash li b:first-child{text-align:left}:root[data-base="fruit"] .flash li{grid-template-columns:auto 20px 1fr}
+.preview .ntiles{display:flex;overflow-x:auto;scrollbar-width:none}.preview .nt{flex:1 0 86px;width:auto}
 </style>
 
 </head>
@@ -703,7 +819,7 @@ function methodExtras(b, g){
     <div class="two">${xField(g, "hours", "Steep", "16", "h", 3)}${xField(g, "dilute", "Dilute with", "optional", "g")}</div>
     <div class="field"><span class="glabel">Steeped in</span>${SEGX(g, "where", [["fridge","Fridge"],["room","Room temp"]], "fridge")}</div>`;
   if (f === "ap") return "";
-  return `<div class="sub">Pour schedule${g.method ? " · " + esc(g.method) : ""}</div>
+  return `<div class="sub">Pour schedule${g.method ? DOT() + esc(g.method) : ""}</div>
     <div class="two">${xText(g, "dripper", "Dripper & size", "e.g. V60 02 ceramic")}${xText(g, "filterT", "Filter paper", "e.g. Cafec Abaca")}</div>
     <div class="field"><span class="glabel">Filter rinse</span>${SEGX(g, "rinse", [["hot","Hot rinse"],["none","No rinse"]], "hot")}</div>
     <div class="two">${xField(g, "bloomW", "Bloom water", "45", "g")}${xField(g, "bloomT", "Bloom time", "40", "s", 3)}</div>
@@ -731,10 +847,10 @@ function xSummary(b, g){
   if (x.stirs) out.push(x.stirs + " stirs");
   if (x.force) out.push(x.force + " plunge");
   if (g.target) out.push("aimed 1:" + g.target);
-  return out.join(" · ");
+  return out.join(DOT());
 }
 const METHODS = ["V60","Kalita Wave","Chemex","AeroPress","Origami","Cold Brew","Other"];
-const L = {name:40, brand:40, origin:40, flavour:60, process:30, grams:5, grinder:40, machine:40, grind:12, num:6, temp:5, comments:600};
+const L = {name:40, brand:40, origin:40, flavour:140, process:30, grams:5, grinder:40, machine:40, grind:12, num:6, temp:5, comments:600};
 const MODE_WORD = {pour:["pour","pours","Pour over"], espresso:["shot","shots","Espresso"], aeropress:["brew","brews","AeroPress"]};
 const MODES = ["espresso","pour","aeropress"];
 const mw = b => MODE_WORD[(b && b.mode) || "pour"];
@@ -850,8 +966,8 @@ const Store = {
   }
 };
 
-const BASES = [["gallery","Gallery","#F4F4F2","#0A0A0A"],["sage","Sage","#EEF2EC","#1F3A2B"],["slate","Slate","#EEF1F5","#1E293B"]];
-const baseOf = () => BASES.some(x => x[0] === state.settings.base) ? state.settings.base : "gallery";
+const BASES = [["fruit","Fruit","#FFB8CB","#DD1738"],["gallery","Gallery","#F4F4F2","#0A0A0A"],["sage","Sage","#EEF2EC","#1F3A2B"],["slate","Slate","#EEF1F5","#1E293B"]];
+const baseOf = () => BASES.some(x => x[0] === state.settings.skin) ? state.settings.skin : "fruit";
 const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener("change", () => applyLook());
 function applyLook(){
@@ -875,6 +991,7 @@ function photoURL(d){
   PHOTO_URLS.set(key, u); return u;
 }
 function cardHTML(b, opt = {}){
+  if (fruity()) return fCard(b, opt);
   const t = themeOf(b);
   const name = (b.name || "").trim(), noName = !name;
   const shown = noName ? (opt.placeholder ? "Coffee name" : "Untitled") : name;
@@ -919,6 +1036,7 @@ function beansFor(mode){
 }
 
 function vHome(){
+  if (fruity()) return fHome();
   const list = beansFor(state.mode), w = MODE_WORD[state.mode];
   const idx = Math.min(state.railIndex[state.mode] || 0, Math.max(0, list.length - 1));
   const sample = {name:"Ratnagiri Estate", brand:"Sample Roasters", origin:"Chikmagalur, India", flavour:"Peach, cocoa, jasmine", roast:"Medium", process:"Washed", roastDate:"2026-10-02", grams:"250", rating:4, theme:"harbour", mode:state.mode, logs:[{},{}]};
@@ -965,7 +1083,9 @@ function logCells(b, g){
 function vDetail(){
   const b = getBean(state.params.id);
   if (!b) { state.screen = "home"; return vHome(); }
-  const w = MODE_WORD[b.mode || "pour"], logs = (b.logs || []).map((g, i) => ({g, i})).reverse();
+  const logs = b.logs || [], w = MODE_WORD[b.mode || "pour"];
+  const dock = `<div style="height:20px"></div><div class="dock"><div class="dock-in ${logs.length ? "pair" : ""}"><button class="btn" data-act="new-log">Log a ${w[0]}</button>${logs.length ? `<button class="btn ghost" data-act="repeat-log">Same as last</button>` : ""}</div></div>`;
+  if (fruity()) return fDetail(b) + dock;
   return bar(iconBtn("go", "back", "Back", 'data-to="home"'), b.name || "Beans", iconBtn("menu", "more", "Bean options")) + `
   <div class="glow" style="--g1:${themeOf(b).paper};--g2:${themeOf(b).label}" aria-hidden="true"></div>
   <div class="detail-card" data-act="flip" role="button" tabindex="0" aria-label="Flip the bag to see its details">${cardHTML(b)}</div>
@@ -974,22 +1094,27 @@ function vDetail(){
   ${coachHTML(b)}
   ${specialHTML(b)}
   ${beanInfoHTML(b)}
-  <div class="sec-h">${w[1][0].toUpperCase()+w[1].slice(1)} <small>${logs.length ? "Newest first" : ""}</small></div>
+  ${logsHTML(b)}` + dock;
+}
+
+function logsHTML(b){
+  const w = MODE_WORD[b.mode || "pour"], logs = (b.logs || []).map((g, i) => ({g, i})).reverse();
+  return `<div class="sec-h">${w[1][0].toUpperCase()+w[1].slice(1)} <small>${logs.length ? "Newest first" : ""}</small></div>
   ${logs.length > 1 ? `<div class="tline" aria-label="Your brews over time">${(b.logs || []).map((g, i) => { const sc = score(g); return `<button data-act="tl" data-i="${i}" style="--s:${sc ? sc / 10 : 0}" aria-label="Brew ${i + 1}${sc ? ", " + sc + " out of 10" : ""}"><i></i></button>`; }).join("")}</div>` : ""}
   <div class="logs">${logs.length ? logs.map(({g, i}) => `
     <button class="log" data-act="edit-log" data-i="${i}">
-      <div class="log-head"><b>${w[0]} ${i+1}</b>${serveTag(b, g)}<span>${esc([fmtLong(g.date), b.mode==="espresso" ? g.machine : b.mode==="aeropress" ? [g.filter ? g.filter + " filter" : "", g.grind].filter(Boolean).join(", ") : g.method, g.grinder, g.serve === "iced" && g.ice ? g.ice + " g ice" : ""].filter(Boolean).join(" · "))}</span><em>${g.rating ? "★".repeat(g.rating) : "›"}</em></div>
+      <div class="log-head"><b>${w[0]} ${i+1}</b>${serveTag(b, g)}<span>${esc([fmtLong(g.date), b.mode==="espresso" ? g.machine : b.mode==="aeropress" ? [g.filter ? g.filter + " filter" : "", g.grind].filter(Boolean).join(", ") : g.method, g.grinder, g.serve === "iced" && g.ice ? g.ice + " g ice" : ""].filter(Boolean).join(DOT()))}</span><em>${g.rating ? (fruity() ? g.rating + "/5" : "★".repeat(g.rating)) : fruity() ? "Edit" : "›"}</em></div>
       <div class="log-grid">${logCells(b, g).map(([v, k]) => `<div><strong>${esc(v)}</strong><small>${k}</small></div>`).join("")}</div>
       ${g.sens ? `<div class="log-r">${radarSVG([{sens:g.sens}], 92, false)}<div><b>${g.sens.overall ? g.sens.overall + "/10" : "—"}</b><small>Overall</small>${(g.tags || []).length ? `<span>${esc(g.tags.join(", "))}</span>` : ""}</div></div>` : (g.tags || []).length ? `<div class="log-x">${esc(g.tags.join(", "))}</div>` : ""}
       ${xSummary(b, g) ? `<div class="log-x">${esc(xSummary(b, g))}</div>` : ""}
       ${g.recipe ? `<div class="log-x">Recipe: ${esc(g.recipe)}</div>` : ""}
       ${g.comments ? `<div class="log-note">${esc(g.comments)}</div>` : ""}
     </button>`).join("") : `<div class="none">No ${w[1]} logged yet. Log your first ${w[0]} to start dialing in this bag.</div>`}
-  </div>
-  <div class="dock"><div class="dock-in ${logs.length ? "pair" : ""}"><button class="btn" data-act="new-log">Log a ${w[0]}</button>${logs.length ? `<button class="btn ghost" data-act="repeat-log">Same as last</button>` : ""}</div></div>`;
+  </div>`;
 }
-
 function starsInput(act, val, cls = ""){
+  if (fruity()) { const b = state.params.id && getBean(state.params.id), d = b ? fruitOf(b).d : "Bean";
+    return `<div class="stars-in ${cls}" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(i => `<button data-act="${act}" data-v="${i}" class="${i <= (val||0) ? "" : "off"}" role="radio" aria-checked="${i === val}" aria-label="${i} out of 5">${svgOf(d, "fart")}</button>`).join("")}</div>`; }
   return `<div class="stars-in ${cls}" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(i =>
     `<button data-act="${act}" data-v="${i}" class="${i <= (val||0) ? "" : "off"}" role="radio" aria-checked="${i === val}" aria-label="${i} star${i>1?"s":""}">★</button>`).join("")}</div>`;
 }
@@ -1025,22 +1150,22 @@ function textField(k, label, ph, max, val, extra = {}){
 
 function vBeanForm(){
   const d = state.draft, editing = !!state.params.editing;
-  return bar(iconBtn("go", "back", "Back to look", 'data-to="bean-theme"'), editing ? "Edit beans" : "Add beans", "") + `
+  return bar(fruity() ? iconBtn("go", "close", "Cancel", `data-to="${editing ? "detail" : "home"}"`) : iconBtn("go", "back", "Back to look", 'data-to="bean-theme"'), editing ? "Edit beans" : "Add beans", "") + `
   <div class="preview-sticky"><div class="preview" id="preview">${cardHTML(d, {placeholder:true})}</div></div>
   <div class="fields">
     ${scanHTML()}
     <div class="field photobox">
-      ${d.photo ? `<span class="glabel">Card cover</span><div class="seg"><button data-act="cover" data-v="photo" class="${d.cover !== "art" ? "on" : ""}">Bag photo</button><button data-act="cover" data-v="art" class="${d.cover === "art" ? "on" : ""}">Label design</button></div>
-        <div class="photo-acts"><button data-act="photo-pick">Change photo</button><button data-act="photo-match">Match colours to photo</button><button data-act="photo-del">Remove photo</button></div>`
-      : `<button class="linkrow" data-act="photo-pick"><span>${NAVI.camera}Add a bag photo as the card cover</span><span aria-hidden="true">›</span></button>`}
+      ${d.photo ? `<span class="glabel">${fruity() ? "Bag photo, on the back of the card" : "Card cover"}</span><div class="seg" ${fruity() ? "hidden" : ""}><button data-act="cover" data-v="photo" class="${d.cover !== "art" ? "on" : ""}">Bag photo</button><button data-act="cover" data-v="art" class="${d.cover === "art" ? "on" : ""}">Label design</button></div>
+        <div class="photo-acts"><button data-act="photo-pick">Change photo</button><button data-act="photo-match" ${fruity() ? "hidden" : ""}>Match colours to photo</button><button data-act="photo-del">Remove photo</button></div>`
+      : `<button class="linkrow" data-act="photo-pick"><span>${NAVI.camera}${fruity() ? "Add a bag photo to the back of the card" : "Add a bag photo as the card cover"}</span><span aria-hidden="true">›</span></button>`}
       <input type="file" id="photo-file" accept="image/*" hidden>
     </div>
-    <div class="field"><span class="glabel">Packaging on your shelf</span><div class="seg">${PACKS.map(([k, n]) => `<button data-act="pack" data-v="${k}" class="${packOf(d)===k?"on":""}" aria-pressed="${packOf(d)===k}">${n}</button>`).join("")}</div></div>
+    ${fruity() ? "" : `<div class="field"><span class="glabel">Packaging on your shelf</span><div class="seg">${PACKS.map(([k, n]) => `<button data-act="pack" data-v="${k}" class="${packOf(d)===k?"on":""}" aria-pressed="${packOf(d)===k}">${n}</button>`).join("")}</div></div>`}
     ${editing ? "" : `<div class="field"><span class="glabel">Brewing style</span><div class="seg">${MODES.map(k => [k, MODE_WORD[k][2]]).map(([k, n]) => `<button data-act="bmode" data-v="${k}" class="${(d.mode||"pour")===k?"on":""}">${n}</button>`).join("")}</div></div>`}
     ${textField("name", "Coffee name", "e.g. Kalledevarapura Estate", L.name, d.name)}
     ${textField("brand", "Roaster / brand", "e.g. Hermanos Coffee", L.brand, d.brand)}
     ${textField("origin", "Where was it grown?", "e.g. Huila, Colombia", L.origin, d.origin)}
-    ${textField("flavour", "Flavour notes", "e.g. Peach, cocoa, jasmine", L.flavour, d.flavour)}
+    ${textField("flavour", "Flavour notes", "e.g. Peach, cocoa, jasmine", L.flavour, d.flavour, fruity() ? {after:`<div class="hint">Put commas between notes. Each one gets a drawing. Tap a note at the top to make it the main picture.</div>`} : {})}
     <div class="field"><label><span>Roast level</span></label>
       <div class="chips" id="roasts">${ROASTS.map(r => `<button class="chip ${d.roast===r?"on":""}" data-act="roast" data-v="${r}" aria-pressed="${d.roast===r}">${r}</button>`).join("")}</div></div>
     ${textField("process", "How was it processed?", "e.g. Washed", L.process, d.process, {after:`<div class="chips">${PROCESSES.map(p => `<button class="chip sm" data-act="process" data-v="${p}">${p}</button>`).join("")}</div>`})}
@@ -1116,15 +1241,15 @@ function vSettings(){
   const st = state.storage === "synced" ? ["ok", "Synced to your Claude account. Your beans show up on any device where you open this page."]
            : state.storage === "loading" ? ["", "Connecting…"]
            : ["", "Saved on this device only. Export a backup now and then so you don't lose anything."];
-  return bar("", "Settings", iconBtn("go", "close", "Close", 'data-to="home"')) + `
+  return bar("", "Settings", iconBtn("go", "close", "Close", `data-to="${HUB()}"`)) + `
   <div class="set-h">Temperature unit</div><p class="set-p">Used for water temperature</p>
   <div class="seg"><button data-act="unit" data-v="C" class="${s.tempUnit==="C"?"on":""}">Celsius °C</button><button data-act="unit" data-v="F" class="${s.tempUnit==="F"?"on":""}">Fahrenheit °F</button></div>
-  <div class="set-h">App colour</div><p class="set-p">The background and buttons around your bags</p>
+  <div class="set-h">Look</div><p class="set-p">Fruit draws each coffee from its tasting notes. The others are the earlier design with your bags on a shelf.</p>
   <div class="bases">${BASES.map(([k, n, bg, fg]) => `<button data-act="base" data-v="${k}" class="${baseOf() === k ? "on" : ""}" aria-pressed="${baseOf() === k}"><i style="background:${bg}"><b style="background:${fg}"></b></i><span>${n}</span></button>`).join("")}</div>
   <div class="set-h">Appearance</div><p class="set-p">Light, dark or follow your phone</p>
   <div class="seg">${[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k, n]) => `<button data-act="look" data-v="${k}" class="${s.look===k?"on":""}">${n}</button>`).join("")}</div>
   <div class="set-h">Your shelf</div>
-  <button class="linkrow" data-act="match-all" style="margin-bottom:10px"><span>${NAVI.camera}Match every card to its bag photo</span><span aria-hidden="true">›</span></button>
+  ${fruity() ? "" : `<button class="linkrow" data-act="match-all" style="margin-bottom:10px"><span>${NAVI.camera}Match every card to its bag photo</span><span aria-hidden="true">›</span></button>`}
   <div class="stats"><div><b>${all.length}</b><small>Bags</small></div><div><b>${all.filter(b => !b.finished).length}</b><small>Open</small></div><div><b>${logs}</b><small>Brews logged</small></div></div>
   <div class="set-h">Account & sync</div>
   ${cloudHTML()}
@@ -1179,15 +1304,16 @@ function vOverlay(){
       <h3>Share these beans</h3>
       ${o.src ? `<img src="${o.src}" alt="Card image for ${esc(o.name)}">` : `<p>Drawing your card…</p>`}
       ${o.canSave ? `<button class="btn" data-act="save-image" ${o.src ? "" : "disabled"}>Save or share image</button>` : `<p>Press and hold the image to save or share it.</p>`}
+      ${fruity() && coachFresh(getBean(state.params.id) || {}) ? `<button class="btn ghost" data-act="share-recipe-card">Share the recipe instead</button>` : ""}
       <button class="btn ghost" data-act="dismiss-btn">Close</button></div></div>`;
   return "";
 }
 
 /* ================= render ================= */
-const VIEWS = {journal:vJournal, compare:vCompare, analytics:vAnalytics, calc:vCalc, recipes:vRecipes, recipe:vRecipe, timer:vTimer, home:vHome, detail:vDetail, "bean-theme":vTheme, "bean-form":vBeanForm, added:vAdded, "log-form":vLog, settings:vSettings};
+const VIEWS = {journal:vJournal, compare:vCompare, analytics:vAnalytics, tools:vTools, calc:vCalc, recipes:vRecipes, recipe:vRecipe, timer:vTimer, home:vHome, detail:vDetail, "bean-theme":vTheme, "bean-form":vBeanForm, added:vAdded, "log-form":vLog, settings:vSettings};
 let lastScreen = null;
 // screen pairs that count as "going back", so the page slides the other way
-const BACKS = new Set(["detail>home","log-form>detail","recipes>home","recipes>detail","recipe>recipes","timer>recipe","journal>home","compare>journal","analytics>home","calc>home","settings>home","bean-form>home","bean-form>detail","theme>bean-form"]);
+const BACKS = new Set(["detail>home","log-form>detail","recipes>home","recipes>detail","recipe>recipes","timer>recipe","journal>home","compare>journal","analytics>home","analytics>tools","calc>tools","settings>tools","recipes>tools","tools>home","calc>home","settings>home","bean-form>home","bean-form>detail","theme>bean-form"]);
 function railFx(){
   const rail = document.getElementById("rail"); if (!rail) return;
   const mid = rail.scrollLeft + rail.clientWidth / 2;
@@ -1225,7 +1351,10 @@ function morphEl(o, n){
 }
 let lastHTML = "", lastLayer = "", enterT;
 function render(){
-  const app = document.getElementById("app");
+  const app = document.getElementById("app"); leadMemo = null;
+  const rs = document.documentElement.style, fb = fruity() && ["detail","log-form","recipe","recipes","timer","added"].includes(state.screen) && state.params.id ? getBean(state.params.id) : null, fc = fb ? fruitOf(fb).c : null;
+  ["--fb","--fi","--fw"].forEach((k, i) => fc ? rs.setProperty(k, fc[i]) : rs.removeProperty(k));
+  if (fruity() && ["detail","timer"].includes(state.screen)) rs.setProperty("--barc", fc ? fc[0] : "var(--fb)"); else rs.removeProperty("--barc");
   const html = (VIEWS[state.screen] || vHome)(), layer = vOverlay();
   if (html === lastHTML && layer === lastLayer && state.screen === lastScreen) return;
   if (state.screen !== lastScreen) app.innerHTML = html;
@@ -1250,7 +1379,7 @@ function render(){
   }
 }
 function softRender(){
-  if (["home","detail","settings","added"].includes(state.screen)) {
+  if (["home","detail","settings","added","tools"].includes(state.screen)) {
     if (state.overlay && state.overlay.type === "share") return;
     render();
   }
@@ -1274,7 +1403,7 @@ function toast(msg){
 }
 function confetti(b){
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const t = themeOf(b), cols = [t.label, t.band, t.paper, "#E2A25C", "#F5EFE6"];
+  const t = themeOf(b), cols = fruity() ? fruitOf(b).notes.map(n => COL[drawOf(n)][0]).concat(fruitOf(b).c) : [t.label, t.band, t.paper, "#E2A25C", "#F5EFE6"];
   const box = document.createElement("div"); box.className = "confetti";
   for (let i = 0; i < 70; i++) {
     const p = document.createElement("i");
@@ -1364,7 +1493,7 @@ const actions = {
     const n = state.beans.length;
     state.draft = {id:null, mode:state.mode, name:"", brand:"", origin:"", flavour:"", roast:"", process:"", roastDate:"", grams:"", rating:0,
       theme: THEMES[n % THEMES.length].id, custom:{label:"#7A4B2A", paper:"#EFE6D8", band:"#E8C9A0"}, labelStyle:"block", labelFont:"condensed", logs:[]};
-    go("bean-theme", {editing:false});
+    go(fruity() ? "bean-form" : "bean-theme", {editing:false});
   },
   "close-flow"(){ state.draft = null; go(state.params.id && state.screen !== "bean-theme" ? "detail" : "home"); },
   theme(el){ state.draft.theme = el.dataset.v; const y = window.scrollY; render(); window.scrollTo(0, y); },
@@ -1461,7 +1590,7 @@ const actions = {
   "edit-bean"(){
     const b = getBean(state.params.id);
     state.draft = {...clone(b), custom: b.custom || {label:"#7A4B2A", paper:"#EFE6D8", band:"#E8C9A0"}};
-    go("bean-theme", {editing:true});
+    go(fruity() ? "bean-form" : "bean-theme", {editing:true});
   },
   finish(){ const b = clone(getBean(state.params.id)); b.finished = !b.finished; Store.saveBean(b); state.overlay = null; render(); toast(b.finished ? "Marked as finished" : "Back on the open shelf"); },
   "ask-remove"(){ state.overlay = {type:"confirm", title:"Remove these beans?", text:"Every logged brew for this bag will be removed too.", ok:"Remove", act:"remove"}; render(); },
@@ -1485,7 +1614,7 @@ const actions = {
 
 
 Object.assign(actions, {
-  base(el){ state.settings.base = el.dataset.v; Store.saveSettings(); applyLook(); render(); },
+  base(el){ state.settings.skin = el.dataset.v; fitMemo.clear(); Store.saveSettings(); applyLook(); render(); },
   cover(el){ state.draft.cover = el.dataset.v; refreshForm(); },
   pack(el){ state.draft.pack = el.dataset.v; refreshForm(); },
   "photo-pick"(){ const i = document.getElementById("photo-file"); if (i) i.click(); },
@@ -1558,7 +1687,7 @@ function coachHTML(b){
       <div class="coach-spec">${esc(recMeta(r))}${r.grind ? " · grind " + esc(r.grind) : ""}</div>
       ${doseHTML(r, "coach-dose")}
       ${pourHTML(r)}
-      <button class="btn" data-act="coach-brew">Brew it</button>
+      <button class="btn" data-act="coach-brew">${fruity() ? "Start brewing" : "Brew it"}</button>
       <div class="coach-links"><button data-act="coach-log">Just log it</button><button data-act="coach-open">See steps</button><button data-act="coach-get">Ask again</button></div></div>`; }
   return `<div class="coach"><h3>Before your next ${w}</h3><p class="why">The coach reads your last brews (amounts, grind, taste notes and ratings) and suggests 1 or 2 changes to try next.</p>
     <button class="btn ghost" data-act="coach-get">Get tips for my next ${w}</button>
@@ -1591,23 +1720,25 @@ function quickLog(b0, rec){
 function vQuick(o){
   const b = getBean(o.id), g = b && (b.logs || []).find(x => x.id === o.logId); if (!g) return "";
   const w = MODE_WORD[b.mode || "pour"][0], esp = b.mode === "espresso";
-  const line = [g.dose && (esp ? g.yield : g.water) ? `${g.dose} g → ${esp ? g.yield : g.water} g` : "", g.tempC != null ? tempTxt(g.tempC) : "", g.serve === "iced" ? "Iced" : "", g.grinder, esp ? g.machine : g.method].filter(Boolean).join(" · ");
+  const line = [g.dose && (esp ? g.yield : g.water) ? `${g.dose} g → ${esp ? g.yield : g.water} g` : "", g.tempC != null ? tempTxt(g.tempC) : "", g.serve === "iced" ? "Iced" : "", g.grinder, esp ? g.machine : g.method].filter(Boolean).join(DOT());
   const all = FLAVOURS.concat(o.tags.filter(t => !FLAVOURS.includes(t)));
   return `<div class="scrim" data-act="q-done" data-bg="1"><div class="sheet quick" role="dialog" aria-label="Brew logged">
     <h3>${w[0].toUpperCase() + w.slice(1)} logged</h3><p>${esc(line)}</p>
-    ${b.mode === "pour" && (g.stages || []).length ? pourHTML({mode:"pour", water:g.water, bloomWater:(g.x || {}).bloomW, pours:g.stages.map(z => ({water:z.w, at:z.t}))}) : ""}
+    ${b.mode === "pour" && (g.stages || []).length ? pourHTML({mode:"pour", water:g.water, bloomWater:(g.x || {}).bloomW, pours:g.stages.map(z => ({water:z.w, at:z.t}))}, 1) : ""}
     <div class="${esp ? "two" : ""}"><div class="field"><label for="q-grind"><span>Grind you used</span></label><div class="inrow"><input id="q-grind" data-quick="grind" maxlength="24" value="${esc(o.grind)}" placeholder="e.g. 24 clicks" autocomplete="off"></div>${o.recGrind ? `<div class="hint">Recipe says ${esc(o.recGrind)}</div>` : ""}</div>
     ${esp ? `<div class="field"><label for="q-time"><span>Shot time</span></label><div class="inrow"><input id="q-time" data-quick="time" inputmode="numeric" maxlength="3" value="${esc(o.time)}" autocomplete="off"><span class="suf">s</span></div></div>` : ""}</div>
     <div class="field"><span class="glabel">How was it?</span>${starsInput("q-rate", o.rating, "sm")}</div>
     <div class="field"><span class="glabel">What did you taste?</span><div class="chips">${all.map(t => `<button class="chip sm ${o.tags.includes(t) ? "on" : ""}" data-act="q-tag" data-v="${esc(t)}" aria-pressed="${o.tags.includes(t)}">${esc(t)}</button>`).join("")}</div>
       <div class="inrow tagadd"><input id="q-new" list="notes-list" maxlength="24" placeholder="Something else, e.g. honey" autocomplete="off"><button class="chip sm" data-act="q-add">Add</button></div>
       <datalist id="notes-list">${NOTE_NAMES.map(n => `<option value="${n}">`).join("")}</datalist></div>
+    <details class="more" ${fruity() ? "open" : ""}><summary>Taste sliders (optional)</summary><div class="sens">${SENS.map(([k, n]) => { const v = +((o.sens || {})[k]) || 0; return `<label class="sl"><span>${n}</span><b id="qv-${k}">${v ? v + "/10" : "—"}</b><input type="range" min="0" max="10" step="1" value="${v}" data-qsens="${k}" aria-label="${n}"></label>`; }).join("")}</div></details>
     <button class="btn" data-act="q-done">Done</button>
     <div class="coach-links"><button data-act="q-edit">Edit all details</button><button data-act="q-undo">Undo this log</button></div></div></div>`;
 }
 function quickSave(o){
   const b = clone(getBean(o.id)), g = b && (b.logs || []).find(x => x.id === o.logId); if (!g) return null;
   qAddTyped(o);
+  const sens = Object.fromEntries(Object.entries(o.sens || {}).filter(([, v]) => v)); if (Object.keys(sens).length) g.sens = sens;
   g.rating = o.rating; g.grind = o.grind.trim(); if (o.tags.length) g.tags = o.tags.slice(0, 12); if (b.mode === "espresso" && o.time !== "") g.time = +o.time || 0;
   Store.saveBean(b); return b;
 }
@@ -1695,7 +1826,7 @@ function vMatch(o){
   const near = state.beans.filter(x => x.id !== b.id && !same(x) && x.flavour).map(x => ({x, m: tasteMatch(findNotes(x.flavour), got)})).filter(z => z.m && z.m.pct >= Math.max(60, m.pct + 10)).sort((p, q) => q.m.pct - p.m.pct)[0];
   return `<div class="scrim center" data-act="dismiss"><div class="sheet flash" role="dialog" aria-label="Taste match" style="${cardVars(themeOf(b))}">
     <small>${esc(b.name || "This coffee")}</small>
-    <div class="fl-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="on" pathLength="100" style="--to:${100 - m.pct}"/></svg><b>${m.pct}%</b></div>
+    ${fruity() ? `<b class="fbig tm-pct">${m.pct}%</b><div class="ftm"><i style="width:${m.pct}%"></i></div>` : `<div class="fl-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="on" pathLength="100" style="--to:${100 - m.pct}"/></svg><b>${m.pct}%</b></div>`}
     <h3>${title}</h3>
     <ul>${m.pairs.map(p => `<li><b>${esc(cap(p.x.n))}</b><i aria-hidden="true">${p.s[0] === 1 ? "=" : "≈"}</i><b>${esc(cap(p.y.n))}</b><span>${esc(p.s[1])}</span></li>`).join("")}</ul>
     <p>Bag's note on the left, yours on the right.</p>
@@ -1735,8 +1866,8 @@ const Special = {
 function specialHTML(b){
   const sp = b.special; if (!sp || sp.state !== "new" || !sp.recipe || sp.recipe.mode !== (b.mode || "pour") || b.finished) return "";
   const r = sp.recipe, p = pourPlan(r);
-  return `<div class="special" style="${cardVars(themeOf(b))}"><small>Special find${p ? " · " + pourLabel(p.n) : ""}</small><h3>${esc(r.name)}</h3>
-    ${r.why ? `<p>${esc(r.why)}</p>` : ""}<div class="sp-m">${esc(recMeta(r))}</div>${pourHTML(r)}
+  return `<div class="special" style="${cardVars(themeOf(b))}"><small>${fruity() ? "Something odd to try" : "Special find" + (p ? DOT() + pourLabel(p.n) : "")}</small><h3>${esc(r.name)}</h3>
+    ${r.why ? `<p>${esc(r.why)}</p>` : ""}<div class="sp-m">${esc(recMeta(r))}</div>${pourHTML(r, 1)}
     <div class="sp-src">${sp.web ? (r.sources && r.sources.length ? "Found on: " + esc(r.sources.map(x => x.title).join(", ")) : "From a web search") : "From the AI's own knowledge; web search wasn't available"}</div>
     <div class="sp-b"><button data-act="sp-yes">Try it</button><button data-act="sp-no">Not for me</button></div></div>`;
 }
@@ -1794,26 +1925,26 @@ function journalList(){
   const rows = journalRows();
   if (!rows.length) return `<div class="none">${allBrews().length ? "No brews match. Try clearing the search." : "No brews logged yet."}</div>`;
   return rows.map(({b, g, i, key}) => { const sc = score(g), on = J.pick.includes(key), out = b.mode === "espresso" ? g.yield : g.water;
-    return `<div class="jrow"><button class="jmain" data-act="j-open" data-id="${esc(b.id)}" data-i="${i}"><b>${esc(b.name || "Beans")}</b><span>${esc([MODE_WORD[b.mode || "pour"][2] + (g.method && b.mode === "pour" ? " · " + g.method : ""), fmtLong(g.date)].join(" · "))}</span>
-      <small>${esc([g.dose && out ? `${g.dose} g / ${out} g (${ratioOf(g.dose, out)})` : "", g.tempC != null ? tempTxt(g.tempC) : "", g.time ? timeTxt(g.time) : g.steep ? timeTxt(g.steep) + " steep" : ""].filter(Boolean).join(" · "))}</small></button>
+    return `<div class="jrow">${fruity() ? `<span class="jsq" style="${fvars(fruitOf(b).c)}">${svgOf(fruitOf(b).d)}</span>` : ""}<button class="jmain" data-act="j-open" data-id="${esc(b.id)}" data-i="${i}"><b>${esc(b.name || "Beans")}</b><span>${esc([MODE_WORD[b.mode || "pour"][2] + (g.method && b.mode === "pour" ? DOT() + g.method : ""), fmtLong(g.date)].join(DOT()))}</span>
+      <small>${esc([g.dose && out ? `${g.dose} g / ${out} g (${ratioOf(g.dose, out)})` : "", g.tempC != null ? tempTxt(g.tempC) : "", g.time ? timeTxt(g.time) : g.steep ? timeTxt(g.steep) + " steep" : ""].filter(Boolean).join(DOT()))}</small></button>
       <em>${sc ? sc + "/10" : ""}</em><label class="jpick"><input type="checkbox" data-act="j-pick" data-k="${esc(key)}" ${on ? "checked" : ""}> Compare</label></div>`; }).join("");
 }
 function vJournal(){
   J.pick = J.pick.filter(k => allBrews().some(x => x.key === k));
-  return bar(iconBtn("go", "back", "Back", 'data-to="home"'), "Journal", "") + `
+  return (fruity() ? `<h1 class="fh">Journal</h1>` : bar(iconBtn("go", "back", "Back", 'data-to="home"'), "Journal", "")) + `
   <div class="field" style="margin-top:6px"><div class="inrow"><input data-q="q" value="${esc(J.q)}" placeholder="Search bean, roaster, grinder, notes, flavours" aria-label="Search brews" autocomplete="off"></div></div>
   <div class="two"><div class="field"><div class="inrow"><select data-j="mode" aria-label="Method"><option value="">All methods</option>${MODES.map(m => `<option value="${m}" ${J.mode === m ? "selected" : ""}>${MODE_WORD[m][2]}</option>`).join("")}</select></div></div>
     <div class="field"><div class="inrow"><select data-j="sort" aria-label="Sort"><option value="new" ${J.sort==="new"?"selected":""}>Newest first</option><option value="old" ${J.sort==="old"?"selected":""}>Oldest first</option><option value="best" ${J.sort==="best"?"selected":""}>Best rated</option></select></div></div></div>
   <div id="jlist">${journalList()}</div>
   <div style="height:110px"></div>
-  ${J.pick.length ? `<div class="dock"><div class="dock-in"><button class="btn" data-act="go" data-to="compare" ${J.pick.length < 2 ? "disabled" : ""}>${J.pick.length < 2 ? "Tick one more brew to compare" : `Compare ${J.pick.length} brews`}</button></div></div>` : ""}`;
+  ${fruity() ? fNav("journal") : ""}${J.pick.length ? `<div class="dock up"><div class="dock-in"><button class="btn" data-act="go" data-to="compare" ${J.pick.length < 2 ? "disabled" : ""}>${J.pick.length < 2 ? "Tick one more brew to compare" : `Compare ${J.pick.length} brews`}</button></div></div>` : ""}`;
 }
 function vCompare(){
   const list = J.pick.map(k => allBrews().find(x => x.key === k)).filter(Boolean).slice(0, 4);
   if (list.length < 2) { state.screen = "journal"; return vJournal(); }
   const out = ({b, g}) => b.mode === "espresso" ? g.yield : g.water;
   const rows = [
-    ["Bean", x => x.b.name || "—"], ["Method", x => MODE_WORD[x.b.mode || "pour"][2] + (x.g.method && x.b.mode === "pour" ? " · " + x.g.method : "")], ["Date", x => fmtLong(x.g.date) || "—"],
+    ["Bean", x => x.b.name || "—"], ["Method", x => MODE_WORD[x.b.mode || "pour"][2] + (x.g.method && x.b.mode === "pour" ? DOT() + x.g.method : "")], ["Date", x => fmtLong(x.g.date) || "—"],
     ["Dose", x => x.g.dose ? x.g.dose + " g" : "—"], ["Water / yield", x => out(x) ? out(x) + " g" : "—"], ["Ratio", x => ratioOf(x.g.dose, out(x))],
     ["Temp", x => tempTxt(x.g.tempC)], ["Time", x => x.g.time ? timeTxt(x.g.time) : x.g.steep ? timeTxt(x.g.steep) + " steep" : "—"],
     ["Grind", x => x.g.grind || "—"], ["Grinder", x => x.g.grinder || "—"], ["Details", x => xSummary(x.b, x.g) || "—"],
@@ -1822,7 +1953,7 @@ function vCompare(){
   const hasSens = list.some(x => x.g.sens);
   return bar(iconBtn("go", "back", "Back", 'data-to="journal"'), "Compare", "") + `
   ${hasSens ? `<div class="radar-big">${radarSVG(list.map(x => ({sens: x.g.sens})), 300, true)}</div>` : `<p class="why">Rate the taste profile on these brews to see their radar charts overlaid.</p>`}
-  <div class="legend">${list.map((x, j) => `<span><i style="background:${SERIES[j]}"></i>${esc(x.b.name || "Beans")} · ${esc(fmtLong(x.g.date))}</span>`).join("")}</div>
+  <div class="legend">${list.map((x, j) => `<span><i style="background:${SERIES[j]}"></i>${esc(x.b.name || "Beans")}${DOT()}${esc(fmtLong(x.g.date))}</span>`).join("")}</div>
   <div class="hint">Rows that differ are highlighted.</div>
   <div class="cmpwrap"><table class="cmp"><tbody>${rows.map(([n, f]) => { const vals = list.map(f), diff = new Set(vals).size > 1;
     return `<tr class="${diff ? "diff" : ""}"><th>${n}</th>${vals.map((v, j) => `<td>${j === 0 ? "" : ""}${esc(v)}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>
@@ -1869,9 +2000,9 @@ function vAnalytics(){
       ${pts.map(([x, y]) => `<circle cx="${px(x).toFixed(1)}" cy="${py(y).toFixed(1)}" r="5" fill="var(--accent)" fill-opacity=".75"/>`).join("")}</svg>`;
   }
   const sel = (k, opts) => `<div class="field"><div class="inrow"><select data-an="${k}" aria-label="${k}">${opts.map(([v, n]) => `<option value="${esc(v)}" ${AN[k] === v ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div></div>`;
-  return bar(iconBtn("go", "back", "Back", 'data-to="home"'), "Analytics", "") + `
+  return bar(iconBtn("go", "back", "Back", `data-to="${HUB()}"`), "Analytics", "") + `
   <div class="two">${sel("period", [["all","All time"],["30","Last 30 days"],["90","Last 90 days"],["365","Last year"]])}${sel("mode", [["", "All methods"]].concat(MODES.map(m => [m, MODE_WORD[m][2]])))}</div>
-  ${sel("bean", [["", "All beans"]].concat(state.beans.map(b => [b.id, (b.name || "Beans") + " · " + MODE_WORD[b.mode || "pour"][2]])))}
+  ${sel("bean", [["", "All beans"]].concat(state.beans.map(b => [b.id, (b.name || "Beans") + DOT() + MODE_WORD[b.mode || "pour"][2]])))}
   <div class="stats"><div><b>${rows.length}</b><small>Brews</small></div><div><b>${grams}<span style="font-size:14px"> g</span></b><small>Coffee brewed</small></div><div><b>${avg ?? "—"}</b><small>Avg score /10</small></div></div>
   <div class="sec-h">Brews per month</div>${bars}
   <div class="sec-h">Most-used methods</div>${mlist.length ? `<div class="hbars">${mlist.map(([k, n]) => `<div><span>${esc(k)}</span><i style="width:${Math.round(n / mmax * 100)}%"></i><b>${n}</b></div>`).join("")}</div>` : `<div class="none">No brews in this filter.</div>`}
@@ -1904,6 +2035,246 @@ Object.assign(actions, {
     } catch (e) { AIT.out = "Couldn't reach your server. Check your connection."; }
     AIT.busy = false; if (state.screen === "settings") { const y = scrollY; render(); scrollTo(0, y); }
   },
+});
+
+/* ================= Fruit look: the colour and the drawings come from the tasting notes ================= */
+const fruity = () => baseOf() === "fruit";
+const DOT = () => fruity() ? ", " : " · ", HUB = () => fruity() ? "tools" : "home";
+const P=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n,i)).join("");
+const CIT=(r,p,g)=>`<circle cx="100" cy="100" r="94" fill="${r}"/><circle cx="100" cy="100" r="84" fill="${p}"/>${P(9,a=>`<path d="M100 94C88 70 76 44 80 28C90 20 110 20 120 28C124 44 112 70 100 94Z" fill="${g}" transform="rotate(${a} 100 100)"/>`)}`;
+const ART={
+ Jasmine:`<g>${P(5,a=>`<path d="M100 100C66 78 70 14 100 6C130 14 134 78 100 100Z" fill="#fff" transform="rotate(${a} 100 100)"/><path d="M100 88V46" stroke="#cfe6d8" stroke-width="3" stroke-linecap="round" transform="rotate(${a} 100 100)"/>`)}<circle cx="100" cy="100" r="15" fill="#ffd93b"/></g>`,
+ Strawberry:`<path d="M100 192C58 172 14 122 24 78C31 46 72 42 100 56C128 42 169 46 176 78C186 122 142 172 100 192Z" fill="#dd1738"/>${[[62,84],[100,92],[138,84],[50,112],[82,120],[118,120],[150,112],[70,146],[100,152],[130,146],[100,176]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="6" fill="#ffd0a8"/>`).join("")}<path d="M100 52C84 34 62 36 42 46C56 62 70 66 80 62C82 76 90 84 100 90C110 84 118 76 120 62C130 66 144 62 158 46C138 36 116 34 100 52Z" fill="#1e7a3c"/><path d="M100 54C98 38 102 24 112 14" stroke="#1e7a3c" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+ Blueberry:[[62,118,52],[140,128,46],[108,58,46]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${["#a9b7ff","#7f92ff","#cbd4ff"][i]}"/><path transform="translate(${x+6} ${y-6}) scale(${r/52})" d="M0-20L6-7L20-6L9 4L13 18L0 10L-13 18L-9 4L-20-6L-6-7Z" fill="#1a2499"/>`).join(""),
+ Lime:CIT("#3f8f1f","#f6ffd6","#8cc63a"),Orange:CIT("#f27a00","#fff3d6","#ff9d2e"),
+ Peach:`<circle cx="100" cy="108" r="82" fill="#ff9a62"/><path d="M100 26C150 30 182 66 182 108C182 153 146 190 100 190C150 150 148 76 100 26Z" fill="#f76a4d"/><path d="M100 34C84 78 86 120 104 150" stroke="#c9432c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 32C112 4 146 0 168 12C152 36 124 42 100 32Z" fill="#2c7a3d"/>`,
+ Cherry:`<path d="M62 128C66 80 88 40 128 16C130 56 138 90 144 124" stroke="#2c7a3d" stroke-width="7" fill="none"/><path d="M128 16C150 0 178 8 188 24C170 42 144 38 128 16Z" fill="#2c7a3d"/><circle cx="58" cy="146" r="42" fill="#c70f2b"/><circle cx="144" cy="144" r="42" fill="#e5283f"/><path d="M34 138A26 26 0 0 1 52 120M120 136A26 26 0 0 1 138 118" stroke="#ffc2c2" stroke-width="7" stroke-linecap="round" fill="none"/>`,
+ Apple:`<path d="M100 56C124 34 182 42 182 102C182 152 146 192 122 190C110 189 108 184 100 184C92 184 90 189 78 190C54 192 18 152 18 102C18 42 76 34 100 56Z" fill="#62b234"/><path d="M40 98C40 78 50 66 64 62" stroke="#d9f5b8" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M100 60C98 40 102 24 110 12" stroke="#5a3418" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M110 36C124 12 150 8 168 16C156 38 132 46 110 36Z" fill="#1f6b2c"/>`,
+ Chocolate:`<g transform="rotate(-10 100 100)"><path d="M26 22H174V178H26Z" fill="#4c2211"/>${[[36,32],[104,32],[36,104],[104,104]].map(([x,y])=>`<path d="M${x} ${y}h60v64h-60z" fill="#6b3419"/><path d="M${x+10} ${y+10}h40v44h-40z" fill="#82441f"/>`).join("")}</g>`,
+ Caramel:`<path d="M100 20L178 58L100 98L22 58Z" fill="#ffc266"/><path d="M22 58L100 98V186L22 144Z" fill="#e0912b"/><path d="M178 58L100 98V186L178 144Z" fill="#b96a14"/>`,
+ Honey:`${[[62,60],[138,60],[100,126]].map(([x,y],i)=>`<path transform="translate(${x} ${y})" d="M0-42L36-21V21L0 42L-36 21V-21Z" fill="${["#ffb000","#ffc93d","#f09400"][i]}"/>`).join("")}<path d="M100 150C116 168 118 178 112 188A15 15 0 0 1 88 188C82 178 84 168 100 150Z" fill="#f09400"/>`,
+ Almond:`<path d="M104 10C154 48 174 98 152 146C138 180 72 182 54 148C30 100 54 46 104 10Z" fill="#b8692f"/><path d="M102 40C78 84 76 126 88 160M104 40C106 84 106 126 106 164M108 42C132 84 136 122 126 158" stroke="#8a4618" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ Rose:`${P(6,a=>`<circle cx="100" cy="48" r="44" fill="#ff5c86" transform="rotate(${a} 100 100)"/>`)}${P(5,a=>`<circle cx="100" cy="66" r="32" fill="#e93468" transform="rotate(${a+20} 100 100)"/>`)}<circle cx="100" cy="100" r="30" fill="#b91549"/><path d="M84 100A16 16 0 1 1 104 116A10 10 0 1 1 104 97" stroke="#ff8fac" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ Tea:`<path d="M100 190C98 150 98 120 100 92" stroke="#2c6b38" stroke-width="7" stroke-linecap="round"/><path d="M100 104C74 76 78 32 100 8C122 32 126 76 100 104Z" fill="#6bb04f"/><path d="M98 150C52 152 22 120 14 78C58 74 92 102 98 150Z" fill="#3b8a43"/><path d="M102 158C148 158 178 130 188 90C144 86 110 112 102 158Z" fill="#2c6b38"/>`,
+ Fig:`<path d="M100 8C112 42 178 72 178 126C178 166 142 192 100 192C58 192 22 166 22 126C22 72 88 42 100 8Z" fill="#5c2a78"/><path d="M100 56C112 74 156 94 156 128C156 156 132 174 100 174C68 174 44 156 44 128C44 94 88 74 100 56Z" fill="#ffe3cf"/><ellipse cx="100" cy="132" rx="38" ry="31" fill="#e2476b"/>${P(9,a=>`<circle cx="100" cy="110" r="3.5" fill="#ffe08a" transform="rotate(${a} 100 132)"/>`)}`,
+ Wine:`<path d="M48 12H152C160 76 140 112 100 112C60 112 40 76 48 12Z" fill="#fff"/><path d="M47 48H153C150 88 132 104 100 104C68 104 50 88 47 48Z" fill="#a30f3c"/><path d="M95 110H105V180H95ZM60 180H140V190H60Z" fill="#fff"/>`,
+ Spice:`${P(8,a=>`<path d="M100 96C82 72 84 32 100 8C116 32 118 72 100 96Z" fill="#8a3f14" transform="rotate(${a} 100 100)"/><ellipse cx="100" cy="52" rx="6" ry="12" fill="#ffc477" transform="rotate(${a} 100 100)"/>`)}<circle cx="100" cy="100" r="12" fill="#5e2608"/>`,
+ Cream:`<path d="M26 154C26 124 174 124 174 154C174 186 26 186 26 154Z" fill="#fff6dc"/><path d="M44 120C44 92 156 92 156 120C156 150 44 150 44 120Z" fill="#fffdf2"/><path d="M64 86C64 62 136 64 136 86C136 112 64 112 64 86Z" fill="#fff6dc"/><path d="M82 62C84 40 96 32 112 16C114 38 126 52 116 68C106 80 84 78 82 62Z" fill="#fffdf2"/>`,
+ Mint:`<path d="M100 192C36 152 22 80 100 8C178 80 164 152 100 192Z" fill="#1f9a72"/><path d="M100 184V34M100 150L66 122M100 150L134 122M100 112L70 86M100 112L130 86M100 78L82 62M100 78L118 62" stroke="#a9ecd3" stroke-width="5" stroke-linecap="round"/>`,
+ Wood:`<circle cx="100" cy="100" r="92" fill="#6a3d1c"/><circle cx="100" cy="100" r="80" fill="#e8bd83"/><circle cx="104" cy="98" r="58" fill="none" stroke="#b97f42" stroke-width="6"/><circle cx="106" cy="96" r="36" fill="none" stroke="#b97f42" stroke-width="6"/><circle cx="108" cy="95" r="14" fill="#b97f42"/>`,
+ Bean:`<g transform="rotate(28 100 100)"><ellipse cx="100" cy="100" rx="66" ry="92" fill="#4a2413"/><path d="M104 10C70 62 138 124 96 190" stroke="#c98d5f" stroke-width="9" fill="none"/></g>`,
+ Grape:`${[[60,72],[100,66],[140,72],[78,104],[120,104],[60,110],[140,112],[100,136],[78,142],[122,144],[100,172]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="25" fill="${["#6a2bb5","#8240d1","#56209a"][i%3]}"/>`).join("")}<path d="M100 50C98 34 102 20 114 8" stroke="#2f7a3a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M104 34C124 10 156 12 172 26C154 48 124 50 104 34Z" fill="#2f7a3a"/>`,
+ Mango:`<path d="M58 44C104 14 172 54 176 112C180 166 126 196 78 178C30 160 14 76 58 44Z" fill="#f2542d"/><path d="M58 44C22 76 36 156 78 178C118 190 150 176 158 150C112 158 62 118 58 44Z" fill="#ff8a1f"/><path d="M62 46C58 30 62 18 72 8" stroke="#256b34" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M68 26C92 0 128 6 142 22C122 42 90 44 68 26Z" fill="#256b34"/>`};
+const COL={Jasmine:["#0e5f4b","#fffbe0","#08402f"],Strawberry:["#ffb8cb","#4d0016","#ff93b0"],Blueberry:["#2f3fd6","#ffffff","#1a2499"],Lime:["#dcec66","#1d3308","#b2d53a"],Grape:["#dcc8ff","#2d0a5c","#bd9bf7"],Mango:["#ffd23d","#4a1c00","#ffb52b"],Orange:["#ffe3a1","#5a2500","#ffca63"],Peach:["#ffd3bd","#5a1400","#ffb698"],Cherry:["#ffd0cb","#56000e","#ffa8a0"],Apple:["#d6f3c2","#0f3a12","#aee28c"],Chocolate:["#cdbcff","#2b1209","#ae97f6"],Caramel:["#bfe3ff","#3a1d00","#93cdfa"],Honey:["#fff1a3","#4a2c00","#ffe066"],Almond:["#b8ead9","#3a1b08","#8cd9c0"],Rose:["#8f1238","#ffe9ef","#6b0a28"],Tea:["#eff5b0","#173a1c","#d6e176"],Fig:["#ffd5ea","#3c0b45","#f9aed6"],Wine:["#f3899b","#3d0011","#ea6a80"],Spice:["#ffcf6b","#3f1800","#ffb938"],Cream:["#62b9ea","#06243a","#43a6de"],Mint:["#c4f5e6","#063a2e","#92e5cd"],Wood:["#dbe9ca","#2a1b0a","#bfd8a2"],Bean:["#e7e7e7","#1d1009","#cdcdcd"]};
+// a word with its own drawing uses it; any other word uses its family's
+const DRAW_OWN = {strawberry:"Strawberry", raspberry:"Strawberry", cherry:"Cherry", "black cherry":"Cherry", plum:"Cherry", lime:"Lime", "sweet lime":"Lime", mosambi:"Lime", grape:"Grape", "white grape":"Grape", raisin:"Grape", honey:"Honey", "maple syrup":"Honey", maple:"Honey", molasses:"Honey", rose:"Rose", hibiscus:"Rose"};
+const DRAW_SUB = {berry:"Blueberry", "stone fruit":"Peach", citrus:"Orange", "tropical fruit":"Mango", "orchard fruit":"Apple", "dried fruit":"Fig", boozy:"Wine", funky:"Wine", herb:"Mint", earth:"Wood", roast:"Bean", spice:"Spice", nut:"Almond", chocolate:"Chocolate", sugar:"Caramel", creamy:"Cream", flower:"Jasmine", tea:"Tea"};
+const DRAW_FAM = ["Strawberry","Wine","Mint","Bean","Spice","Chocolate","Caramel","Jasmine"];
+const drawMemo = new Map();
+function drawOf(text){
+  const k = String(text || "").toLowerCase(); if (drawMemo.has(k)) return drawMemo.get(k);
+  const h = findNotes(k).sort((a, z) => z.n.length - a.n.length)[0], d = h ? DRAW_OWN[h.n] || DRAW_SUB[h.sub] || DRAW_FAM[h.f] : "Bean";
+  drawMemo.set(k, d); return d;
+}
+function notesOf(b){
+  let l = String(b.flavour || "").split(/[,;/|·•+&\n]|\.\s|\s(?:and|with)\s/i).map(x => x.trim().replace(/\.$/, "")).filter(Boolean);
+  if (l.length === 1) { const f = findNotes(l[0]); if (f.length > 1) l = f.map(x => x.n); }       // "peach cocoa jasmine" with no commas
+  return [...new Set(l.map(x => cap(x.slice(0, 30))))].slice(0, 8);
+}
+// the first note leads, unless another open bag on that shelf already has that picture. Tap a note in Edit to choose yourself
+function leadIn(notes, b, used){
+  const own = notes.findIndex(n => n.toLowerCase() === String(b.lead || "").toLowerCase()); if (own >= 0) return own;
+  return Math.max(0, notes.findIndex(n => !used.has(drawOf(n))));
+}
+let leadMemo = null;
+function leads(){
+  if (leadMemo) return leadMemo;
+  const m = new Map(), used = {}, names = new Map();
+  [...state.beans].sort((a, z) => (a.finished ? 1 : 0) - (z.finished ? 1 : 0) || (a.createdAt || 0) - (z.createdAt || 0)).forEach(b => {
+    const u = used[b.mode || "pour"] = used[b.mode || "pour"] || new Set(), notes = notesOf(b), nm = (b.name || "").trim().toLowerCase() + "|" + (b.flavour || "").toLowerCase();
+    const i = !b.lead && names.has(nm) ? names.get(nm) : leadIn(notes, b, u);                       // the same coffee on two shelves keeps one picture
+    if (notes[i] && !b.finished) u.add(drawOf(notes[i])); if (!names.has(nm)) names.set(nm, i); m.set(b.id, i);
+  });
+  return leadMemo = m;
+}
+const PLAIN = ["Chocolate","Almond","Mango","Caramel","Peach","Apple"];
+function fruitOf(b){
+  const notes = notesOf(b); let i;
+  if (b.id && leads().has(b.id) && getBean(b.id) === b) i = leads().get(b.id);
+  else { const u = new Set(); state.beans.forEach(x => { if (x.id !== b.id && !x.finished && (x.mode || "pour") === (b.mode || "pour")) { const n = notesOf(x)[leads().get(x.id)]; if (n) u.add(drawOf(n)); } }); i = leadIn(notes, b, u); }
+  const main = notes[i], order = main ? [main].concat(notes.filter(n => n !== main)) : [];
+  const d = main ? drawOf(main) : "Bean";
+  const h = [...String(b.id || b.name || "")].reduce((n, c) => n + c.charCodeAt(0), 0);
+  return {d, main, notes: order, c: main && d !== "Bean" ? COL[d] : COL[PLAIN[h % PLAIN.length]]};
+}
+const fvars = c => `--fb:${c[0]};--fi:${c[1]};--fw:${c[2]}`;
+const svgOf = (d, cls = "", st = "") => `<svg viewBox="0 0 200 200" aria-hidden="true"${cls ? ` class="${cls}"` : ""}${st ? ` style="${st}"` : ""}>${ART[d]}</svg>`;
+const SLOT = [[43,-15,76],[22,4,27],[1,21,24],[26,35,21],[4,49,18],[28,58,17],[48,59,17],[68,62,15]], THIN = [[56,-7,48],[46,-5,19],[29,-6,15]];
+const fpic = (f, k = 1) => `<span class="fpic">${(f.notes.length ? f.notes : ["bean"]).slice(0, k ? 8 : 3).map((n, i) => { const [x, y, w] = (k ? SLOT : THIN)[i]; return svgOf(drawOf(n), "", `left:${x}%;top:${(y * (k || 1)).toFixed(1)}%;width:${i && k ? (w * (k < 1 ? .88 : 1)).toFixed(1) : w}%;z-index:${i ? 1 : 0}`); }).join("")}</span>`;
+const noteTile = (n, x = "", act = "") => `<${act ? "button" : "span"} class="nt ${x}" style="${fvars(COL[drawOf(n)])}"${act ? ` data-act="${act}" data-v="${esc(n)}"` : ""}>${svgOf(drawOf(n))}<span>${esc(n)}</span></${act ? "button" : "span"}>`;
+
+/* names stretch to fill the line; measured once, then remembered */
+const fitMemo = new Map(); let fitEl = null;
+function fitLine(text, size, frac){
+  const max = Math.floor((Math.min(innerWidth, 480) - 36) * frac), k = text + "|" + size + "|" + max; if (fitMemo.has(k)) return fitMemo.get(k);
+  if (!fitEl) { fitEl = document.createElement("span"); fitEl.className = "fit"; fitEl.style.cssText = "position:absolute;left:0;top:-999px;visibility:hidden"; document.body.appendChild(fitEl); }
+  fitEl.textContent = text; fitEl.style.fontSize = size + "px";
+  let lo = 50, hi = 150; for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; fitEl.style.fontStretch = m + "%"; if (fitEl.offsetWidth > max) hi = m; else lo = m; }
+  fitEl.style.fontStretch = lo + "%"; const w = fitEl.offsetWidth, st = `font-size:${(w > max ? size * max / w : size).toFixed(1)}px;font-stretch:${lo.toFixed(1)}%`;
+  fitMemo.set(k, st); return st;
+}
+function nameLines(name, per = 11){
+  const w = name.split(/\s+/); let best = [name], bm = 1e9;
+  const want = Math.min(w.length, 3, Math.ceil(name.length / per)); if (want < 2) return [name];
+  const go = (i, left, acc) => { if (left === 1) { const l = acc.concat(w.slice(i).join(" ")), m = Math.max(...l.map(x => x.length)); if (m < bm) { bm = m; best = l; } return; }
+    for (let j = i + 1; j <= w.length - left + 1; j++) go(j, left - 1, acc.concat(w.slice(i, j).join(" "))); };
+  go(0, want, []); return best;
+}
+const fitName = (name, size, frac = 1, per) => { const l = nameLines((name || "Untitled").trim(), per), s = l.length > 1 ? size * .72 : size; return l.map(t => `<span class="fit" style="${fitLine(t, Math.round(s), frac)}">${esc(t)}</span>`).join(""); };
+function refit(){ fitMemo.clear(); lastHTML = ""; render(); }
+document.fonts && document.fonts.load('800 50px Anybody').then(f => { if (f.length && fruity()) refit(); }, () => {});
+let fitW = innerWidth; addEventListener("resize", () => { if (innerWidth !== fitW) { fitW = innerWidth; if (fruity()) refit(); } });
+
+/* ---------- home, tools ---------- */
+const recency = b => Math.max(b.createdAt || 0, ...(b.logs || []).map(g => g.createdAt || Date.parse(g.date || 0) || 0));
+const fNav = on => `<nav class="fnav" aria-label="Main"><div>${[["go","home","Beans"],["go","journal","Journal"],["go","tools","Tools"],["add-beans","","Add a bag"]].map(([a, to, n]) => `<button data-act="${a}" ${to ? `data-to="${to}"` : ""} class="${on === to ? "on" : ""}" ${on === to ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</div></nav>`;
+function bandHTML(b, big){
+  const f = fruitOf(b), n = f.notes, lab = b.finished ? "Finished" : big && n.length ? n.slice(0, 3).join(", ") + (n.length > 3 ? ` and ${n.length - 3} more` : "") : "";
+  return `<button class="band${big ? " big" : ""}${b.finished ? " fin" : ""}" data-act="open" data-id="${esc(b.id)}" style="${fvars(f.c)}">${fpic(f, big ? .8 : 0)}${fitName(b.name, big ? 96 : b.finished ? 34 : 54, big ? 1 : .56)}${lab ? `<small>${esc(lab)}</small>` : ""}</button>`;
+}
+function fHome(){
+  const list = beansFor(state.mode).sort((a, z) => (a.finished ? 1 : 0) - (z.finished ? 1 : 0) || recency(z) - recency(a)), w = MODE_WORD[state.mode];
+  const ex = {name:"Your first bag", flavour:"Strawberry, jasmine, honey, peach, cocoa", mode:state.mode};
+  return `<header class="ftop"><div class="ftabs" role="tablist">${MODES.map(m => `<button role="tab" data-act="mode" data-mode="${m}" class="${state.mode === m ? "on" : ""}" aria-selected="${state.mode === m}">${MODE_WORD[m][2]}</button>`).join("")}</div></header>
+  ${Cloud.status === "signedout" ? '<button class="nudge" data-act="go" data-to="settings">Sign in to back up and sync your beans</button>' : ""}
+  <div class="bands">${list.length ? list.map((b, i) => bandHTML(b, !i && !b.finished)).join("")
+    : `<button class="band big" data-act="add-beans" style="${fvars(fruitOf(ex).c)}">${fpic(fruitOf(ex), .8)}${fitName(ex.name, 96)}<small>No ${w[2] === "Pour over" ? "pour over" : w[2]} beans yet. Add a bag, and its tasting notes become the picture.</small></button>`}</div>
+  <div style="height:70px"></div>${fNav("home")}`;
+}
+function vTools(){
+  if (!fruity()) { state.screen = "home"; return vHome(); }
+  const n = weekBrews(), row = (a, t, d) => `<button ${a}><b>${t}</b>${d}</button>`;
+  return `<h1 class="fh">Tools</h1><div class="flist">
+    ${row('data-act="open-recipes"', "Recipes", "Your saved ones, new ideas, or read one from a book")}
+    ${row('data-act="calc"', "Timer and calculators", "Stopwatch with splits, ratio, temperature and weight")}
+    ${row('data-act="go" data-to="journal"', "Compare brews", "Tick 2 to 4 brews in the journal")}
+    ${row('data-act="go" data-to="analytics"', "Analytics", `${n} ${n === 1 ? "brew" : "brews"} this week. See what changes your score`)}
+    ${row('data-act="go" data-to="settings"', "Settings", "Account, sync, units, look and backup")}</div>
+  <div style="height:80px"></div>${fNav("tools")}`;
+}
+
+/* ---------- one coffee ---------- */
+const backRows = b => {
+  const days = b.roastDate ? Math.floor((Date.parse(today()) - Date.parse(b.roastDate)) / 864e5) : -1, used = (b.logs || []).reduce((n, g) => n + (num(g.dose) || 0), 0), g = num(b.grams);
+  return [["Roaster", b.brand],["Origin", b.origin],["Region", b.region],["Farm", b.farm],["Variety", b.variety],["Altitude", b.altitude],["Process", b.process],["Roast", b.roast],["Roasted", b.roastDate && fmtLong(b.roastDate)],
+    ["Roast age", days >= 0 && days + (days === 1 ? " day" : " days") + (b.rest ? (days >= +b.rest ? ", rested" : `, ready in ${+b.rest - days}`) : "")],["Rest", b.rest && b.rest + " days"],["Harvest", b.harvest],["Price", b.price],["Storage", b.storage],
+    ["Bag", g && g + " g"],["Left", g && used ? Math.max(0, Math.round(g - used)) + " g" : ""],["Used", used && Math.round(used) + " g"],["Brews", (b.logs || []).length || ""]].filter(([, v]) => v);
+};
+function fCard(b, opt = {}){
+  const f = fruitOf(b), nm = (b.name || "").trim() || (opt.placeholder ? "Coffee name" : "Untitled");
+  if (opt.placeholder) return `<div class="band" style="${fvars(f.c)}">${fpic(f, 0)}${fitName(nm, 50, .56)}</div>${f.notes.length ? `<div class="ntiles">${f.notes.map(n => noteTile(n, n === f.main ? "on" : "", "f-lead")).join("")}</div>` : ""}`;
+  const facts = [b.region || b.origin, (b.process || "").toLowerCase(), b.roast && b.roast.toLowerCase() + " roast"].filter(Boolean).join(", ");
+  const photo = b.photo && /^data:image\/(jpeg|png|webp);base64,/.test(b.photo);
+  return `<div class="bagx fx" style="${fvars(f.c)}"><div class="fside front">${fpic(f)}${fitName(nm, 104)}${facts ? `<p>${esc(cap(facts))}${b.finished ? ". Finished" : ""}</p>` : ""}</div>
+   <div class="fside back" aria-hidden="true">${photo ? `<div class="fphoto" style="background-image:url('${photoURL(b.photo)}')"></div>` : ""}<h2>${esc(nm)}</h2><dl>${backRows(b).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}${b.flavour ? `<div class="w"><dt>Notes</dt><dd>${esc(b.flavour)}</dd></div>` : ""}${b.notes ? `<div class="w"><dt>My notes</dt><dd style="white-space:pre-wrap;font-weight:500">${esc(b.notes)}</dd></div>` : ""}</dl></div></div>`;
+}
+const TS = {hide:[], id:null};
+function fTaste(b){
+  if (TS.id !== b.id) { TS.id = b.id; TS.hide = []; }
+  const l = (b.logs || []).map((g, i) => ({g, i})).filter(x => x.g.sens && Object.keys(x.g.sens).some(k => k !== "overall")).slice(-5).reverse(), w = MODE_WORD[b.mode || "pour"];
+  if (!(b.logs || []).length) return "";
+  if (!l.length) return `<section class="taste5"><h2>How your ${w[1]} tasted</h2><p>Move the taste sliders when you log a ${w[0]}. Your last 5 will be drawn over each other here.</p></section>`;
+  const ax = SENS.filter(([k]) => k !== "overall"), n = ax.length, c = 180, r = 112, at = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [c + Math.cos(a) * r * v / 10, 146 + Math.sin(a) * r * v / 10]; };
+  const pg = fn => ax.map((_, i) => fn(i) ? at(i, fn(i)).map(z => z.toFixed(1)).join() : "").filter(Boolean).join(" "), v = (x, k) => +x.g.sens[k] || 0;
+  let txt = `Log one more with the sliders to compare them.`;
+  if (l.length > 1) {
+    let d = 0, m = 0; l.forEach((x, i) => l.slice(i + 1).forEach(y => ax.forEach(([k]) => { if (v(x, k) && v(y, k)) { d += Math.abs(v(x, k) - v(y, k)); m++; } })));
+    const sp = ax.map(([k, nm]) => { const q = l.map(x => v(x, k)).filter(Boolean); return q.length > 1 ? [Math.max(...q) - Math.min(...q), nm, Math.min(...q), Math.max(...q)] : [0]; }).sort((a, z) => z[0] - a[0])[0];
+    txt = m ? `They are ${Math.round(100 - d / m / 9 * 100)}% alike. ${sp[0] ? `${sp[1]} changed the most, from ${sp[2]} to ${sp[3]}.` : "Nothing moved between them."}` : "These brews rated different things, so they can't be compared yet.";
+  }
+  return `<section class="taste5"><h2>How your last ${l.length > 1 ? l.length + " " + w[1] : w[0]} tasted</h2><p>${txt}</p>
+    <svg class="rd" viewBox="-10 0 380 292" role="img" aria-label="Taste chart, one line for each of your last ${w[1]}">${[2.5, 5, 7.5, 10].map(q => `<polygon points="${pg(() => q)}" fill="none" stroke="var(--ink)" stroke-opacity=".2"/>`).join("")}${l.map((x, i) => TS.hide.includes(x.i) ? "" : `<polygon points="${pg(k => v(x, ax[k][0]))}" fill="var(--k${i + 1})" fill-opacity="${i ? 0 : .16}" stroke="var(--k${i + 1})" stroke-width="${i ? 2.5 : 4}" stroke-linejoin="round"/>`).reverse().join("")}${ax.map(([, nm], i) => { const [x, y] = at(i, 11.2); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${Math.abs(x - c) < 9 ? "middle" : x > c ? "start" : "end"}">${nm}</text>`; }).join("")}</svg>
+    ${l.map((x, i) => `<button class="lg ${TS.hide.includes(x.i) ? "off" : ""}" data-act="f-line" data-i="${x.i}" aria-pressed="${!TS.hide.includes(x.i)}" style="--k:var(--k${i + 1})"><i></i><span>${cap(w[0])} ${x.i + 1}, ${esc(fmtLong(x.g.date))}</span><b class="fbig">${x.g.rating ? x.g.rating + "/5" : score(x.g) ? score(x.g) + "/10" : ""}</b></button>`).join("")}
+    ${l.length > 1 ? `<p class="hint">Tap one to hide or show its line.</p>` : ""}</section>`;
+}
+function fDetail(b){
+  const f = fruitOf(b), logs = b.logs || [], got = logs.flatMap(tastedIn), w = MODE_WORD[b.mode || "pour"];
+  const hit = f.notes.filter(n => findNotes(n).some(x => got.some(y => noteSim(x, y)[0] >= .85))).length;
+  return `<div class="fd"><div class="fbar">${iconBtn("go", "back", "Back", 'data-to="home"')}${iconBtn("menu", "more", "Bean options")}</div>
+  <div class="detail-card" data-act="flip" role="button" tabindex="0" aria-label="Flip the card to see its details">${cardHTML(b)}</div>
+  <div class="fx-l"><button class="fl" data-act="f-flip">Flip for details</button><button class="fl" data-act="share">Share card</button></div>
+  ${f.notes.length ? `<div class="ntiles">${f.notes.map(n => noteTile(n)).join("")}${got.length ? `<span class="nt sum" style="grid-column:span ${4 - f.notes.length % 4}"><span>You have tasted ${hit} of these ${f.notes.length}</span></span>` : ""}</div>` : `<button class="linkrow" data-act="edit-bean"><span>Add tasting notes to give this coffee its picture</span></button>`}
+  <div class="frate"><span>Coffee rating</span>${starsInput("rate-bean", b.rating)}</div>
+  ${coachHTML(b)}
+  ${specialHTML(b)}
+  ${fTaste(b)}
+  ${logsHTML(b)}</div>`;
+}
+/* poured water drawn to scale, first pour at the bottom */
+function cupHTML(r){
+  const p = pourPlan(r); if (!p) return ""; const t = p.all.reduce((n, x) => n + x.w, 0); let run = 0;
+  const px = p.n > 6 ? 300 : 320;
+  return `<ol class="cup" aria-label="${pourLabel(p.n)}">${p.all.map((x, i) => { run = Math.round((run + x.w) * 10) / 10; return `<li style="height:${Math.max(40, Math.round(x.w / t * px))}px"><span>${x.at != null ? mmss(x.at) : ""}</span><span>${x.bloom ? "Bloom" : p.n === 1 ? "One pour" : "Pour " + (i + 1)} <i>${x.w} g</i></span><b class="fbig">${run} g</b></li>`; }).join("")}</ol>`;
+}
+
+/* ---------- timer: the screen fills as you pour ---------- */
+function stepTargets(r){
+  if (r.mode === "espresso") return null; let total = 0;
+  const out = r.steps.map(x => { const t = String(x.text || "").toLowerCase(), i = t.search(/pour|bloom|pulse|add .*water|fill/); const m = i < 0 ? null : t.slice(i).match(/(\bto\s+|total\s+(?:of\s+)?)?(\d+(?:\.\d+)?)\s*(?:g|ml|grams?)\b(?!\s*(?:of\s+)?(?:ice|coffee|ground|milk))/); if (!m) return null; const v = m[1] ? +m[2] : total + +m[2]; if (v <= total) return null; total = v; return v; });
+  const w = num(r.water); return w && Math.abs(total - w) <= Math.max(3, w * .05) ? out : null;
+}
+function fLevel(t){
+  const s = t.rec.steps, tg = t.tg, cur = s[t.i], k = cur.secs ? Math.min(1, Math.max(0, 1 - t.left / cur.secs)) : t.done ? 1 : 0;
+  if (tg) { const w = Math.max(...tg.filter(Boolean)), prev = Math.max(0, ...tg.slice(0, t.i).filter(Boolean)); return tg[t.i] ? (prev + (tg[t.i] - prev) * (cur.secs ? k : 1)) / w : prev / w; }
+  const all = s.reduce((n, x) => n + (x.secs || 0), 0) || s.length, done = s.slice(0, t.i).reduce((n, x) => n + (x.secs || 0), 0); return all === s.length ? t.i / all : (done + k * (cur.secs || 0)) / all;
+}
+function fTimer(){
+  const t = state.timer, r = t.rec, s = r.steps[t.i], nxt = r.steps[t.i + 1]; if (t.tg === undefined) t.tg = stepTargets(r);
+  const top = iconBtn("go", "close", "Close timer", 'data-to="recipe"');
+  if (t.done) return `<div class="fbrew"><div class="fwater" style="transform:scaleY(1)"></div>${top}<div class="fmid"><p>${esc(r.name)} is ready</p><div class="fbig num">${fmtClock(t.elapsed)}</div><p>Taste it, then log what you got.</p></div><div class="frow"><button data-act="log-rec">Log this brew</button><button data-act="tm-reset">Start over</button></div></div>`;
+  const g = t.tg && t.tg[t.i], clock = s.secs ? fmtClock(t.left) : "Go";
+  return `<div class="fbrew"><div class="fwater" id="tm-water" style="transform:scaleY(${(fLevel(t) * .94).toFixed(3)})"></div>${top}
+    <div class="fmid"><p>${esc(s.text)}</p>${g ? `<div class="fbig num">${Math.round(g)} g</div>` : ""}<div class="fbig num${g ? " sm" : ""}" id="tm-left">${clock}</div>
+    <p style="font-weight:400">${nxt ? "Next: " + esc(nxt.text) + (nxt.secs ? ", " + fmtClock(nxt.secs) : "") : "Last step"}</p><p class="meta"><span>Step ${t.i + 1} of ${r.steps.length}</span><span>Total <b id="tm-total">${fmtClock(t.elapsed)}</b></span></p></div>
+    <div class="frow"><button data-act="tm-prev" ${t.i ? "" : "disabled"}>Back</button><button data-act="tm-toggle">${t.running ? "Pause" : t.elapsed ? "Resume" : "Start"}</button><button data-act="tm-next">${t.i >= r.steps.length - 1 ? "Finish" : "Next"}</button></div></div>`;
+}
+
+/* ---------- pictures to share ---------- */
+const artImg = d => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="660" height="660" viewBox="-10 -10 220 220">${ART[d]}</svg>`); });
+async function fCanvas(f, W, H, k, only){
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+  try { await Promise.all([document.fonts.load("800 90px Anybody"), document.fonts.load('700 40px "Familjen Grotesk"'), document.fonts.load('400 40px "Familjen Grotesk"')]); } catch {}
+  x.fillStyle = f.c[0]; x.fillRect(0, 0, W, H);
+  const l = (f.notes.length ? f.notes : ["bean"]).slice(0, only || 8), im = await Promise.all(l.map(n => artImg(drawOf(n))));
+  im.forEach((m, i) => { const [a, b, w] = SLOT[i], z = w / 100 * W * (i ? .9 : .86), e = z * .05; x.drawImage(m, a / 100 * W - e, b / 100 * W * k - e, z + 2 * e, z + 2 * e); });
+  // the name, one line at a time, stretched to the full width
+  const name = (t, y, size) => { const L = nameLines(t), s = L.length > 1 ? size * .74 : size; L.slice().reverse().forEach(q => { let z = s; x.font = `800 ${z}px Anybody, Impact, sans-serif`; let sc = (W - 120) / x.measureText(q).width; if (sc < .62) { z *= sc / .62; sc = .62; } sc = Math.min(sc, 1.6); x.save(); x.translate(60, y); x.scale(sc, 1); x.font = `800 ${z}px Anybody, Impact, sans-serif`; x.fillStyle = f.c[1]; x.fillText(q, 0, 0); x.restore(); y -= z * .9; }); return y; };
+  const text = (t, y, size, wt, max = 2) => { x.fillStyle = f.c[1]; x.font = `${wt} ${size}px "Familjen Grotesk", Arial, sans-serif`; const L = wrap(x, t, W - 120, 9) || [t]; L.slice(0, max).forEach((q, i) => { x.fillText(i === max - 1 && L.length > max ? q.replace(/,?\s*\S*$/, "") + "…" : q, 60, y + i * size * 1.25); }); return Math.min(L.length, max) * size * 1.25; };
+  return {cv, x, name, text};
+}
+async function fDrawCard(b){
+  const f = fruitOf(b), W = 1080, H = 1350, c = await fCanvas(f, W, H, .8), best = Math.max(0, ...(b.logs || []).map(g => g.rating || 0));
+  const facts = [b.brand, b.region || b.origin, (b.process || "").toLowerCase(), b.roast && b.roast.toLowerCase() + " roast"].filter(Boolean).join(", "), mine = [(b.logs || []).length && `${b.logs.length} ${MODE_WORD[b.mode || "pour"][b.logs.length === 1 ? 0 : 1]} logged`, b.rating ? `I rate it ${b.rating}/5` : best && `best cup ${best}/5`].filter(Boolean).join(", ");
+  c.name(b.name || "Coffee", 1030, 250);
+  let y = 1130; if (f.notes.length) y += c.text(f.notes.join(", "), y, 42, 700) + 14; if (facts) y += c.text(facts, y, 36, 400, 1) + 8; if (mine) c.text(cap(mine), Math.min(y, 1310), 36, 400, 1);
+  return c.cv;
+}
+async function fDrawRecipe(r){
+  const b0 = state.params.id ? getBean(state.params.id) : null, b = b0 && (b0.mode || "pour") === r.mode ? b0 : null, f = b ? fruitOf(b) : {d:"Bean", main:null, notes:[], c:COL.Mango}, W = 1080, H = 1350;
+  const c = await fCanvas(f, W, H, .8, 1), x = c.x, p = pourPlan(r), list = p ? p.all.map((z, i) => ({z, i})) : null; let run = 0;
+  const rows = (list ? list.map(({z, i}) => { run = Math.round((run + z.w) * 10) / 10; return [(z.at != null ? mmss(z.at) + "  " : "") + (z.bloom ? "Bloom" : "Pour " + (i + 1)) + " " + z.w + " g", run + " g"]; }) : r.steps.map(s => [s.text, s.secs ? fmtClock(s.secs) : ""])).slice(0, 11);
+  const rh = Math.min(62, 520 / Math.max(1, rows.length)), y0 = H - 70 - rows.length * rh, out = r.mode === "espresso" ? r.yield && r.yield + " g out" : r.water && r.water + " g water";
+  const spec = [r.dose && r.dose + " g coffee", out, r.tempC && tempTxt(r.tempC), r.method, r.grind && "grind " + r.grind].filter(Boolean).join(", ");
+  c.name(r.name, y0 - 120, 190); c.text(spec, y0 - 62, 36, 700, 1);
+  rows.forEach(([a, z], i) => { const y = y0 + i * rh; x.fillStyle = f.c[1]; x.fillRect(60, y, W - 120, 4); x.font = `600 ${Math.min(34, rh * .58)}px "Familjen Grotesk", Arial, sans-serif`; let t = a; while (x.measureText(t).width > W - 330 && t.length > 4) t = t.slice(0, -2).trimEnd() + "…"; x.fillText(t, 60, y + rh * .7); x.textAlign = "right"; x.fillText(z, W - 60, y + rh * .7); x.textAlign = "left"; });
+  x.font = '400 28px "Familjen Grotesk", Arial, sans-serif'; x.fillText("Open the link to save it in Dial-In", 60, H - 26);
+  return new Promise(ok => c.cv.toBlob(ok, "image/png"));
+}
+Object.assign(actions, {
+  "f-flip"(){ const x = document.querySelector(".detail-card .bagx"); if (x) { x.classList.toggle("flipped"); scrollTo({top:0, behavior:"smooth"}); } },
+  "f-line"(el){ const i = +el.dataset.i; TS.hide = TS.hide.includes(i) ? TS.hide.filter(x => x !== i) : TS.hide.concat(i); render(); },
+  "f-lead"(el){ state.draft.lead = el.dataset.v; previewRefresh(); },
+  "share-recipe-card"(){ const b = getBean(state.params.id); if (!coachFresh(b)) return; state.cur = clone(b.coach.recipe); state.overlay = null; render(); actions["share-rec"](); },
 });
 
 /* ================= dynamic brew form helpers ================= */
@@ -1958,7 +2329,7 @@ const Sw = {
 function vCalc(){
   const c = Calc.v, o = Calc.out(), inp = (k, label, suf) => `<div class="field"><label for="c-${k}"><span>${label}</span></label><div class="inrow"><input id="c-${k}" data-c="${k}" inputmode="decimal" maxlength="7" value="${esc(c[k])}" autocomplete="off">${suf ? `<span class="suf">${suf}</span>` : ""}</div></div>`;
   const res = (id, label, v) => `<div class="ratio"><span>${label}</span><b id="co-${id}">${v}</b></div>`;
-  return bar(iconBtn("go", "back", "Back", 'data-to="home"'), "Calculators", "") + `
+  return bar(iconBtn("go", "back", "Back", `data-to="${HUB()}"`), "Calculators", "") + `
   <div class="sec-h">Brew timer</div>
   <div class="tm" style="padding:0"><div class="now" id="sw-t" style="font-size:56px;margin:8px 0">${Sw.fmt(Sw.now())}</div>
     <div class="row3" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" data-act="sw-toggle">${Sw.h ? "Pause" : Sw.now() ? "Resume" : "Start"}</button><button class="btn ghost" data-act="sw-split">Split</button><button class="btn ghost" data-act="sw-reset">Reset</button></div>
@@ -2092,7 +2463,8 @@ function pourPlan(r){
   const all = (bloom ? [{w: bloom, at: 0, bloom: true}] : []).concat(pours);
   return all.length ? {bloom, bloomT, pours, all, n: all.length} : null;
 }
-function pourHTML(r){
+function pourHTML(r, small){
+  if (fruity() && !small) return cupHTML(r);
   const p = pourPlan(r); if (!p) return "";
   let run = 0;
   return `<div class="pp"><div class="pp-h"><b>${pourLabel(p.n)}</b><span>${p.bloom && p.pours.length ? `bloom + ${p.pours.length}` : ""}</span></div>
@@ -2107,7 +2479,7 @@ function recSpec(r){
   else out.push([r.method || "—","Method"], [r.grind || "—","Grind"]);
   return out;
 }
-const recMeta = r => [r.dose && r.dose + " g", r.mode === "espresso" ? (r.yield && "→ " + r.yield + " g") : (r.water && r.water + " g water"), r.tempC && tempTxt(r.tempC), r.orient === "inverted" ? "inverted" : r.orient === "standard" ? "standard" : "", (p => p ? pourLabel(p.n) : "")(pourPlan(r))].filter(Boolean).join(" · ");
+const recMeta = r => [r.dose && r.dose + " g", r.mode === "espresso" ? (r.yield && "→ " + r.yield + " g") : (r.water && r.water + " g water"), r.tempC && tempTxt(r.tempC), r.orient === "inverted" ? "inverted" : r.orient === "standard" ? "standard" : "", (p => p ? pourLabel(p.n) : "")(pourPlan(r))].filter(Boolean).join(DOT());
 const recCard = r => `<button class="rcp" data-act="open-rec" data-id="${esc(r.id)}"><b>${esc(r.name)}</b><span>${esc(recMeta(r))}${r.steps.length ? ` · ${r.steps.length} steps` : ""}</span>${r.why ? `<small>${esc(r.why)}</small>` : ""}</button>`;
 
 const Rec = {
@@ -2172,7 +2544,7 @@ function vRecipes(){
   const shown = Rec.list.filter(r => r.mode === mode);
   const seg = b ? "" : `<div class="seg" style="margin-top:10px">${MODES.map(m => `<button data-act="rmode" data-v="${m}" class="${mode===m?"on":""}">${MODE_WORD[m][2]}</button>`).join("")}</div>`;
   const note = Rec.busy ? (Rec.kind === "import" ? "Reading your recipes…" : "Searching the web and writing recipes… about 30 seconds at most.") : Rec.note;
-  return bar(iconBtn("go", "back", "Back", `data-to="${b ? "detail" : "home"}"`), "Recipes", "") + seg + `
+  return bar(iconBtn("go", "back", "Back", `data-to="${b ? "detail" : HUB()}"`), "Recipes", "") + seg + `
   <div class="lead"><h2>${b ? esc(b.name || "These beans") : MODE_WORD[mode][2] + " recipe book"}</h2><p>${b ? MODE_WORD[mode][2] + " · ideas picked for this roast, process and flavour" : "Saved recipes, ideas and a step timer"}</p></div>
   ${wantHTML(mode, b)}
   <button class="btn" style="margin-top:14px" data-act="suggest" ${Rec.busy || !ok ? "disabled" : ""}>${Rec.busy && Rec.kind === "suggest" ? "Thinking…" : b ? "Suggest recipes for this bean" : "Suggest " + MODE_WORD[mode][2] + " recipes"}</button>
@@ -2250,11 +2622,13 @@ const Tm = {
     if (a) a.textContent = s.secs ? fmtClock(t.left) : "Go";
     if (b) b.style.strokeDashoffset = s.secs ? 100 - Math.min(100, (1 - t.left / s.secs) * 100) : 100;
     if (c) c.textContent = fmtClock(t.elapsed);
+    const w = document.getElementById("tm-water"); if (w) w.style.transform = `scaleY(${(fLevel(t) * .94).toFixed(3)})`;
   },
 };
 function vTimer(){
   const t = state.timer; if (!t) { state.screen = "home"; return vHome(); }
   const r = t.rec, s = r.steps[t.i], nxt = r.steps[t.i + 1], b0 = state.params.id ? getBean(state.params.id) : null, b = b0 && (b0.mode || "pour") === r.mode ? b0 : null;
+  if (fruity()) return fTimer();
   if (t.done) return bar(iconBtn("go", "close", "Close", 'data-to="recipe"'), "Done", "") + `
     <div class="tm"><div class="now" style="font-size:54px">${fmtClock(t.elapsed)}</div><div class="txt">${esc(r.name)} is ready. Taste it, then write down what you would change.</div></div>
     <div class="dock"><div class="dock-in"><button class="btn" data-act="log-rec">Log this brew</button><button class="btn ghost" data-act="tm-reset">Start over</button></div></div>`;
@@ -2408,6 +2782,7 @@ function readSharedRecipe(){
   } catch { history.replaceState(null, "", location.pathname); return false; }
 }
 async function drawRecipeCard(r){
+  if (fruity()) return fDrawRecipe(r);
   try { await document.fonts.ready; } catch {}
   const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   const ink = "#111", mut = "#6b6b6b", bg = "#F6F4EF", acc = "#1F3A2B";
@@ -2566,7 +2941,7 @@ const Cloud = {
 };
 function statusHTML(){
   const c = Cloud, map = {
-    synced: ["ok", `Synced to your account · ${ago(c.lastSync)}`],
+    synced: ["ok", `Synced to your account${DOT()}${ago(c.lastSync)}`],
     syncing: ["", "Syncing…"],
     offline: ["", "Offline. Changes are saved on this phone and will sync when you're back online."],
     error: ["", `Couldn't sync${c.msg ? ": " + c.msg : ""}. Changes are kept on this phone.`],
@@ -2765,6 +3140,7 @@ function wrap(ctx, text, maxW, maxLines){
   return lines.length > maxLines ? null : lines;
 }
 async function drawCard(b){
+  if (fruity()) return fDrawCard(b);
   const t = themeOf(b), W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
   const ctx = cv.getContext("2d"), [fw, ff, upper] = FONT_SPEC[b.labelFont] || FONT_SPEC.condensed;
   try { await Promise.all([document.fonts.load('700 40px "Big Shoulders Display"'), document.fonts.load('500 24px "IBM Plex Mono"'), document.fonts.load('700 24px "Instrument Sans"'), document.fonts.load(`${fw} 80px ${ff}`)]); } catch {}
@@ -2847,6 +3223,7 @@ document.addEventListener("input", e => {
     return;
   }
   if (el.dataset.r) { Rec.imp[el.dataset.r] = el.value; return; }
+  if (el.dataset.qsens && state.overlay) { const o = state.overlay, v = +el.value; o.sens = {...(o.sens || {}), [el.dataset.qsens]: v}; const t = document.getElementById("qv-" + el.dataset.qsens); if (t) t.textContent = v ? v + "/10" : "—"; return; }
   if (el.dataset.quick && state.overlay) { state.overlay[el.dataset.quick] = el.dataset.quick === "time" ? el.value.replace(/\D/g, "") : el.value; return; }
   if (el.dataset.c != null) { const v = cleanNum(el.value, 7); if (v !== el.value) el.value = v; Calc.set(el.dataset.c, v); return; }
   if (el.dataset.sens && state.logDraft) { const g = state.logDraft; g.sens = g.sens || {}; g.sens[el.dataset.sens] = +el.value; const o = document.getElementById("sv-" + el.dataset.sens); if (o) o.textContent = +el.value ? el.value + "/10" : "—"; return; }

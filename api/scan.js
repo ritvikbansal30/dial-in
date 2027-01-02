@@ -13,7 +13,7 @@ const PROMPT = `These are one or more photos of the same bag or label of coffee 
 - name: the name of the coffee itself (lot, estate, blend or product name, for example "Kalledevarapura Estate"). Not the roaster.
 - brand: the roaster or company that sells it.
 - origin: where the coffee was grown, kept short (country, region or estate, for example "Chikmagalur, India").
-- flavour: the tasting notes as printed, comma separated (for example "Peach, cocoa, jasmine").
+- flavour: the tasting notes as printed, comma separated (every note on the bag, for example "Peach, cocoa, jasmine").
 - roast: exactly one of "Light", "Medium-light", "Medium", "Medium-dark", "Dark", only if the label states the roast level or clearly shows a roast scale marker. Otherwise "".
 - process: the processing method if printed (for example "Washed", "Natural", "Honey", "Anaerobic"). Otherwise "".
 - roastDate: the roast date as YYYY-MM-DD, only if a roast date is clearly printed. Dates like 03/10/26 are day first. If only a month or a best-before date is shown, use "".
@@ -42,7 +42,7 @@ function clean(f) {
     name: s(f.name, 40),
     brand: s(f.brand, 40),
     origin: s(f.origin, 40),
-    flavour: s(f.flavour, 60),
+    flavour: s(f.flavour, 140),
     roast,
     process: s(f.process, 30),
     roastDate: date,

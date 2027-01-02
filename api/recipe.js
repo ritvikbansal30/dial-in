@@ -217,7 +217,7 @@ module.exports = async function handler(req, res) {
   const mode = MODES.includes(body.mode) ? body.mode : "";
   const str = (v, max) => String(v == null ? "" : v).slice(0, max);
 
-  const bean = (() => { const b = body.bean && typeof body.bean === "object" ? body.bean : {}; return { name: str(b.name, 60), roaster: str(b.brand, 60), origin: str(b.origin, 60), flavour: str(b.flavour, 80), roast: str(b.roast, 20), process: str(b.process, 30) }; })();
+  const bean = (() => { const b = body.bean && typeof body.bean === "object" ? body.bean : {}; return { name: str(b.name, 60), roaster: str(b.brand, 60), origin: str(b.origin, 60), flavour: str(b.flavour, 140), roast: str(b.roast, 20), process: str(b.process, 30) }; })();
   let prompt, parts, schema = SCHEMA;
   if (action === "method") {
     prompt = METHOD(bean); schema = METHOD_SCHEMA; parts = [{ text: prompt }];
