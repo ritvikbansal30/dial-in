@@ -732,6 +732,8 @@ button{touch-action:manipulation}
 :root[data-base="fruit"] [aria-label="Bean options"]{gap:0}:root[data-base="fruit"] [aria-label="Bean options"] .btn{background:none;color:var(--ink);border:0;border-top:2px solid var(--line);padding:15px 0!important}:root[data-base="fruit"] [aria-label="Bean options"] .btn:first-child{border-top:0}:root[data-base="fruit"] [aria-label="Bean options"] .danger{color:var(--danger)}
 :root[data-base="fruit"] .flash li b:first-child{text-align:left}:root[data-base="fruit"] .flash li{grid-template-columns:auto 20px 1fr}
 .preview .ntiles{display:flex;overflow-x:auto;scrollbar-width:none}.preview .nt{flex:1 0 86px;width:auto}
+.fx-l{margin-top:-1px!important;position:relative}.nt span{overflow-wrap:break-word}
+.ntiles .nt:last-child:nth-child(4n+1){grid-column:span 4}.ntiles .nt:last-child:nth-child(4n+2){grid-column:span 3}.ntiles .nt:last-child:nth-child(4n+3){grid-column:span 2}
 </style>
 
 </head>
@@ -1359,7 +1361,7 @@ function render(){
   if (html === lastHTML && layer === lastLayer && state.screen === lastScreen) return;
   if (state.screen !== lastScreen) app.innerHTML = html;
   else if (html !== lastHTML) morphInto(app, html);
-  lastHTML = html;
+  lastHTML = html; clearTimeout(Learn.t); Learn.t = setTimeout(() => Learn.check(), 1500);
   const bb = ["detail","log-form"].includes(state.screen) && state.params.id ? getBean(state.params.id) : null;
   if (bb) app.style.setProperty("--beanc", themeOf(bb).label); else app.style.removeProperty("--beanc");
   if (layer !== lastLayer) { morphInto(document.getElementById("layer"), layer); lastLayer = layer; }
@@ -1775,7 +1777,7 @@ const WHEEL = [
   ["Spicy", {"spice":"spicy,spice,spices,cinnamon,clove,cardamom,nutmeg,black pepper,pepper,ginger,star anise,anise,allspice,masala"}],
   ["Nutty & chocolate", {"nut":"nutty,nut,almond,hazelnut,walnut,peanut,cashew,pecan,macadamia,pistachio,praline,marzipan,nougat", "chocolate":"chocolate,cocoa,cacao,dark chocolate,milk chocolate,white chocolate,mocha,cacao nib,brownie"}],
   ["Sweet", {"sugar":"sweet,caramel,honey,toffee,brown sugar,cane sugar,sugarcane,jaggery,molasses,maple syrup,maple,syrupy,butterscotch,fudge,panela,demerara,candy,dulce de leche", "creamy":"vanilla,cream,creamy,butter,buttery,custard,biscuit,shortbread,cake"}],
-  ["Floral", {"flower":"floral,flower,flowers,honeysuckle,jasmine,rose,lavender,hibiscus,orange blossom,chamomile,elderflower,violet,magnolia,lily,osmanthus", "tea":"tea like,tea-like,tea,black tea,bergamot,earl grey,oolong,white tea"}],
+  ["Floral", {"flower":"floral,flower,flowers,honeysuckle,jasmine,rose,lavender,hibiscus,orange blossom,chamomile,elderflower,violet,magnolia,lily,osmanthus,safflower,orchid,chrysanthemum,daisy,lotus,marigold,sunflower,cherry blossom,sakura,geranium,peony,wisteria,lilac,butterfly pea,dandelion,saffron", "tea":"tea like,tea-like,tea,black tea,bergamot,earl grey,oolong,white tea"}],
 ];
 const NOTE = new Map(), GROUP_WORDS = {fruity:0, fruit:0, spicy:4, spice:4, herbal:2, roasty:3, sweet:6, floral:7, funky:1, fermented:1};
 WHEEL.forEach(([fam, subs], f) => Object.entries(subs).forEach(([sub, list]) => list.split(",").forEach((n, i) => NOTE.set(n, {n, f, sub, wide: i === 0 && !(n in GROUP_WORDS)}))));
@@ -2066,6 +2068,89 @@ const ART={
  Grape:`${[[60,72],[100,66],[140,72],[78,104],[120,104],[60,110],[140,112],[100,136],[78,142],[122,144],[100,172]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="25" fill="${["#6a2bb5","#8240d1","#56209a"][i%3]}"/>`).join("")}<path d="M100 50C98 34 102 20 114 8" stroke="#2f7a3a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M104 34C124 10 156 12 172 26C154 48 124 50 104 34Z" fill="#2f7a3a"/>`,
  Mango:`<path d="M58 44C104 14 172 54 176 112C180 166 126 196 78 178C30 160 14 76 58 44Z" fill="#f2542d"/><path d="M58 44C22 76 36 156 78 178C118 190 150 176 158 150C112 158 62 118 58 44Z" fill="#ff8a1f"/><path d="M62 46C58 30 62 18 72 8" stroke="#256b34" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M68 26C92 0 128 6 142 22C122 42 90 44 68 26Z" fill="#256b34"/>`};
 const COL={Jasmine:["#0e5f4b","#fffbe0","#08402f"],Strawberry:["#ffb8cb","#4d0016","#ff93b0"],Blueberry:["#2f3fd6","#ffffff","#1a2499"],Lime:["#dcec66","#1d3308","#b2d53a"],Grape:["#dcc8ff","#2d0a5c","#bd9bf7"],Mango:["#ffd23d","#4a1c00","#ffb52b"],Orange:["#ffe3a1","#5a2500","#ffca63"],Peach:["#ffd3bd","#5a1400","#ffb698"],Cherry:["#ffd0cb","#56000e","#ffa8a0"],Apple:["#d6f3c2","#0f3a12","#aee28c"],Chocolate:["#cdbcff","#2b1209","#ae97f6"],Caramel:["#bfe3ff","#3a1d00","#93cdfa"],Honey:["#fff1a3","#4a2c00","#ffe066"],Almond:["#b8ead9","#3a1b08","#8cd9c0"],Rose:["#8f1238","#ffe9ef","#6b0a28"],Tea:["#eff5b0","#173a1c","#d6e176"],Fig:["#ffd5ea","#3c0b45","#f9aed6"],Wine:["#f3899b","#3d0011","#ea6a80"],Spice:["#ffcf6b","#3f1800","#ffb938"],Cream:["#62b9ea","#06243a","#43a6de"],Mint:["#c4f5e6","#063a2e","#92e5cd"],Wood:["#dbe9ca","#2a1b0a","#bfd8a2"],Bean:["#e7e7e7","#1d1009","#cdcdcd"]};
+/* ---------- more drawings: a small kit of shapes, coloured per note ---------- */
+const petal = (r, w, s) => s === "pointed" || s === "thin" ? `M100 100C${100 - w} ${100 - r * .45} ${100 - w * .7} ${100 - r * .8} 100 ${100 - r}C${100 + w * .7} ${100 - r * .8} ${100 + w} ${100 - r * .45} 100 100Z`
+  : s === "heart" ? `M100 100C${100 - w * .9} ${100 - r * .4} ${100 - w * 1.3} ${100 - r * 1.05} ${100 - w * .35} ${100 - r}Q100 ${100 - r * .97} 100 ${100 - r * .86}Q100 ${100 - r * .97} ${100 + w * .35} ${100 - r}C${100 + w * 1.3} ${100 - r * 1.05} ${100 + w * .9} ${100 - r * .4} 100 100Z`
+  : `M100 100C${100 - w} ${100 - r * .35} ${100 - w * 1.15} ${100 - r} 100 ${100 - r}C${100 + w * 1.15} ${100 - r} ${100 + w} ${100 - r * .35} 100 100Z`;
+const leafAt = (x, y, a = 0, k = 1, c = "#2c7a3d") => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${k})" d="M0 0C14-28 46-34 72-20C52 6 22 12 0 0Z" fill="${c}"/>`;
+const BODY = {round:"M100 24C152 24 186 60 186 108C186 156 150 190 100 190C50 190 14 156 14 108C14 60 48 24 100 24Z", oval:"M100 14C142 14 168 54 168 104C168 154 140 192 100 192C60 192 32 154 32 104C32 54 58 14 100 14Z", pear:"M100 14C124 14 128 38 134 66C142 92 174 104 174 142C174 174 142 192 100 192C58 192 26 174 26 142C26 104 58 92 66 66C72 38 76 14 100 14Z", long:"M30 40C44 30 56 34 60 46C74 104 112 138 172 142C186 144 188 160 176 168C104 196 20 130 30 40Z"};
+const KIT = {
+  flower: s => { const n = s.n || 8, L = s.layers || 1, sh = s.petal || "round", out = []; for (let j = 0; j < L; j++) { const r = 94 - j * (L > 2 ? 24 : 30), w = Math.max(sh === "thin" ? 7 : 12, Math.min(44, (sh === "thin" ? 1.5 : 2.5) * r / n * (sh === "pointed" ? 1.15 : 1)));
+      out.push(P(n, a => `<path d="${petal(r, w, sh)}" fill="${j % 2 ? s.b : s.a}" stroke="${j % 2 ? s.a : s.b}" stroke-width="2" transform="rotate(${(a + j * 180 / n).toFixed(1)} 100 100)"/>`)); } return out.join("") + `<circle cx="100" cy="100" r="${L > 2 ? 12 : n > 9 ? 26 : 15}" fill="${s.c}"/>`; },
+  tuft: s => `<path d="M100 200V160" stroke="#2c7a3d" stroke-width="9"/>${[-74,-60,-47,-35,-23,-12,0,12,23,35,47,60,74].map((a, i) => `<path d="M100 118C${94} 80 ${92} 50 ${i % 2 ? 96 : 100} ${i % 2 ? 22 : 8}C108 50 106 80 100 118Z" fill="${[s.a, s.b, s.c][i % 3]}" transform="rotate(${a} 100 118)"/>`).join("")}<path d="M52 112C66 124 134 124 148 112C156 150 134 176 100 176C66 176 44 150 52 112Z" fill="#3f8f45"/>${[-58,-30,0,30,58].map(a => `<path d="M100 172C86 150 88 126 100 106C112 126 114 150 100 172Z" fill="${a % 60 ? "#2c6b38" : "#5aa85a"}" transform="rotate(${a} 100 172)"/>`).join("")}`,
+  orchid: s => `${[0,128,232].map(a => `<path d="${petal(96, 30, "pointed")}" fill="${s.b}" transform="rotate(${a} 100 100)"/>`).join("")}<path d="M100 104C74 50 22 44 6 76C-4 112 50 130 100 104Z" fill="${s.a}"/><path d="M100 104C126 50 178 44 194 76C204 112 150 130 100 104Z" fill="${s.a}"/><path d="M92 100C66 92 44 90 24 88M92 96C70 82 52 74 38 70M108 100C134 92 156 90 176 88M108 96C130 82 148 74 162 70" stroke="${s.c}" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M100 96C84 98 70 112 76 124C84 130 90 126 92 124C88 142 94 156 100 164C106 156 112 142 108 124C110 126 116 130 124 124C130 112 116 98 100 96Z" fill="${s.c}"/><circle cx="100" cy="104" r="9" fill="#ffd93b"/>`,
+  fruit: s => `<path d="${BODY[s.body] || BODY.round}" fill="${s.a}"/>${s.body === "long" ? `<path d="M38 52C46 112 96 158 174 156C104 182 34 128 38 52Z" fill="${s.b}"/>` : `<path d="${s.body === "pear" ? "M118 24C124 38 128 50 134 66C142 92 174 104 174 142C174 174 142 192 100 192C140 176 150 148 136 116C124 90 124 60 118 24Z" : s.body === "oval" ? "M122 20C152 34 168 66 168 104C168 154 140 192 100 192C138 168 148 84 122 20Z" : "M128 29C164 40 186 70 186 108C186 156 150 190 100 190C152 164 164 84 128 29Z"}" fill="${s.b}"/><path d="M100 30C98 20 102 12 110 4" stroke="#5a3418" stroke-width="7" stroke-linecap="round" fill="none"/>${s.leaf === false ? "" : leafAt(104, 24)}`}`,
+  cut: s => `<circle cx="100" cy="100" r="94" fill="${s.a}"/><circle cx="100" cy="100" r="80" fill="${s.b}"/>${s.seeds === "one" ? `<ellipse cx="100" cy="102" rx="26" ry="36" fill="${s.c}"/><path d="M92 82C86 92 86 104 90 114" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" fill="none"/>` : `${P(12, a => `<ellipse cx="100" cy="50" rx="6.5" ry="11" fill="${s.c}" transform="rotate(${a} 100 100)"/>`)}${P(7, a => `<ellipse cx="100" cy="74" rx="6" ry="9" fill="${s.c}" transform="rotate(${a + 15} 100 100)"/>`)}`}`,
+  cluster: s => `${[[58,76],[100,70],[142,76],[42,104],[80,102],[120,102],[158,104],[60,130],[100,132],[140,130],[80,158],[120,158],[100,180]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="24" fill="${i % 3 ? s.a : s.b}"/><circle cx="${x - 7}" cy="${y - 8}" r="4" fill="#fff" fill-opacity=".45"/>`).join("")}<path d="M100 60C80 34 60 38 44 48C62 64 80 66 100 60C98 40 100 22 110 10C106 30 106 44 100 60C120 34 140 38 156 48C138 64 120 66 100 60Z" fill="#2c7a3d"/>`,
+  citrus: s => CIT(s.a, "#fff6dc", s.b),
+  leaf: s => `<path d="M100 192C36 152 22 80 100 8C178 80 164 152 100 192Z" fill="${s.a}"/><path d="M100 196V34M100 150L66 122M100 150L134 122M100 112L70 86M100 112L130 86M100 78L82 62M100 78L118 62" stroke="${s.b}" stroke-width="5" stroke-linecap="round"/>`,
+  sprig: s => `<path d="M100 196V30M100 176C80 168 66 170 52 160M100 176C120 168 134 170 148 160" stroke="#3f8f45" stroke-width="7" stroke-linecap="round" fill="none"/>${[30,52,74,96,118].map((y, i) => `<ellipse cx="${84 - i * 2}" cy="${y}" rx="${14 + i * 2}" ry="10" fill="${i % 2 ? s.a : s.b}" transform="rotate(28 ${84 - i * 2} ${y})"/><ellipse cx="${116 + i * 2}" cy="${y}" rx="${14 + i * 2}" ry="10" fill="${i % 2 ? s.b : s.a}" transform="rotate(-28 ${116 + i * 2} ${y})"/>`).join("")}<ellipse cx="100" cy="16" rx="11" ry="15" fill="${s.a}"/>`,
+  nut: s => `<path d="M36 84C36 148 76 190 100 194C124 190 164 148 164 84Z" fill="${s.a}"/><path d="M118 84C118 140 110 176 100 194C124 190 164 148 164 84Z" fill="${s.b}"/><path d="M24 84C22 44 62 26 100 26C138 26 178 44 176 84C150 94 50 94 24 84Z" fill="${s.c}"/><path d="M100 28V8" stroke="${s.c}" stroke-width="10" stroke-linecap="round"/>`,
+  glass: s => `<path d="M44 14H156L142 190H58Z" fill="#fff"/><path d="M51 62H149L140 180H60Z" fill="${s.a}"/><path d="M51 62H149L147 86H53Z" fill="${s.b}"/>`,
+  jar: s => `<path d="M48 14H152V46H48Z" fill="${s.c}"/><path d="M36 54H164C178 60 180 72 180 84V170C180 184 172 192 158 192H42C28 192 20 184 20 170V84C20 72 22 60 36 54Z" fill="${s.a}"/><path d="M20 96H180V156H20Z" fill="#fff6dc"/><circle cx="100" cy="126" r="18" fill="${s.b}"/>`,
+  block: s => `<path d="M100 20L178 58L100 98L22 58Z" fill="${s.a}"/><path d="M22 58L100 98V186L22 144Z" fill="${s.b}"/><path d="M178 58L100 98V186L178 144Z" fill="${s.c}"/>`,
+  sticks: s => `<g transform="rotate(24 100 100)">${[52,84,116].map((x, i) => `<path d="M${x} 10H${x + 32}V190H${x}Z" fill="${i % 2 ? s.b : s.a}"/><path d="M${x + 16} 10V190" stroke="${s.c}" stroke-width="4"/>`).join("")}<path d="M46 86H154V112H46Z" fill="#f4e3c3"/></g>`,
+  pod: s => `<path d="M150 8C100 50 78 110 84 192" stroke="${s.a}" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M172 20C132 60 112 120 118 190" stroke="${s.b}" stroke-width="14" stroke-linecap="round" fill="none"/><g transform="translate(-34 -24) scale(.72)">${KIT0(s.c)}</g>`,
+  pineapple: s => `<path d="M100 70C78 52 60 30 62 6C82 14 92 30 98 44C96 24 100 10 106 0C116 14 114 32 110 46C118 30 130 16 148 10C146 34 126 54 100 70Z" fill="#2c7a3d"/><path d="M100 58C142 58 160 90 160 126C160 166 134 196 100 196C66 196 40 166 40 126C40 90 58 58 100 58Z" fill="${s.a}"/><path d="M50 92L134 184M74 66L156 152M42 130L102 194M150 92L66 184M126 66L44 152M158 130L98 194" stroke="${s.b}" stroke-width="6"/>`,
+};
+function KIT0(c){ return P(5, a => `<path d="${petal(80, 30, "round")}" fill="${c}" transform="rotate(${a} 100 100)"/>`) + `<circle cx="100" cy="100" r="14" fill="#ffb52b"/>`; }
+// word: [shape, main, second, third, background, extras]
+const KNOWN = {
+  safflower:["tuft","#ff8a00","#ffc21a","#e8402a","Almond"], orchid:["orchid","#f6c4ee","#fff0fb","#c2187a","Jasmine"], chrysanthemum:["flower","#ffc81f","#e58f00","#fff0a0","Rose",{n:18, layers:3, petal:"thin"}],
+  hibiscus:["flower","#f0355f","#b80f3c","#ffd93b","Mint",{n:5, petal:"heart"}], lavender:["sprig","#8f6fe0","#6a48c4","","Honey"], violet:["flower","#7a4fd6","#5730ad","#ffd93b","Lime",{n:5, petal:"heart"}], chamomile:["flower","#ffffff","#dfe7ee","#ffc21a","Caramel",{n:14}], daisy:["flower","#ffffff","#dfe7ee","#ffc21a","Strawberry",{n:14}],
+  "orange blossom":["flower","#ffffff","#f3e3c4","#ffae1f","Orange",{n:5, petal:"pointed"}], elderflower:["flower","#fffdf0","#dfe3b4","#e6d24a","Jasmine",{n:5, layers:2}], honeysuckle:["flower","#ffe08a","#f2b13c","#ff8f6b","Jasmine",{n:5, petal:"thin"}], magnolia:["flower","#ffd9e6","#f29cba","#c9d36a","Jasmine",{n:6, petal:"pointed", layers:2}], lily:["flower","#fff4f8","#f5a9c5","#e58f00","Jasmine",{n:6, petal:"pointed"}], lotus:["flower","#ff9cc0","#f26a9b","#ffd93b","Mint",{n:10, petal:"pointed", layers:2}],
+  osmanthus:["flower","#ffb52b","#e58400","#fff0a0","Jasmine",{n:4}], marigold:["flower","#ff9a1f","#e86a00","#ffc94a","Chocolate",{n:14, layers:3, petal:"heart"}], sunflower:["flower","#ffc81f","#e89a00","#5a3012","Blueberry",{n:16, petal:"pointed", layers:2}], "cherry blossom":["flower","#ffd3e2","#f58fb4","#d6336c","Mint",{n:5, petal:"heart"}], sakura:["flower","#ffd3e2","#f58fb4","#d6336c","Mint",{n:5, petal:"heart"}], geranium:["flower","#ff5d73","#d32645","#ffe08a","Almond",{n:5, petal:"heart"}], peony:["flower","#ff8fb5","#e85a8c","#ffd9e6","Tea",{n:9, layers:3, petal:"heart"}], wisteria:["sprig","#b79cf0","#8f6fe0","","Honey"], lilac:["sprig","#c9a6f2","#a77ae0","","Lime"], "butterfly pea":["flower","#4356e0","#2433ab","#ffe34d","Honey",{n:5, petal:"heart"}], dandelion:["flower","#ffd21f","#eba600","#ffe97a","Mint",{n:20, layers:2, petal:"thin"}], saffron:["flower","#9a6be0","#7443bf","#ff5a1f","Honey",{n:6, petal:"pointed"}],
+  lemon:["citrus","#ffd21f","#ffe34d","","Blueberry"], "sweet lime":["citrus","#b4cf3a","#dcea7a","","Peach"], mosambi:["citrus","#b4cf3a","#dcea7a","","Peach"], grapefruit:["citrus","#ffa23d","#ff6b6b","","Mint"], "blood orange":["citrus","#e8591f","#b3132f","","Honey"], yuzu:["citrus","#f2c200","#ffe16b","","Grape"], bergamot:["citrus","#a9c72e","#dbe98a","","Grape"], pomelo:["citrus","#cfdc5a","#ff9c9c","","Caramel"],
+  plum:["fruit","#8a2c6b","#64184b","","Peach"], apricot:["fruit","#ffab3d","#f5832a","","Caramel"], nectarine:["fruit","#f7593d","#d5342f","","Honey"], pear:["fruit","#c3d64a","#9db32f","","Strawberry",{body:"pear"}], "red apple":["fruit","#e0283a","#b5162b","","Mint"], persimmon:["fruit","#ff7a1f","#dd5508","","Almond"], banana:["fruit","#ffd93b","#eab000","","Blueberry",{body:"long"}], date:["fruit","#7a3b1e","#552410","","Honey",{body:"oval", leaf:false}], prune:["fruit","#4a2450","#321537","","Peach",{body:"oval"}], tomato:["fruit","#e93a2b","#c02118","","Apple"], loquat:["fruit","#ffb03a","#ee8a1c","","Mint",{body:"oval"}],
+  "passion fruit":["cut","#7a2c6b","#ffc21a","#3a1a12","Mint"], passionfruit:["cut","#7a2c6b","#ffc21a","#3a1a12","Mint"], guava:["cut","#9cc24a","#ff8a94","#fff0cf","Honey"], kiwi:["cut","#7a5a2c","#8cc63a","#1e1a10","Strawberry"], watermelon:["cut","#2e8b46","#ff5364","#2a1210","Honey"], papaya:["cut","#f0a51f","#ff7a3d","#2a1a12","Mint"], "dragon fruit":["cut","#ee2f7b","#ffffff","#1c1c1c","Lime"], lychee:["cut","#e0405a","#fff4f2","#5a2414","Mint",{seeds:"one"}], litchi:["cut","#e0405a","#fff4f2","#5a2414","Mint",{seeds:"one"}], rambutan:["cut","#d62f3f","#fff8ee","#8a5a30","Lime",{seeds:"one"}], coconut:["cut","#6a3d1c","#ffffff","#eaf4f4","Caramel",{seeds:"one"}], pomegranate:["cut","#c41f3a","#ffd9cf","#a80f2c","Almond"], melon:["cut","#a8c95a","#ffc47a","#fff0cf","Grape"], cantaloupe:["cut","#c9b06a","#ff9f55","#ffe7b8","Mint"], jackfruit:["cut","#8a9a2e","#ffd34a","#b06a2a","Grape"],
+  raspberry:["cluster","#e8315b","#c21443","","Lime"], blackberry:["cluster","#4b2a6b","#341a4f","","Peach"], mulberry:["cluster","#6b2350","#4a1237","","Apple"], "black currant":["cluster","#3b2358","#27143e","","Strawberry"], blackcurrant:["cluster","#3b2358","#27143e","","Strawberry"], "red currant":["cluster","#e02a3a","#b9142a","","Mint"], cranberry:["cluster","#cf1f3d","#a30f2b","","Caramel"], jamun:["cluster","#4a1f5c","#331141","","Lime"], gooseberry:["cluster","#b5cf4a","#93b02f","","Grape"],
+  pineapple:["pineapple","#ffc21a","#d98a00","","Strawberry"], hazelnut:["nut","#c98146","#a5602c","#7a8f3a","Strawberry"], chestnut:["nut","#8a3f1c","#66290f","#c98f5a","Mint"], acorn:["nut","#c98146","#a5602c","#6a3d1c","Mint"],
+  cinnamon:["sticks","#b5622d","#964a1c","#6e3110","Mint"], "cane sugar":["sticks","#a9c95a","#86a83a","#6a8a28","Grape"], sugarcane:["sticks","#a9c95a","#86a83a","#6a8a28","Grape"], lemongrass:["sticks","#b9d77a","#8fb84f","#6a9434","Peach"], vanilla:["pod","#4a2413","#6b3a1e","#fff6d6","Honey"], tamarind:["pod","#8a4b23","#a8642f","#ffd36b","Mint"], cola:["glass","#4a1c10","#c98a55","","Strawberry"], rum:["glass","#b5561a","#e0893d","","Mint"], whisky:["glass","#d98a1f","#f2b44a","","Caramel"], whiskey:["glass","#d98a1f","#f2b44a","","Caramel"], "iced tea":["glass","#c9651f","#eb9a4a","","Mint"], lemonade:["glass","#ffe97a","#fff4b8","","Blueberry"], beer:["glass","#f2a81f","#fff6dc","","Blueberry"], champagne:["glass","#ffe3a1","#fff4d0","","Rose"], jam:["jar","#d61f45","#a80f2c","#ffc94a","Mint"], marmalade:["jar","#ff8a1f","#e0660a","#2c7a3d","Caramel"], "maple syrup":["jar","#a84f14","#d9391f","#5a2a0c","Mint"], molasses:["jar","#3f1c0e","#6b3419","#ffc94a","Peach"],
+  jaggery:["block","#d9953f","#b36f22","#8f5414","Mint"], toffee:["block","#e0913a","#b8661c","#8f4a10","Almond"], butterscotch:["block","#ffc94a","#eaa21f","#c97f0a","Blueberry"], nougat:["block","#fff3dc","#f0d6ae","#d9b67e","Strawberry"], butter:["block","#ffe97a","#ffd84a","#eab92a","Caramel"], fudge:["block","#8f5230","#6e3a1e","#532812","Strawberry"], marshmallow:["block","#fff5f8","#ffd3e0","#f7b3c8","Caramel"],
+  basil:["leaf","#2f9a4a","#a8e0a8","","Strawberry"], eucalyptus:["leaf","#6aa89a","#d3efe6","","Peach"], tulsi:["leaf","#3d8a3a","#b5dca0","","Mango"], sage:["leaf","#8aa67e","#dbe8d0","","Rose"], rosemary:["sprig","#3f8f5a","#2c6b42","","Peach"], thyme:["sprig","#6aa84f","#4a8434","","Strawberry"],
+};
+const SHAPES = ["flower","tuft","orchid","fruit","cut","cluster","citrus","leaf","sprig","nut","glass","jar","block","sticks","pod","pineapple"], artHex = v => /^#[0-9a-f]{6}$/i.test(v || "");
+const learned = () => state.settings.art && typeof state.settings.art === "object" ? state.settings.art : {};
+const artRgb = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16)), farApart = (a, z) => Math.hypot(...artRgb(a).map((v, i) => v - artRgb(z)[i]));
+// looked-up specs are checked value by value, because they end up inside a drawing
+function tidySpec(o){
+  if (!o || !SHAPES.includes(o.shape) || !artHex(o.main)) return null; const c = (v, d) => artHex(v) ? v : d;
+  return {shape:o.shape, a:o.main, b:c(o.second, o.main), c:c(o.third, "#ffd93b"), n:Math.min(24, Math.max(4, Math.round(+o.petals) || 8)), layers:Math.min(3, Math.max(1, Math.round(+o.layers) || 1)), petal:["round","pointed","thin","heart"].includes(o.petal) ? o.petal : "round", body:["round","oval","pear","long"].includes(o.body) ? o.body : "round", seeds:o.seeds === "one" ? "one" : "many"};
+}
+function kitArt(word){
+  const key = "~" + word; if (ART[key]) return key; const k = KNOWN[word]; let s, bg;
+  if (k) { s = {shape:k[0], a:k[1], b:k[2] || k[1], c:k[3] || "#ffd93b", ...(k[5] || {})}; bg = k[4]; }
+  else { s = tidySpec(learned()[word]); if (!s) return null;
+    const h = [...word].reduce((n, c) => n + c.charCodeAt(0), 0), all = ["Mint","Honey","Strawberry","Caramel","Almond","Peach","Lime","Grape","Blueberry","Jasmine","Rose"], ok = all.filter(x => farApart(COL[x][0], s.a) > 150 && farApart(COL[x][0], s.b) > 90); bg = (ok.length ? ok : all)[h % (ok.length || all.length)]; }
+  ART[key] = KIT[s.shape](s); COL[key] = COL[bg]; return key;
+}
+const KNOWN_KEYS = Object.keys(KNOWN).sort((a, z) => z.length - a.length);
+const plain = t => " " + String(t || "").toLowerCase().replace(/[^a-z\u00c0-\u024f ]+/g, " ").replace(/\s+/g, " ").replace(/([a-z])ies\b/g, "$1y").trim() + " ";
+const artIn = t => { const p = plain(t); return KNOWN_KEYS.find(k => p.includes(" " + k + " ") || p.includes(" " + k + "s ")); };
+
+/* notes nobody has drawn yet: ask once what they look like, then keep the answer with your settings */
+const Learn = {
+  busy:false,
+  missing(){ const s = new Set(); state.beans.forEach(b => notesOf(b).forEach(n => { const w = plain(n).trim(); if (w.length > 2 && w.length < 31 && drawOf(n) === "Bean" && !findNotes(n).length && !learned()[w]) s.add(w); })); return [...s]; },
+  check(){
+    if (this.busy || !fruity() || !(Cloud.user && Cloud.sb) || Cloud.status !== "synced" || navigator.onLine === false) return;
+    let t = {}; try { t = JSON.parse(localStorage.getItem("dialin.drawn") || "{}"); } catch {}
+    const words = this.missing().filter(w => t[w] !== today()).slice(0, 8); if (!words.length) return;      // a word that fails waits until tomorrow
+    words.forEach(w => t[w] = today()); try { localStorage.setItem("dialin.drawn", JSON.stringify(t)); } catch {}
+    this.busy = true; this.get(words).catch(() => {}).then(() => { this.busy = false; });
+  },
+  async get(words){
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 32000);
+    try {
+      const { data } = await Cloud.sb.auth.getSession(), token = data && data.session ? data.session.access_token : null; if (!token) return;
+      const res = await fetch("/api/recipe", {method:"POST", signal:ctl.signal, headers:{"Content-Type":"application/json", Authorization:"Bearer " + token}, body:JSON.stringify({action:"draw", words})}); if (!res.ok) return;
+      const out = await res.json(), add = {}; (out.art || []).forEach(x => { const w = plain(x && x.word).trim(); if (words.includes(w) && tidySpec(x)) add[w] = {shape:x.shape, main:x.main, second:x.second, third:x.third, petals:x.petals, layers:x.layers, petal:x.petal, body:x.body, seeds:x.seeds}; });
+      if (!Object.keys(add).length) return;
+      state.settings.art = Object.fromEntries(Object.entries({...learned(), ...add}).slice(-150)); drawMemo.clear(); Store.saveSettings();
+      if (["home","detail","journal"].includes(state.screen)) render();
+    } finally { clearTimeout(timer); }
+  },
+};
 // a word with its own drawing uses it; any other word uses its family's
 const DRAW_OWN = {strawberry:"Strawberry", raspberry:"Strawberry", cherry:"Cherry", "black cherry":"Cherry", plum:"Cherry", lime:"Lime", "sweet lime":"Lime", mosambi:"Lime", grape:"Grape", "white grape":"Grape", raisin:"Grape", honey:"Honey", "maple syrup":"Honey", maple:"Honey", molasses:"Honey", rose:"Rose", hibiscus:"Rose"};
 const DRAW_SUB = {berry:"Blueberry", "stone fruit":"Peach", citrus:"Orange", "tropical fruit":"Mango", "orchard fruit":"Apple", "dried fruit":"Fig", boozy:"Wine", funky:"Wine", herb:"Mint", earth:"Wood", roast:"Bean", spice:"Spice", nut:"Almond", chocolate:"Chocolate", sugar:"Caramel", creamy:"Cream", flower:"Jasmine", tea:"Tea"};
@@ -2073,18 +2158,20 @@ const DRAW_FAM = ["Strawberry","Wine","Mint","Bean","Spice","Chocolate","Caramel
 const drawMemo = new Map();
 function drawOf(text){
   const k = String(text || "").toLowerCase(); if (drawMemo.has(k)) return drawMemo.get(k);
-  const h = findNotes(k).sort((a, z) => z.n.length - a.n.length)[0], d = h ? DRAW_OWN[h.n] || DRAW_SUB[h.sub] || DRAW_FAM[h.f] : "Bean";
+  const h = findNotes(k).sort((a, z) => z.n.length - a.n.length)[0], own = artIn(k);
+  const d = (own && (!h || own.length >= h.n.length) && kitArt(own)) || (!h && kitArt(plain(k).trim())) || (h ? DRAW_OWN[h.n] || DRAW_SUB[h.sub] || DRAW_FAM[h.f] : "Bean");
   drawMemo.set(k, d); return d;
 }
 function notesOf(b){
   let l = String(b.flavour || "").split(/[,;/|·•+&\n]|\.\s|\s(?:and|with)\s/i).map(x => x.trim().replace(/\.$/, "")).filter(Boolean);
   if (l.length === 1) { const f = findNotes(l[0]); if (f.length > 1) l = f.map(x => x.n); }       // "peach cocoa jasmine" with no commas
-  return [...new Set(l.map(x => cap(x.slice(0, 30))))].slice(0, 8);
+  return [...new Set(l.map(x => cap((x.length > 3 && x === x.toUpperCase() ? x.toLowerCase() : x).slice(0, 30))))].slice(0, 8);
 }
 // the first note leads, unless another open bag on that shelf already has that picture. Tap a note in Edit to choose yourself
 function leadIn(notes, b, used){
   const own = notes.findIndex(n => n.toLowerCase() === String(b.lead || "").toLowerCase()); if (own >= 0) return own;
-  return Math.max(0, notes.findIndex(n => !used.has(drawOf(n))));
+  const free = notes.findIndex(n => drawOf(n) !== "Bean" && !used.has(drawOf(n)));
+  return Math.max(0, free >= 0 ? free : notes.findIndex(n => drawOf(n) !== "Bean"));
 }
 let leadMemo = null;
 function leads(){
@@ -2110,8 +2197,10 @@ function fruitOf(b){
 const fvars = c => `--fb:${c[0]};--fi:${c[1]};--fw:${c[2]}`;
 const svgOf = (d, cls = "", st = "") => `<svg viewBox="0 0 200 200" aria-hidden="true"${cls ? ` class="${cls}"` : ""}${st ? ` style="${st}"` : ""}>${ART[d]}</svg>`;
 const SLOT = [[43,-15,76],[22,4,27],[1,21,24],[26,35,21],[4,49,18],[28,58,17],[48,59,17],[68,62,15]], THIN = [[56,-7,48],[46,-5,19],[29,-6,15]];
-const fpic = (f, k = 1) => `<span class="fpic">${(f.notes.length ? f.notes : ["bean"]).slice(0, k ? 8 : 3).map((n, i) => { const [x, y, w] = (k ? SLOT : THIN)[i]; return svgOf(drawOf(n), "", `left:${x}%;top:${(y * (k || 1)).toFixed(1)}%;width:${i && k ? (w * (k < 1 ? .88 : 1)).toFixed(1) : w}%;z-index:${i ? 1 : 0}`); }).join("")}</span>`;
-const noteTile = (n, x = "", act = "") => `<${act ? "button" : "span"} class="nt ${x}" style="${fvars(COL[drawOf(n)])}"${act ? ` data-act="${act}" data-v="${esc(n)}"` : ""}>${svgOf(drawOf(n))}<span>${esc(n)}</span></${act ? "button" : "span"}>`;
+// notes still waiting for a drawing stay out of the picture, so it never fills up with plain beans
+const drawn = f => { const l = f.notes.filter((n, i) => drawOf(n) !== "Bean"); return l.length ? l : ["bean"]; };
+const fpic = (f, k = 1) => `<span class="fpic">${drawn(f).slice(0, k ? 8 : 3).map((n, i) => { const [x, y, w] = (k ? SLOT : THIN)[i]; return svgOf(drawOf(n), "", `left:${x}%;top:${(y * (k || 1)).toFixed(1)}%;width:${i && k ? (w * (k < 1 ? .88 : 1)).toFixed(1) : w}%;z-index:${i ? 1 : 0}`); }).join("")}</span>`;
+const noteTile = (n, x = "", act = "") => `<${act ? "button" : "span"} class="nt ${x}" style="${fvars(COL[drawOf(n)])}"${act ? ` data-act="${act}" data-v="${esc(n)}"` : ""}>${svgOf(drawOf(n))}<span${(w => w > 9 ? ` style="font-size:${w > 12 ? 70 : w > 10 ? 78 : 88}%"` : "")(Math.max(...n.split(/\s+/).map(x => x.length)))}>${esc(n)}</span></${act ? "button" : "span"}>`;
 
 /* names stretch to fill the line; measured once, then remembered */
 const fitMemo = new Map(); let fitEl = null;
@@ -2176,7 +2265,7 @@ function fCard(b, opt = {}){
   const facts = [b.region || b.origin, (b.process || "").toLowerCase(), b.roast && b.roast.toLowerCase() + " roast"].filter(Boolean).join(", ");
   const photo = b.photo && /^data:image\/(jpeg|png|webp);base64,/.test(b.photo);
   return `<div class="bagx fx" style="${fvars(f.c)}"><div class="fside front">${fpic(f)}${fitName(nm, 104)}${facts ? `<p>${esc(cap(facts))}${b.finished ? ". Finished" : ""}</p>` : ""}</div>
-   <div class="fside back" aria-hidden="true">${photo ? `<div class="fphoto" style="background-image:url('${photoURL(b.photo)}')"></div>` : ""}<h2>${esc(nm)}</h2><dl>${backRows(b).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}${b.flavour ? `<div class="w"><dt>Notes</dt><dd>${esc(b.flavour)}</dd></div>` : ""}${b.notes ? `<div class="w"><dt>My notes</dt><dd style="white-space:pre-wrap;font-weight:500">${esc(b.notes)}</dd></div>` : ""}</dl></div></div>`;
+   <div class="fside back" aria-hidden="true">${photo ? `<div class="fphoto" style="background-image:url('${photoURL(b.photo)}')"></div>` : ""}<h2>${esc(nm)}</h2><dl>${backRows(b).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}${b.flavour ? `<div class="w"><dt>Notes</dt><dd>${esc(notesOf(b).join(", "))}</dd></div>` : ""}${b.notes ? `<div class="w"><dt>My notes</dt><dd style="white-space:pre-wrap;font-weight:500">${esc(b.notes)}</dd></div>` : ""}</dl></div></div>`;
 }
 const TS = {hide:[], id:null};
 function fTaste(b){
@@ -2245,7 +2334,7 @@ async function fCanvas(f, W, H, k, only){
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
   try { await Promise.all([document.fonts.load("800 90px Anybody"), document.fonts.load('700 40px "Familjen Grotesk"'), document.fonts.load('400 40px "Familjen Grotesk"')]); } catch {}
   x.fillStyle = f.c[0]; x.fillRect(0, 0, W, H);
-  const l = (f.notes.length ? f.notes : ["bean"]).slice(0, only || 8), im = await Promise.all(l.map(n => artImg(drawOf(n))));
+  const l = drawn(f).slice(0, only || 8), im = await Promise.all(l.map(n => artImg(drawOf(n))));
   im.forEach((m, i) => { const [a, b, w] = SLOT[i], z = w / 100 * W * (i ? .9 : .86), e = z * .05; x.drawImage(m, a / 100 * W - e, b / 100 * W * k - e, z + 2 * e, z + 2 * e); });
   // the name, one line at a time, stretched to the full width
   const name = (t, y, size) => { const L = nameLines(t), s = L.length > 1 ? size * .74 : size; L.slice().reverse().forEach(q => { let z = s; x.font = `800 ${z}px Anybody, Impact, sans-serif`; let sc = (W - 120) / x.measureText(q).width; if (sc < .62) { z *= sc / .62; sc = .62; } sc = Math.min(sc, 1.6); x.save(); x.translate(60, y); x.scale(sc, 1); x.font = `800 ${z}px Anybody, Impact, sans-serif`; x.fillStyle = f.c[1]; x.fillText(q, 0, 0); x.restore(); y -= z * .9; }); return y; };
