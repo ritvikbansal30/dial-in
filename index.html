@@ -2460,9 +2460,14 @@ const Wh = (() => {
   const rate = b => { const l = (b.logs || []).filter(g => g.rating); return b.rating || (l.length ? Math.round(l.reduce((s, g) => s + g.rating, 0) / l.length * 10) / 10 : 0); };
   const sorted = l => [...l].map(n => ({n, ...look(n), nm:n})).sort((a, z) => at[a.g] - at[z.g]);
   function mini(b){
-    begin("m" + (b.id || "x")); const l = sorted(notesOf(b)), n = l.length, w = 360 / (n || 1), a0 = n === 1 ? -180 : -w / 2, st = 'stroke="var(--bg)" stroke-width="6"', r = rate(b); let j = 0, runs = [];
+    begin("m" + (b.id || "x")); const all = notesOf(b), main = all.length ? fruitOf(b).main || all[0] : "", l = sorted(all.length > 1 ? all.filter(x => x !== main) : all), n = l.length, w = 360 / (n || 1), a0 = n === 1 ? -180 : -w / 2, st = 'stroke="var(--bg)" stroke-width="6"', runs = [];
     l.forEach((x, i) => { const q = runs.at(-1); if (q && q.f === x.f) q.b++; else runs.push({f:x.f, a:i, b:i + 1}); });
-    return `<svg viewBox="0 0 390 390" aria-hidden="true">${n ? runs.map(u => sec(66, 92, a0 + u.a * w, a0 + u.b * w, F[u.f].c, st)).join("") + l.map((x, i) => sec(92, 188, a0 + i * w, a0 + (i + 1) * w, F[x.f].t, st) + pic(x.nm, pt(140, a0 + (i + .5) * w), Math.min(74, w * 1.5))).join("") : sec(66, 188, 0, 360, "var(--lit)", st)}<circle cx="${C}" cy="${C}" r="60" fill="${DP}"/><text x="${C}" y="${C + (r ? 16 : 10)}" text-anchor="middle" font-weight="700" font-size="${r ? (r % 1 ? 38 : 46) : 28}" fill="#fff" ${DISP}>${r || "New"}</text></svg>`;
+    return `<svg viewBox="0 0 390 390" aria-hidden="true">${n ? runs.map(u => sec(66, 92, a0 + u.a * w, a0 + u.b * w, F[u.f].c, st)).join("") + l.map((x, i) => sec(92, 188, a0 + i * w, a0 + (i + 1) * w, F[x.f].t, st) + pic(x.nm, pt(140, a0 + (i + .5) * w), Math.min(74, w * 1.5))).join("") : sec(66, 188, 0, 360, "var(--lit)", st)}<circle cx="${C}" cy="${C}" r="62" fill="${main ? F[look(main).f].t : DP}"/>${main ? pic(main, [C, C], 88) : ""}</svg>`;
+  }
+  // the shelf says what a coffee is like: its main note's family first, then the one it has most of
+  function taste(b){
+    const all = notesOf(b), m = new Map(); if (!all.length) return "No notes yet"; all.forEach(n => { const f = look(n).f; if (f !== "Other") m.set(f, (m.get(f) || 0) + 1); });
+    const first = look(fruitOf(b).main || all[0]).f, l = [...m.keys()].sort((p, q) => (q === first) - (p === first) || m.get(q) - m.get(p)).slice(0, 2); return l.length ? cap(l.join(" and ").toLowerCase()) : all.slice(0, 2).join(", ");
   }
   /* one coffee on the whole wheel. Its notes swell and light up; a purple edge means you have tasted it */
   function profile(b, o = {}){
@@ -2553,7 +2558,7 @@ const Wh = (() => {
     const tick = W > 120 ? 5 : W > 50 ? 2 : 1, lab = W > 50 ? 10 : 5;
     return `<div class="wdial"><svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="translate(0 249)"><circle cx="${C}" cy="${C}" r="410" fill="#5a2cc0"/><g id="tm-dial" style="transform-origin:${C}px ${C}px;transform:rotate(${(-(t.done ? 1 : fLevel(t)) * SP).toFixed(2)}deg)">${parts.map(([a, b, n], i) => { const f = F[col[i % 6]]; return sec(290, 350, a * SP, b * SP, f.c, 'stroke="#5a2cc0" stroke-width="5"') + ((b - a) * SP > 12 ? arc(312, a * SP, Math.min(b * SP, a * SP + 60), n, 20, f.i) : ""); }).join("")}${W ? Array.from({length:Math.floor(W / tick) + 1}, (_, i) => i * tick).map(v => { const a = v / W * SP, big = v % lab === 0; return `<path d="M${pt(406, a)}L${pt(big ? 380 : 392, a)}" stroke="#fff" stroke-width="${big ? 3.5 : 2}"/>` + (big ? `<text transform="translate(${pt(360, a)}) rotate(${a.toFixed(1)})" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${v}</text>` : ""); }).join("") : ""}</g><circle cx="${C}" cy="${C}" r="278" fill="#341080"/><path d="M195 -169L178 -211H212Z" fill="#fff"/></g></svg></div>`;
   }
-  return {mini, profile, say, bars, view, block, zoom, clean, kindText, dial, look, same, PARTS, R0, RK, SP:340};
+  return {mini, taste, profile, say, bars, view, block, zoom, clean, kindText, dial, look, same, PARTS, R0, RK, SP:340};
 })();
 
 const wCard = (b, opt = {}) => {
@@ -2564,11 +2569,10 @@ const wCard = (b, opt = {}) => {
 };
 function wHome(){
   const list = beansFor(state.mode).sort((a, z) => (a.finished ? 1 : 0) - (z.finished ? 1 : 0) || recency(z) - recency(a)), w = MODE_WORD[state.mode];
-  const left = b => { const g = num(b.grams), u = (b.logs || []).reduce((n, x) => n + (num(x.dose) || 0), 0); return b.finished ? "Finished" : g ? `${Math.max(0, Math.round(g - u))} g left` : (b.logs || []).length ? `${b.logs.length} ${b.logs.length === 1 ? w[0] : w[1]}` : "Not brewed yet"; };
   return `<header class="ftop"><div class="ftabs" role="tablist">${MODES.map(m => `<button role="tab" data-act="mode" data-mode="${m}" class="${state.mode === m ? "on" : ""}" aria-selected="${state.mode === m}">${MODE_WORD[m][2]}</button>`).join("")}</div></header>
   ${Cloud.status === "signedout" ? '<button class="nudge" data-act="go" data-to="settings">Sign in to back up and sync your beans</button>' : ""}
   <h1 class="fh">Your coffees</h1>
-  ${list.length ? `<div class="wshelf">${list.map(b => `<button data-act="open" data-id="${esc(b.id)}" class="${b.finished ? "fin" : ""}">${Wh.mini(b)}<b>${esc((b.name || "Untitled").trim())}</b><span>${left(b)}</span></button>`).join("")}</div>` : `<button class="wempty" data-act="add-beans">${Wh.mini({id:"ex", name:"", flavour:"Strawberry, jasmine, honey, peach, cocoa", logs:[]})}<b>Add your first bag</b><span>Its tasting notes become its wheel.</span></button>`}
+  ${list.length ? `<div class="wshelf">${list.map(b => `<button data-act="open" data-id="${esc(b.id)}" class="${b.finished ? "fin" : ""}">${Wh.mini(b)}<b>${esc((b.name || "Untitled").trim())}</b><span>${b.finished ? "Finished" : esc(Wh.taste(b))}</span></button>`).join("")}</div>` : `<button class="wempty" data-act="add-beans">${Wh.mini({id:"ex", name:"", flavour:"Strawberry, jasmine, honey, peach, cocoa", logs:[]})}<b>Add your first bag</b><span>Its tasting notes become its wheel.</span></button>`}
   <div style="height:80px"></div>${fNav("home")}`;
 }
 function wTimer(){
