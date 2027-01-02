@@ -60,7 +60,8 @@ const WANT = (w) => {
   else out.push("They want it HOT.");
   if (w.drink) out.push(`Drink: ${w.drink}. Include milk or water amounts in grams/ml and the build order in the steps.`);
   if (w.milk === "milk") out.push("They will add milk, so brew a little stronger (tighter ratio) and say how much milk.");
-  if (w.cups && w.cups !== "1") out.push(`Make ${w.cups} cups: scale dose and water for ${w.cups} cups.`);
+  if (w.dose) out.push(`Use EXACTLY ${w.dose} g of coffee. Build the water or yield, bloom, pours, ice and timing around that dose, and adjust grind and brew time if it is a small or large brew. Their chosen dose overrides any rule about keeping or changing the dose.`);
+  else if (w.cups && w.cups !== "1") out.push(`Make ${w.cups} cups: scale dose and water for ${w.cups} cups.`);
   if (w.goal) out.push(`Taste they want: ${w.goal}. Steer grind, temperature, ratio and agitation toward this and explain how in why.`);
   return "What they want to make: " + out.join(" ") + "\n";
 };
@@ -220,14 +221,14 @@ module.exports = async function handler(req, res) {
     let base = body.base && typeof body.base === "object" ? body.base : {};
     if (JSON.stringify(base).length > 6000) base = { recipe: base.recipe || null, lastBrews: (base.lastBrews || []).slice(-2) };
     const wv = body.want && typeof body.want === "object" ? body.want : null;
-    const want = wv ? { serve: wv.serve === "iced" ? "iced" : "hot", drink: str(wv.drink, 30), milk: wv.milk === "milk" ? "milk" : "", cups: ["1", "2", "3"].includes(String(wv.cups)) ? String(wv.cups) : "1", goal: str(wv.goal, 30) } : null;
+    const want = wv ? { dose: Number(wv.dose) >= 5 && Number(wv.dose) <= 100 ? String(Number(wv.dose)) : "", serve: wv.serve === "iced" ? "iced" : "hot", drink: str(wv.drink, 30), milk: wv.milk === "milk" ? "milk" : "", cups: ["1", "2", "3"].includes(String(wv.cups)) ? String(wv.cups) : "1", goal: str(wv.goal, 30) } : null;
     prompt = IMPROVE(mode, bean, base, want); parts = [{ text: prompt }];
   } else if (action === "suggest") {
     if (!mode) return res.status(400).json({ error: "bad_request" });
     const library = (Array.isArray(body.library) ? body.library : []).slice(0, 16).map((r) => ({ name: str(r && r.name, 60), dose: str(r && r.dose, 6), water: str(r && r.water, 6), yield: str(r && r.yield, 6), tempC: str(r && r.tempC, 4), orient: str(r && r.orient, 10), grind: str(r && r.grind, 60), note: str(r && r.note, 140) }));
     const brews = (Array.isArray(body.brews) ? body.brews : []).slice(-4).map((g) => { g = g && typeof g === "object" ? g : {}; return { dose: str(g.dose, 6), water: str(g.water, 6), yield: str(g.yield, 6), tempC: str(g.tempC, 4), grind: str(g.grind, 40), time: str(g.time, 5), stars: str(g.stars, 2), notes: str(g.notes, 160) }; });
     const wv = body.want && typeof body.want === "object" ? body.want : null;
-    const want = wv ? { serve: wv.serve === "iced" ? "iced" : "hot", drink: str(wv.drink, 30), milk: wv.milk === "milk" ? "milk" : "", cups: ["1", "2", "3"].includes(String(wv.cups)) ? String(wv.cups) : "1", goal: str(wv.goal, 30) } : null;
+    const want = wv ? { dose: Number(wv.dose) >= 5 && Number(wv.dose) <= 100 ? String(Number(wv.dose)) : "", serve: wv.serve === "iced" ? "iced" : "hot", drink: str(wv.drink, 30), milk: wv.milk === "milk" ? "milk" : "", cups: ["1", "2", "3"].includes(String(wv.cups)) ? String(wv.cups) : "1", goal: str(wv.goal, 30) } : null;
     prompt = SUGGEST(mode, bean, library, brews, want); parts = [{ text: prompt }];
   } else {
     const text = str(body.text, 8000).trim();

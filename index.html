@@ -609,6 +609,12 @@ button{touch-action:manipulation}
 .sp-b{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin-top:12px}
 .sp-b button{padding:14px 8px;border-radius:999px;font-weight:600;font-size:16px;background:var(--i);color:var(--p)}
 .sp-b button+button{background:none;color:var(--i);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--i) 40%,transparent)}
+
+.dose{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px}.want .dose{margin:0}.dose>span{font-weight:600;font-size:15px}
+.stp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+.stp button{width:44px;height:44px;font-size:22px;line-height:1}
+.stp label{display:flex;align-items:baseline;gap:3px}.stp input{width:42px;border:0;background:none;color:inherit;font:600 17px var(--f-body);text-align:right;padding:0;outline-offset:4px}.stp i{font-style:normal;color:var(--muted);font-size:14px}
+.dose-r{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 </style>
 
 </head>
@@ -1523,11 +1529,12 @@ const Coach = {
       const { data } = await Cloud.sb.auth.getSession(); const token = data && data.session ? data.session.access_token : null;
       if (!token) throw {code:"unauthorized"};
       const brews = b.logs.slice(-5).map(g => ({date:g.date, method:g.method, machine:g.machine, grinder:g.grinder, grind:g.grind, dose:g.dose, water:g.water, yield:g.yield, tempC:g.tempC, time:g.time, steep:g.steep, press:g.press, orient:g.orient, filter:g.filter, serve:g.serve, drink:g.drink, extras:g.x, pours:g.stages, stars:g.rating, taste:g.sens, flavours:g.tags, notes:g.comments}));
-      const res = await fetch("/api/recipe", {method:"POST", signal:ctl.signal, headers:{"Content-Type":"application/json", Authorization:"Bearer " + token}, body:JSON.stringify({action:"improve", mode:b.mode || "pour", bean:beanInfo(b), base:{lastBrews:brews}, want: asked && Rec.want ? {serve: Rec.want.serve, drink: (b.mode === "espresso" ? Rec.want.drink : ""), milk: (b.mode === "espresso" ? "" : Rec.want.milk), cups: Rec.want.cups, goal: (GOALS.find(g => g[0] === Rec.want.goal) || GOALS[0])[1]} : null})});
+      const res = await fetch("/api/recipe", {method:"POST", signal:ctl.signal, headers:{"Content-Type":"application/json", Authorization:"Bearer " + token}, body:JSON.stringify({action:"improve", mode:b.mode || "pour", bean:beanInfo(b), base:{lastBrews:brews}, want: asked && Rec.want ? {serve: Rec.want.serve, drink: (b.mode === "espresso" ? Rec.want.drink : ""), milk: (b.mode === "espresso" ? "" : Rec.want.milk), dose: Rec.want.dose, cups: Rec.want.cups, goal: (GOALS.find(g => g[0] === Rec.want.goal) || GOALS[0])[1]} : null})});
       let out = {}; try { out = await res.json(); } catch {}
       if (res.status === 404) throw {code:"not_configured"};
       if (!res.ok) throw {code: out.error || "failed", status: out.status};
-      const r = (out.recipes || []).find(x => x && x.name && Array.isArray(x.steps));
+      let r = (out.recipes || []).find(x => x && x.name && Array.isArray(x.steps));
+      if (r && asked && Rec.want && Rec.want.dose) r = asOriginal(scaleRecipe({...r, mode: b.mode || "pour"}, Rec.want.dose));
       if (!r) throw {code:"failed"};
       const cur = clone(getBean(id)), l = latestLog(cur);
       cur.coach = {forLog: l.id || String(cur.logs.length - 1), at: Date.now(), recipe: {...r, ...(asked && Rec.want ? {serve:Rec.want.serve, drink:Rec.want.drink} : {}), id: newId(), source: "coach", mode: cur.mode || "pour"}};
@@ -1548,6 +1555,7 @@ function coachHTML(b){
   if (coachFresh(b)) { const r = b.coach.recipe;
     return `<div class="coach"><h3>Before your next ${w}</h3>${coachChanges(r)}
       <div class="coach-spec">${esc(recMeta(r))}${r.grind ? " · grind " + esc(r.grind) : ""}</div>
+      ${doseHTML(r, "coach-dose")}
       ${pourHTML(r)}
       <button class="btn" data-act="coach-brew">Brew it</button>
       <div class="coach-links"><button data-act="coach-log">Just log it</button><button data-act="coach-open">See steps</button><button data-act="coach-get">Ask again</button></div></div>`; }
@@ -2005,6 +2013,39 @@ const BOOK = [
 
 /* ================= recipes (AI ideas, import from your book, step timer) ================= */
 const fmtClock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+/* ---------- choose your grams: everything else in the recipe scales with the coffee ---------- */
+const DOSE = {min:5, max:100};
+const doseStep = mode => mode === "espresso" ? .5 : 1;
+const fitDose = v => { const n = num(v); return n ? Math.min(DOSE.max, Math.max(DOSE.min, Math.round(n * 10) / 10)) : null; };
+function scaleRecipe(r, dose){
+  const o = r.base || r, d0 = num(o.dose), d = fitDose(dose); if (!d0 || !d) return r;      // always scale from the original, so steps of 1 g don't drift
+  const f = d / d0, q = v => { const n = num(v); if (!n) return v; const x = n * f; return String(x >= 20 ? Math.round(x) : Math.round(x * 2) / 2); };
+  const out = clone(o); delete out.base; if (f === 1) return {...out, id:r.id};
+  out.dose = String(d); out.water = q(o.water); out.yield = q(o.yield);
+  const plan = (o.pours || []).length && o.mode === "pour" ? pourPlan(o) : null;
+  if (plan) {                                                      // round the running total, so the pours still add up to the water
+    let run = 0, done = 0; const next = w => { run += w * f; const v = Math.round(run) - done; done += v; return String(v); };
+    if (plan.bloom) out.bloomWater = next(plan.bloom);
+    out.pours = plan.pours.map(x => ({water: next(x.w), at: x.at == null ? "" : String(x.at)}));
+    if (num(out.water) && Math.abs(num(out.water) - done) <= 2) out.water = String(done);
+  } else if (o.bloomWater) out.bloomWater = q(o.bloomWater);
+  out.steps = (o.steps || []).map(x => ({...x, text: String(x.text).replace(/(\d+(?:\.\d+)?)(\s*)(g|ml|grams?)\b/gi, (m, n, sp, u) => (+n === d0 ? d : q(n)) + sp + u)}));
+  out.id = r.id; out.base = clone(o); return out;
+}
+const asOriginal = r => { const c = clone(r); delete c.base; return c; };
+function doseHTML(r, act){
+  const d0 = num((r.base || r).dose), d = num(r.dose); if (!d0) return "";
+  const f = d / d0, tip = r.mode === "espresso" && f !== 1 ? "Check this dose fits your basket." : f > 1.3 ? "Much bigger brew: grind a little coarser so it doesn't run slow." : f < .75 ? "Much smaller brew: grind a little finer so it doesn't run fast." : "";
+  return `<div class="dose"><span>Coffee</span>${stepper(r.dose, act)}${f !== 1 ? `<button class="dose-r" data-act="${act}" data-v="${d0}">Back to ${d0} g</button>` : ""}</div>${tip ? `<div class="hint">${tip}</div>` : ""}`;
+}
+const stepper = (v, act) => `<div class="stp"><button data-act="${act}" data-d="-1" aria-label="Less coffee">−</button><label><input data-dose="${act}" inputmode="decimal" maxlength="5" value="${esc(v)}" aria-label="Grams of coffee"><i>g</i></label><button data-act="${act}" data-d="1" aria-label="More coffee">+</button></div>`;
+const doseFrom = (el, cur, mode) => el.dataset.d ? fitDose((num(cur) || 15) + el.dataset.d * doseStep(mode)) : fitDose(el.dataset.v);
+const DOSE_SET = {
+  "rec-dose"(v){ if (state.cur && v) state.cur = scaleRecipe(state.cur, v); render(); },
+  "coach-dose"(v){ const b = clone(getBean(state.params.id)); if (!b || !b.coach || !b.coach.recipe) return; if (v) { b.coach.recipe = scaleRecipe(b.coach.recipe, v); Store.saveBean(b); } render(); },
+  "want-dose"(v){ const w = Rec.want; if (!w) return; w.dose = v ? String(v) : ""; state.settings.doses = {...(state.settings.doses || {}), [w.mode]: w.dose}; Store.saveSettings(); render(); },
+};
+
 /* ---------- the pour plan: how many pours, how much, when ---------- */
 const pourLabel = n => n + (n === 1 ? " pour" : " pours");
 function pourPlan(r){
@@ -2068,7 +2109,7 @@ const Rec = {
       if (action === "suggest") {
         body.bean = b ? {name:b.name, brand:b.brand, origin:b.origin, flavour:b.flavour, roast:b.roast, process:b.process} : {};
         body.library = this.saved().filter(r => r.mode === mode).slice(0, 10).concat(BOOK.filter(r => r.mode === mode)).map(r => ({name:r.name, dose:r.dose, water:r.water, yield:r.yield, tempC:r.tempC, orient:r.orient, grind:r.grind, note:r.note}));
-        const w = wantOf(b); body.want = {serve: w.serve, drink: mode === "espresso" ? w.drink : "", milk: mode === "espresso" ? "" : w.milk, cups: w.cups, goal: (GOALS.find(g => g[0] === w.goal) || GOALS[0])[1]};
+        const w = wantOf(b); body.want = {serve: w.serve, drink: mode === "espresso" ? w.drink : "", milk: mode === "espresso" ? "" : w.milk, dose: w.dose, cups: w.cups, goal: (GOALS.find(g => g[0] === w.goal) || GOALS[0])[1]};
         if (b) body.brews = (b.logs || []).slice(-4).map(g => ({dose:g.dose, water:g.water, yield:g.yield, tempC:g.tempC, grind:g.grind, time:g.time || g.steep, stars:g.rating, notes:g.comments}));
       } else {
         body.text = text.slice(0, 8000);
@@ -2088,7 +2129,7 @@ const Rec = {
       if (res.status === 404) throw {code:"not_configured"};
       let out = {}; try { out = await res.json(); } catch {}
       if (!res.ok) throw {code: out.error || "failed", status: out.status};
-      const got = (out.recipes || []).filter(r => r && r.name && Array.isArray(r.steps)).map(r => ({...r, id:newId(), source: action === "import" ? "book" : "ai", ...(action === "suggest" && Rec.want ? {serve:Rec.want.serve, drink:mode === "espresso" ? Rec.want.drink : ""} : {})}));
+      const got = (out.recipes || []).filter(r => r && r.name && Array.isArray(r.steps)).map(r => ({...r, id:newId(), source: action === "import" ? "book" : "ai", ...(action === "suggest" && Rec.want ? {serve:Rec.want.serve, drink:mode === "espresso" ? Rec.want.drink : ""} : {})})).map(r => action === "suggest" && body.want.dose && num(r.dose) !== num(body.want.dose) ? asOriginal(scaleRecipe(r, body.want.dose)) : r);
       this.list = got; this.beanId = b ? b.id : null; this.kindShown = action;
       this.note = got.length ? (action === "import" ? "Check the amounts below before you save. Reading can make mistakes." : (out.searched ? "Based on what turned up in a web search (summary inside each recipe). Still starting points, so adjust to taste." : "Web search wasn't available, so these are general starting points. Adjust to taste."))
                             : (action === "import" ? "Couldn't find a recipe in that. Try a clearer photo, or paste the text." : "Nothing came back. Try again.");
@@ -2137,6 +2178,7 @@ function vRecipe(){
   return bar(iconBtn("go", "back", "Back", 'data-to="recipes"'), "Recipe", "") + `
   <div class="lead"><h2>${esc(r.name)}</h2><p>${MODE_WORD[r.mode][2]}</p></div>
   ${r.why ? `<p class="why">${esc(r.why)}</p>` : ""}
+  ${doseHTML(r, "rec-dose")}
   <div class="spec">${recSpec(r).map(([v, k]) => `<div><strong>${esc(v)}</strong><small>${k}</small></div>`).join("")}</div>
   ${pourHTML(r)}
   <div class="sec-h">Steps <small>${total ? "about " + fmtClock(total) : "no timings"}</small></div>
@@ -2303,8 +2345,11 @@ Object.assign(actions, {
 const GOALS = [["balanced","Balanced"],["sweeter","Sweeter"],["brighter","Brighter, fruitier"],["bolder","Bolder, stronger"],["clean","Light & clean"]];
 function wantOf(b){
   if (!Rec.want) { const l = b && (b.logs || []).slice(-1)[0]; Rec.want = {serve: (l && l.serve) || "hot", drink: (l && l.drink) || "", milk: "black", cups: "1", goal: "balanced"}; }
+  const m = state.overlay && state.overlay.type === "want" ? (b && b.mode) || "pour" : state.rmode || (b && b.mode) || "pour";
+  if (Rec.want.mode !== m) { Rec.want.mode = m; Rec.want.dose = (state.settings.doses || {})[m] || ""; }          // your grams are remembered for each brew style
   return Rec.want;
 }
+const wantStart = (mode, b) => { const l = b && (b.logs || []).slice(-1)[0]; return fitDose(l && l.dose) || (mode === "espresso" ? 18 : 15); };
 function wantHTML(mode, b){
   const w = wantOf(b), chip = (k, v, n) => `<button class="chip sm ${w[k] === v ? "on" : ""}" data-act="want" data-k="${k}" data-v="${esc(v)}" aria-pressed="${w[k] === v}">${esc(n)}</button>`;
   const drinks = mode === "espresso" ? (w.serve === "iced" ? ICED_DRINKS : HOT_DRINKS).filter(d => d !== "Other") : null;
@@ -2312,10 +2357,16 @@ function wantHTML(mode, b){
     <div class="seg">${["hot","iced"].map(v => `<button data-act="want" data-k="serve" data-v="${v}" class="${w.serve === v ? "on" : ""}">${v === "hot" ? "Hot" : "Iced"}</button>`).join("")}</div>
     ${drinks ? `<span class="glabel">Drink</span><div class="chips">${drinks.map(d => chip("drink", d, d)).join("")}</div>`
       : `<span class="glabel">How you drink it</span><div class="chips">${chip("milk", "black", "Black")}${chip("milk", "milk", "With milk")}</div>`}
-    <span class="glabel">How many cups</span><div class="chips">${["1","2","3"].map(v => chip("cups", v, v === "1" ? "1 cup" : v + " cups")).join("")}</div>
+<span class="glabel">How much coffee</span>
+    <div class="dose"><button class="chip sm ${w.dose ? "" : "on"}" data-act="want-dose" data-v="" aria-pressed="${!w.dose}">You decide</button>${w.dose ? stepper(w.dose, "want-dose") : `<button class="chip sm" data-act="want-dose" data-v="${wantStart(mode, b)}">Choose grams</button>`}</div>
+    ${w.dose ? "" : `<span class="glabel">How many cups</span><div class="chips">${["1","2","3"].map(v => chip("cups", v, v === "1" ? "1 cup" : v + " cups")).join("")}</div>`}
     <span class="glabel">Taste you're after</span><div class="chips">${GOALS.map(([v, n]) => chip("goal", v, n)).join("")}</div></div>`;
 }
-Object.assign(actions, { want(el){ const w = Rec.want; w[el.dataset.k] = el.dataset.v; if (el.dataset.k === "serve") w.drink = ""; const y = scrollY; render(); scrollTo(0, y); } });
+Object.assign(actions, {
+  "rec-dose"(el){ DOSE_SET["rec-dose"](doseFrom(el, state.cur.dose, state.cur.mode)); },
+  "coach-dose"(el){ const r = (getBean(state.params.id).coach || {}).recipe; if (r) DOSE_SET["coach-dose"](doseFrom(el, r.dose, r.mode)); },
+  "want-dose"(el){ DOSE_SET["want-dose"](doseFrom(el, Rec.want.dose, Rec.want.mode)); },
+  want(el){ const w = Rec.want; w[el.dataset.k] = el.dataset.v; if (el.dataset.k === "serve") w.drink = ""; const y = scrollY; render(); scrollTo(0, y); } });
 
 /* ================= share a recipe with a friend: image card + link that opens in Dial-In ================= */
 const b64u = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -2813,6 +2864,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   const el = e.target;
+  if (el.dataset.dose) { const v = fitDose(String(el.value).replace(",", ".")); DOSE_SET[el.dataset.dose](v); if (!v) { lastHTML = lastLayer = ""; render(); } return; }
   if (el.id === "f-method" && state.logDraft) { refreshExtras(); return; }
   if (el.dataset.j) { J[el.dataset.j] = el.value; render(); return; }
   if (el.dataset.an) { AN[el.dataset.an] = el.value; const y = scrollY; render(); scrollTo(0, y); return; }
