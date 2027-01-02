@@ -1079,7 +1079,7 @@ function beansFor(mode){
 
 function vHome(){
   if (fruity()) return fHome();
-  const list = beansFor(state.mode), w = MODE_WORD[state.mode];
+  const list = beansFor(state.mode).filter(b => !b.finished), w = MODE_WORD[state.mode];
   const idx = Math.min(state.railIndex[state.mode] || 0, Math.max(0, list.length - 1));
   const sample = {name:"Ratnagiri Estate", brand:"Sample Roasters", origin:"Chikmagalur, India", flavour:"Peach, cocoa, jasmine", roast:"Medium", process:"Washed", roastDate:"2026-10-02", grams:"250", rating:4, theme:"harbour", mode:state.mode, logs:[{},{}]};
   const hr = new Date().getHours(), hi = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
@@ -1637,7 +1637,7 @@ const actions = {
     state.draft = {...clone(b), custom: b.custom || {label:"#7A4B2A", paper:"#EFE6D8", band:"#E8C9A0"}};
     go(fruity() ? "bean-form" : "bean-theme", {editing:true});
   },
-  finish(){ const b = clone(getBean(state.params.id)); b.finished = !b.finished; Store.saveBean(b); state.overlay = null; render(); toast(b.finished ? "Marked as finished" : "Back on the open shelf"); },
+  finish(){ const b = clone(getBean(state.params.id)); b.finished = !b.finished; Store.saveBean(b); state.overlay = null; if (b.finished) { go("home"); toast("Finished. Find it in Journal, under Finished bags"); } else { render(); toast("Back on your shelf"); } },
   "ask-remove"(){ state.overlay = {type:"confirm", title:"Remove these beans?", text:"Every logged brew for this bag will be removed too.", ok:"Remove", act:"remove"}; render(); },
   remove(){ Store.deleteBean(state.params.id); state.draft = null; state.params = {}; go("home"); toast("Beans removed"); },
   share(){ const b = getBean(state.params.id); shareFlow(b); },
@@ -1974,9 +1974,14 @@ function journalList(){
       <small>${esc([g.dose && out ? `${g.dose} g / ${out} g (${ratioOf(g.dose, out)})` : "", g.tempC != null ? tempTxt(g.tempC) : "", g.time ? timeTxt(g.time) : g.steep ? timeTxt(g.steep) + " steep" : ""].filter(Boolean).join(DOT()))}</small></button>
       <em>${sc ? sc + "/10" : ""}</em><label class="jpick"><input type="checkbox" data-act="j-pick" data-k="${esc(key)}" ${on ? "checked" : ""}> Compare</label></div>`; }).join("");
 }
+/* finished bags leave the shelf and live here, with all their brews */
+function finishedHTML(){
+  const when = b => Math.max(b.createdAt || 0, ...(b.logs || []).map(g => g.createdAt || 0)), l = state.beans.filter(b => b.finished).sort((a, z) => when(z) - when(a)); if (!l.length) return "";
+  return `<details class="more"><summary>Finished bags (${l.length})</summary>${l.map(b => { const w = MODE_WORD[b.mode || "pour"], n = (b.logs || []).length; return `<button class="linkrow" data-act="open" data-id="${esc(b.id)}"><span>${esc(b.name || "Untitled")}<small style="display:block;color:var(--muted)">${w[2]}, ${n} ${n === 1 ? w[0] : w[1]}${b.rating ? `, rated ${b.rating}/5` : ""}</small></span><span aria-hidden="true">›</span></button>`; }).join("")}</details>`;
+}
 function vJournal(){
   J.pick = J.pick.filter(k => allBrews().some(x => x.key === k));
-  return (fruity() ? `<h1 class="fh">Journal</h1>` : bar(iconBtn("go", "back", "Back", 'data-to="home"'), "Journal", "")) + `
+  return (fruity() ? `<h1 class="fh">Journal</h1>` : bar(iconBtn("go", "back", "Back", 'data-to="home"'), "Journal", "")) + finishedHTML() + `
   <div class="field" style="margin-top:6px"><div class="inrow"><input data-q="q" value="${esc(J.q)}" placeholder="Search bean, roaster, grinder, notes, flavours" aria-label="Search brews" autocomplete="off"></div></div>
   <div class="two"><div class="field"><div class="inrow"><select data-j="mode" aria-label="Method"><option value="">All methods</option>${MODES.map(m => `<option value="${m}" ${J.mode === m ? "selected" : ""}>${MODE_WORD[m][2]}</option>`).join("")}</select></div></div>
     <div class="field"><div class="inrow"><select data-j="sort" aria-label="Sort"><option value="new" ${J.sort==="new"?"selected":""}>Newest first</option><option value="old" ${J.sort==="old"?"selected":""}>Oldest first</option><option value="best" ${J.sort==="best"?"selected":""}>Best rated</option></select></div></div></div>
@@ -2276,11 +2281,11 @@ function bandHTML(b, big){
 }
 function fHome(){
   if (wheely()) return wHome();
-  const list = beansFor(state.mode).sort((a, z) => (a.finished ? 1 : 0) - (z.finished ? 1 : 0) || recency(z) - recency(a)), w = MODE_WORD[state.mode];
+  const list = beansFor(state.mode).filter(b => !b.finished).sort((a, z) => recency(z) - recency(a)), w = MODE_WORD[state.mode];
   const ex = {name:"Your first bag", flavour:"Strawberry, jasmine, honey, peach, cocoa", mode:state.mode};
   return `<header class="ftop"><div class="ftabs" role="tablist">${MODES.map(m => `<button role="tab" data-act="mode" data-mode="${m}" class="${state.mode === m ? "on" : ""}" aria-selected="${state.mode === m}">${MODE_WORD[m][2]}</button>`).join("")}</div></header>
   ${Cloud.status === "signedout" ? '<button class="nudge" data-act="go" data-to="settings">Sign in to back up and sync your beans</button>' : ""}
-  <div class="bands">${list.length ? list.map((b, i) => bandHTML(b, !i && !b.finished)).join("")
+  <div class="bands">${list.length ? list.map((b, i) => bandHTML(b, !i)).join("")
     : `<button class="band big" data-act="add-beans" style="${fvars(fruitOf(ex).c)}">${fpic(fruitOf(ex), .8)}${fitName(ex.name, 96)}<small>No ${w[2] === "Pour over" ? "pour over" : w[2]} beans yet. Add a bag, and its tasting notes become the picture.</small></button>`}</div>
   <div style="height:70px"></div>${fNav("home")}`;
 }
@@ -2568,11 +2573,11 @@ const wCard = (b, opt = {}) => {
   return `<div class="wfront"><h1>${esc(nm)}</h1>${facts ? `<p>${esc(cap(facts))}${b.finished ? ". Finished" : ""}</p>` : ""}${Wh.profile(b)}<div class="wkey">${n ? '<span><i class="wb"></i>On the bag</span>' : ""}${(b.logs || []).length ? "<span><i></i>You tasted it</span>" : ""}</div><p id="w-say" aria-live="polite">${esc(Wh.say(b))}</p></div>`;
 };
 function wHome(){
-  const list = beansFor(state.mode).sort((a, z) => (a.finished ? 1 : 0) - (z.finished ? 1 : 0) || recency(z) - recency(a)), w = MODE_WORD[state.mode];
+  const list = beansFor(state.mode).filter(b => !b.finished).sort((a, z) => recency(z) - recency(a)), w = MODE_WORD[state.mode];
   return `<header class="ftop"><div class="ftabs" role="tablist">${MODES.map(m => `<button role="tab" data-act="mode" data-mode="${m}" class="${state.mode === m ? "on" : ""}" aria-selected="${state.mode === m}">${MODE_WORD[m][2]}</button>`).join("")}</div></header>
   ${Cloud.status === "signedout" ? '<button class="nudge" data-act="go" data-to="settings">Sign in to back up and sync your beans</button>' : ""}
   <h1 class="fh">Your coffees</h1>
-  ${list.length ? `<div class="wshelf">${list.map(b => `<button data-act="open" data-id="${esc(b.id)}" class="${b.finished ? "fin" : ""}">${Wh.mini(b)}<b>${esc((b.name || "Untitled").trim())}</b><span>${b.finished ? "Finished" : esc(Wh.taste(b))}</span></button>`).join("")}</div>` : `<button class="wempty" data-act="add-beans">${Wh.mini({id:"ex", name:"", flavour:"Strawberry, jasmine, honey, peach, cocoa", logs:[]})}<b>Add your first bag</b><span>Its tasting notes become its wheel.</span></button>`}
+  ${list.length ? `<div class="wshelf">${list.map(b => `<button data-act="open" data-id="${esc(b.id)}" >${Wh.mini(b)}<b>${esc((b.name || "Untitled").trim())}</b><span>${esc(Wh.taste(b))}</span></button>`).join("")}</div>` : `<button class="wempty" data-act="add-beans">${Wh.mini({id:"ex", name:"", flavour:"Strawberry, jasmine, honey, peach, cocoa", logs:[]})}<b>${beansFor(state.mode).length ? "Add your next bag" : "Add your first bag"}</b><span>Its tasting notes become its wheel.</span></button>`}
   <div style="height:80px"></div>${fNav("home")}`;
 }
 function wTimer(){
