@@ -614,6 +614,7 @@ button{touch-action:manipulation}
 .stp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
 .stp button{width:44px;height:44px;font-size:22px;line-height:1}
 .stp label{display:flex;align-items:baseline;gap:3px}.stp input{width:42px;border:0;background:none;color:inherit;font:600 17px var(--f-body);text-align:right;padding:0;outline-offset:4px}.stp i{font-style:normal;color:var(--muted);font-size:14px}
+.stp input.ri{text-align:left}.dose>span{min-width:52px}
 .dose-r{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 </style>
 
@@ -1709,7 +1710,8 @@ const Special = {
   maybe(id){
     const b = getBean(id), n = b ? (b.logs || []).length : 0, sp = b && b.special;
     if (!n || b.finished || this.busy || Coach.busy || !(Cloud.user && Cloud.sb) || navigator.onLine === false) return;
-    if (sp && (sp.state === "new" || n < sp.atLogs + 3)) return;
+    const stale = sp && sp.state === "new" && !sp.v && sp.recipe && (sp.recipe.pours || []).length >= 7;   // early finds were nearly all many-pour recipes: swap those out
+    if (sp && !stale && (sp.state === "new" || n < sp.atLogs + 3)) return;
     let c = {}; try { c = JSON.parse(localStorage.getItem("dialin.special") || "{}"); } catch {}
     if (c.day !== today()) c = {day: today(), n: 0}; if (c.n >= 3) return;
     c.n++; try { localStorage.setItem("dialin.special", JSON.stringify(c)); } catch {}
@@ -1721,11 +1723,11 @@ const Special = {
     try {
       const { data } = await Cloud.sb.auth.getSession(), token = data && data.session ? data.session.access_token : null; if (!token) return;
       const res = await fetch("/api/recipe", {method:"POST", signal:ctl.signal, headers:{"Content-Type":"application/json", Authorization:"Bearer " + token}, body:JSON.stringify({action:"special", mode:b.mode || "pour", bean:beanInfo(b),
-        gear:{method:l.method, dripper:(l.x || {}).dripper, grinder:l.grinder, grind:l.grind, machine:l.machine}, avoid:((b.special || {}).seen || []).concat(l.recipe || [])})});
+        gear:{method:l.method, dripper:(l.x || {}).dripper, grinder:l.grinder, grind:l.grind, machine:l.machine}, avoid:state.beans.filter(x => x.special && x.id !== id).flatMap(x => x.special.seen || []).slice(-6).concat((b.special || {}).seen || [])})});
       if (!res.ok) return;
       const out = await res.json(), r = (out.recipes || []).find(x => x && x.name && Array.isArray(x.steps) && x.steps.length); if (!r) return;
       const cur = clone(getBean(id) || null); if (!cur) return;
-      cur.special = {state:"new", atLogs:(cur.logs || []).length, web:!!out.searched, seen:((cur.special || {}).seen || []).concat(r.name).slice(-8), recipe:{...r, id:newId(), source:"special", mode:cur.mode || "pour"}};
+      cur.special = {state:"new", v:2, atLogs:(cur.logs || []).length, web:!!out.searched, seen:((cur.special || {}).seen || []).concat(r.name).slice(-8), recipe:{...r, id:newId(), source:"special", mode:cur.mode || "pour"}};
       Store.saveBean(cur); if (state.screen === "detail" && state.params.id === id) render();
     } catch {} finally { clearTimeout(timer); this.busy = null; }
   },
@@ -2017,32 +2019,49 @@ const fmtClock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60)
 const DOSE = {min:5, max:100};
 const doseStep = mode => mode === "espresso" ? .5 : 1;
 const fitDose = v => { const n = num(v); return n ? Math.min(DOSE.max, Math.max(DOSE.min, Math.round(n * 10) / 10)) : null; };
-function scaleRecipe(r, dose){
-  const o = r.base || r, d0 = num(o.dose), d = fitDose(dose); if (!d0 || !d) return r;      // always scale from the original, so steps of 1 g don't drift
-  const f = d / d0, q = v => { const n = num(v); if (!n) return v; const x = n * f; return String(x >= 20 ? Math.round(x) : Math.round(x * 2) / 2); };
-  const out = clone(o); delete out.base; if (f === 1) return {...out, id:r.id};
-  out.dose = String(d); out.water = q(o.water); out.yield = q(o.yield);
+const outKey = mode => mode === "espresso" ? "yield" : "water";
+const fitRatio = (v, mode) => { const n = num(String(v).replace(/^\s*1\s*:\s*/, "")), m = mode === "espresso" ? [1, 8] : [4, 25]; return n ? Math.min(m[1], Math.max(m[0], Math.round(n * 10) / 10)) : null; };
+// r.rat is the ratio the person picked; without one the recipe keeps its own. ratio: undefined = leave as is, null = back to the recipe's own
+function scaleRecipe(r, dose, ratio){
+  const o = r.base || r, d0 = num(o.dose), d = fitDose(dose); if (!d0 || !d) return r;      // always scale from the original, so small steps don't drift
+  const key = outKey(o.mode), w0 = num(o[key]), rat = w0 ? (ratio === undefined ? r.rat : ratio) || null : null;
+  const f = d / d0, fw = rat ? d * rat / w0 : f, fo = o.mode === "espresso" ? f : fw;       // f follows the coffee, fw the water (or the shot)
+  const q = (v, k) => { const n = num(v); if (!n) return v; const x = n * k; return String(x >= 20 ? Math.round(x) : Math.round(x * 2) / 2); };
+  const out = clone(o); delete out.base; delete out.rat; if (f === 1 && !rat) return {...out, id:r.id};
+  out.dose = String(d); out.water = q(o.water, fo); out.yield = q(o.yield, fw);
   const plan = (o.pours || []).length && o.mode === "pour" ? pourPlan(o) : null;
   if (plan) {                                                      // round the running total, so the pours still add up to the water
-    let run = 0, done = 0; const next = w => { run += w * f; const v = Math.round(run) - done; done += v; return String(v); };
+    let run = 0, done = 0; const next = w => { run += w * fw; const v = Math.round(run) - done; done += v; return String(v); };
     if (plan.bloom) out.bloomWater = next(plan.bloom);
     out.pours = plan.pours.map(x => ({water: next(x.w), at: x.at == null ? "" : String(x.at)}));
     if (num(out.water) && Math.abs(num(out.water) - done) <= 2) out.water = String(done);
-  } else if (o.bloomWater) out.bloomWater = q(o.bloomWater);
-  out.steps = (o.steps || []).map(x => ({...x, text: String(x.text).replace(/(\d+(?:\.\d+)?)(\s*)(g|ml|grams?)\b/gi, (m, n, sp, u) => (+n === d0 ? d : q(n)) + sp + u)}));
+  } else if (o.bloomWater) out.bloomWater = q(o.bloomWater, fo);
+  out.steps = (o.steps || []).map(x => ({...x, text: String(x.text).replace(/(\d+(?:\.\d+)?)(\s*)(g|ml|grams?)\b/gi, (m, n, sp, u, at, all) => {
+    const tail = all.slice(at + m.length, at + m.length + 30), dry = /^\s*(?:of\s+)?(?:[a-z-]+\s+)?(?:coffee|beans|grounds)\b/i.test(tail), milk = /^\s*(?:of\s+)?(?:[a-z-]+\s+)?milk\b/i.test(tail);
+    return (+n === d0 ? d : q(n, dry || milk ? f : o.mode === "espresso" && +n === w0 ? fw : fo)) + sp + u; })}));
+  if (rat) out.rat = rat;
   out.id = r.id; out.base = clone(o); return out;
 }
-const asOriginal = r => { const c = clone(r); delete c.base; return c; };
+const asOriginal = r => { const c = clone(r); delete c.base; delete c.rat; return c; };
+const ratNow = r => { const d = num(r.dose), w = num(r[outKey(r.mode)]); return r.rat || (d && w ? Math.round(w / d * 10) / 10 : null); };
 function doseHTML(r, act){
-  const d0 = num((r.base || r).dose), d = num(r.dose); if (!d0) return "";
-  const f = d / d0, tip = r.mode === "espresso" && f !== 1 ? "Check this dose fits your basket." : f > 1.3 ? "Much bigger brew: grind a little coarser so it doesn't run slow." : f < .75 ? "Much smaller brew: grind a little finer so it doesn't run fast." : "";
-  return `<div class="dose"><span>Coffee</span>${stepper(r.dose, act)}${f !== 1 ? `<button class="dose-r" data-act="${act}" data-v="${d0}">Back to ${d0} g</button>` : ""}</div>${tip ? `<div class="hint">${tip}</div>` : ""}`;
+  const o = r.base || r, d0 = num(o.dose), d = num(r.dose); if (!d0) return "";
+  const f = d / d0, rat = ratNow(r), rat0 = ratNow(asOriginal(o)), ract = act.replace("dose", "ratio"), tips = [];
+  if (r.mode === "espresso" && f !== 1) tips.push("Check this dose fits your basket."); else if (f > 1.3) tips.push("Much bigger brew: grind a little coarser so it doesn't run slow."); else if (f < .75) tips.push("Much smaller brew: grind a little finer so it doesn't run fast.");
+  if (r.mode === "aeropress" && num(r.water) > 250 && num(r.water) > num(o.water)) tips.push("That may not all fit in an AeroPress. Brew with what fits and add the rest to the cup.");
+  if (rat && r.mode === "pour" && r.serve === "iced" && (r.steps || []).some(x => /\bice\b/i.test(x.text))) tips.push("This ratio counts the hot water only. The ice is extra and changes with it.");
+  return `<div class="dose"><span>Coffee</span>${stepper(r.dose, act)}${f !== 1 ? `<button class="dose-r" data-act="${act}" data-v="${d0}">Back to ${d0} g</button>` : ""}</div>${rat ? `
+    <div class="dose"><span>Ratio</span><div class="stp"><button data-act="${ract}" data-d="-1" aria-label="Stronger, less water">−</button><label><i>1:</i><input class="ri" data-dose="${ract}" inputmode="decimal" maxlength="5" value="${rat}" aria-label="Ratio, water per gram of coffee"></label><button data-act="${ract}" data-d="1" aria-label="Lighter, more water">+</button></div>${r.rat && r.rat !== rat0 ? `<button class="dose-r" data-act="${ract}" data-v="">Back to 1:${rat0}</button>` : ""}</div>` : ""}${tips.map(t => `<div class="hint">${t}</div>`).join("")}`;
 }
+// − and + land on tidy ratios: 10.7 goes to 11, then 11.5
+const ratioFrom = (el, r) => { if (!el.dataset.d) return null; const k = r.mode === "espresso" ? 10 : 2, c = ratNow(r) * k; return fitRatio((+el.dataset.d > 0 ? Math.floor(c + 1.001) : Math.ceil(c - 1.001)) / k, r.mode); };
 const stepper = (v, act) => `<div class="stp"><button data-act="${act}" data-d="-1" aria-label="Less coffee">−</button><label><input data-dose="${act}" inputmode="decimal" maxlength="5" value="${esc(v)}" aria-label="Grams of coffee"><i>g</i></label><button data-act="${act}" data-d="1" aria-label="More coffee">+</button></div>`;
 const doseFrom = (el, cur, mode) => el.dataset.d ? fitDose((num(cur) || 15) + el.dataset.d * doseStep(mode)) : fitDose(el.dataset.v);
 const DOSE_SET = {
   "rec-dose"(v){ if (state.cur && v) state.cur = scaleRecipe(state.cur, v); render(); },
   "coach-dose"(v){ const b = clone(getBean(state.params.id)); if (!b || !b.coach || !b.coach.recipe) return; if (v) { b.coach.recipe = scaleRecipe(b.coach.recipe, v); Store.saveBean(b); } render(); },
+  "rec-ratio"(v){ if (state.cur && v !== undefined) state.cur = scaleRecipe(state.cur, state.cur.dose, v); render(); },
+  "coach-ratio"(v){ const b = clone(getBean(state.params.id)); if (!b || !b.coach || !b.coach.recipe) return; if (v !== undefined) { b.coach.recipe = scaleRecipe(b.coach.recipe, b.coach.recipe.dose, v); Store.saveBean(b); } render(); },
   "want-dose"(v){ const w = Rec.want; if (!w) return; w.dose = v ? String(v) : ""; state.settings.doses = {...(state.settings.doses || {}), [w.mode]: w.dose}; Store.saveSettings(); render(); },
 };
 
@@ -2108,7 +2127,7 @@ const Rec = {
       const body = {action, mode};
       if (action === "suggest") {
         body.bean = b ? {name:b.name, brand:b.brand, origin:b.origin, flavour:b.flavour, roast:b.roast, process:b.process} : {};
-        body.library = this.saved().filter(r => r.mode === mode).slice(0, 10).concat(BOOK.filter(r => r.mode === mode)).map(r => ({name:r.name, dose:r.dose, water:r.water, yield:r.yield, tempC:r.tempC, orient:r.orient, grind:r.grind, note:r.note}));
+        body.library = this.saved().filter(r => r.mode === mode && r.source !== "special" && (r.pours || []).length < 6).slice(0, 10).concat(BOOK.filter(r => r.mode === mode)).map(r => ({name:r.name, dose:r.dose, water:r.water, yield:r.yield, tempC:r.tempC, orient:r.orient, grind:r.grind, note:r.note}));
         const w = wantOf(b); body.want = {serve: w.serve, drink: mode === "espresso" ? w.drink : "", milk: mode === "espresso" ? "" : w.milk, dose: w.dose, cups: w.cups, goal: (GOALS.find(g => g[0] === w.goal) || GOALS[0])[1]};
         if (b) body.brews = (b.logs || []).slice(-4).map(g => ({dose:g.dose, water:g.water, yield:g.yield, tempC:g.tempC, grind:g.grind, time:g.time || g.steep, stars:g.rating, notes:g.comments}));
       } else {
@@ -2365,6 +2384,8 @@ function wantHTML(mode, b){
 Object.assign(actions, {
   "rec-dose"(el){ DOSE_SET["rec-dose"](doseFrom(el, state.cur.dose, state.cur.mode)); },
   "coach-dose"(el){ const r = (getBean(state.params.id).coach || {}).recipe; if (r) DOSE_SET["coach-dose"](doseFrom(el, r.dose, r.mode)); },
+  "rec-ratio"(el){ DOSE_SET["rec-ratio"](ratioFrom(el, state.cur)); },
+  "coach-ratio"(el){ const r = (getBean(state.params.id).coach || {}).recipe; if (r) DOSE_SET["coach-ratio"](ratioFrom(el, r)); },
   "want-dose"(el){ DOSE_SET["want-dose"](doseFrom(el, Rec.want.dose, Rec.want.mode)); },
   want(el){ const w = Rec.want; w[el.dataset.k] = el.dataset.v; if (el.dataset.k === "serve") w.drink = ""; const y = scrollY; render(); scrollTo(0, y); } });
 
@@ -2864,7 +2885,8 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   const el = e.target;
-  if (el.dataset.dose) { const v = fitDose(String(el.value).replace(",", ".")); DOSE_SET[el.dataset.dose](v); if (!v) { lastHTML = lastLayer = ""; render(); } return; }
+  if (el.dataset.dose) { const txt = String(el.value).replace(",", "."), isR = /ratio$/.test(el.dataset.dose), rr = isR && (el.dataset.dose === "rec-ratio" ? state.cur : (getBean(state.params.id).coach || {}).recipe);
+    const v = isR ? fitRatio(txt, rr && rr.mode) || undefined : fitDose(txt); DOSE_SET[el.dataset.dose](v); if (!v) { lastHTML = lastLayer = ""; render(); } return; }
   if (el.id === "f-method" && state.logDraft) { refreshExtras(); return; }
   if (el.dataset.j) { J[el.dataset.j] = el.value; render(); return; }
   if (el.dataset.an) { AN[el.dataset.an] = el.value; const y = scrollY; render(); scrollTo(0, y); return; }
